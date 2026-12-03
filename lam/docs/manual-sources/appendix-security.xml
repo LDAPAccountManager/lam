@@ -32,11 +32,11 @@
   </section>
 
   <section>
-    <title>Use of SSL</title>
+    <title>Use of HTTPS</title>
 
     <para>The data which is transferred between you and LAM is very sensitive.
-    Please always use SSL encrypted connections between LAM and your browser
-    to protect yourself against network sniffers.</para>
+    Please always use HTTPS connections between LAM and your browser to
+    protect yourself against network sniffers.</para>
   </section>
 
   <section>
@@ -175,9 +175,6 @@ semodule -i httpdlocal.pp</programlisting>
 
   <section>
     <title>Protection of your LDAP password and directory contents</title>
-
-    <para>You have to install the OpenSSL extension for PHP to enable
-    encryption.</para>
 
     <para>Your LDAP password is stored encrypted in the session file. The key
     and IV to decrypt it are stored in two cookies. We use OpenSSL/AES to
