@@ -133,6 +133,7 @@ $container = new htmlResponsiveRow();
 
 $selectedModules = explode(',', $_POST['selectedModules']);
 if ($_FILES['inputfile'] && ($_FILES['inputfile']['size'] > 0)) {
+	logNewMessage(LOG_NOTICE, 'File uploaded: ' . print_r($_FILES, true));
 	// check if input file is well formatted
 	$data = [];  // input values without first row
 	$ids = [];  // <column name> => <column number for $data>

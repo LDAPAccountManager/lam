@@ -229,6 +229,7 @@ if (!empty($_POST['export'])) {
 
 // upload logo file
 if (isset($_POST['uploadLogo']) && !empty($_FILES['logoUpload']) && !empty($_FILES['logoUpload']['size'])) {
+	logNewMessage(LOG_NOTICE, 'File uploaded: ' . print_r($_FILES, true));
 	$file = $_FILES['logoUpload']['tmp_name'];
 	$handle = fopen($file, "r");
 	try {

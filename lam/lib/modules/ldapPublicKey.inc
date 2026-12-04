@@ -223,6 +223,7 @@ class ldapPublicKey extends baseModule {
 		// file upload
 		if (isset($_POST[$this->getAttributeName() . 'FileSubmit'])) {
 			if ($_FILES[$this->getAttributeName() . 'File'] && ($_FILES[$this->getAttributeName() . 'File']['size'] > 0)) {
+				logNewMessage(LOG_NOTICE, 'File uploaded: ' . print_r($_FILES, true));
 				$handle = fopen($_FILES[$this->getAttributeName() . 'File']['tmp_name'], "r");
 				$data = fread($handle, 10000000);
 				fclose($handle);
@@ -234,6 +235,7 @@ class ldapPublicKey extends baseModule {
 					if ($retVal !== 0) {
 						$messages[] = $this->messages['file'][1];
 						$isOk = false;
+						logNewMessage(LOG_NOTICE, 'The uploaded file is no valid public key.');
 					}
 				}
 				if ($isOk) {

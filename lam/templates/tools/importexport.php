@@ -228,6 +228,7 @@ function checkImportData(): void {
 		$ldif = $_POST['text'];
 	}
 	else {
+		logNewMessage(LOG_NOTICE, 'File uploaded: ' . print_r($_FILES, true));
 		$handle = fopen($_FILES['file']['tmp_name'], "r");
 		if ($handle === false) {
 			throw new LAMException(_('Unable to create temporary file.'));

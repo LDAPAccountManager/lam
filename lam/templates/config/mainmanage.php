@@ -352,6 +352,7 @@ if (isset($_POST['submitFormData'])) {
 			$errors[] = _('No file selected.');
 		}
 		else {
+			logNewMessage(LOG_NOTICE, 'File uploaded: ' . print_r($_FILES, true));
 			$handle = fopen($_FILES['sslCaCert']['tmp_name'], "r");
 			if ($handle === false) {
 				$errors[] = _('Unable to create temporary file.');

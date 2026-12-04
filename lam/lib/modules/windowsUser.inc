@@ -2658,6 +2658,7 @@ class windowsUser extends baseModule implements passwordService, AccountStatusPr
 			return $messages;
 		}
 		if (!empty($_FILES['photoFile']['tmp_name'])) {
+			logNewMessage(LOG_NOTICE, 'File uploaded: ' . print_r($_FILES, true));
 			$handle = fopen($_FILES['photoFile']['tmp_name'], "r");
 			$data = fread($handle, 100000000);
 			fclose($handle);

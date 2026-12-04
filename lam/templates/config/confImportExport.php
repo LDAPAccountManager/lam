@@ -246,6 +246,7 @@ printHeaderContents(_("Import and export configuration"), '../..');
                 }
 	            $uploadFileName = $_FILES['import-file']['name'];
 	            $tmpFileName = $_FILES['import-file']['tmp_name'];
+				logNewMessage(LOG_NOTICE, 'File uploaded: ' . print_r($_FILES, true));
 	            if (preg_match('/\\.zip$/', $uploadFileName)) {
                     $zip = new ZipArchive();
                     $zip->open($tmpFileName);
