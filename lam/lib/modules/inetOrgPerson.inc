@@ -1654,6 +1654,7 @@ class inetOrgPerson extends baseModule implements passwordService, AccountStatus
 			return $messages;
 		}
 		if (!empty($_FILES['photoFile']['tmp_name'])) {
+			logNewMessage(LOG_NOTICE, 'File uploaded: ' . print_r($_FILES, true));
 			$handle = fopen($_FILES['photoFile']['tmp_name'], "r");
 			$data = fread($handle, 100000000);
 			fclose($handle);
@@ -1933,6 +1934,7 @@ class inetOrgPerson extends baseModule implements passwordService, AccountStatus
 		}
 		if (isset($_POST['form_subpage_' . static::class . '_userCertificate_submit'])) {
 			if ($_FILES['userCertificateUpload'] && ($_FILES['userCertificateUpload']['size'] > 0)) {
+				logNewMessage(LOG_NOTICE, 'File uploaded: ' . print_r($_FILES, true));
 				$handle = fopen($_FILES['userCertificateUpload']['tmp_name'], "r");
 				$data = fread($handle, 10000000);
 				fclose($handle);
