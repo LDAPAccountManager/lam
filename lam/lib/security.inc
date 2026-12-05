@@ -1141,14 +1141,14 @@ function lamDecrypt($data, $prefix = '') {
  * @return string algorithm name
  */
 function lamEncryptionAlgo(): string {
-	$possibleAlgos = openssl_get_cipher_methods();
-	if (in_array('AES-256-CTR', $possibleAlgos)) {
-		return 'AES-256-CTR';
+	$possibleAlgos = array_map(strtolower(...), openssl_get_cipher_methods());
+	if (in_array('aes-256-ctr', $possibleAlgos)) {
+		return 'aes-256-ctr';
 	}
-	if (in_array('AES-256-CBC', $possibleAlgos)) {
-		return 'AES-256-CBC';
+	if (in_array('aes-256-cbc', $possibleAlgos)) {
+		return 'aes-256-cbc';
 	}
-	return 'AES256';
+	return 'aes256';
 }
 
 /**
