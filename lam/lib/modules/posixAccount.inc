@@ -1991,14 +1991,14 @@ class posixAccount extends baseModule implements passwordService, AccountStatusP
 					$selectedGons[getAbstractDN($this->gonList[$i])] = $this->gonList[$i];
 				}
 			}
-			uksort($selectedGons, compareDN(...));
+			uasort($selectedGons, compareDN(...));
 			$availableGons = [];
 			foreach (array_keys($gons) as $dn) {
 				if (!in_array($dn, $this->gonList)) {
 					$availableGons[getAbstractDN($dn)] = $dn;
 				}
 			}
-			uksort($availableGons, compareDN(...));
+			uasort($availableGons, compareDN(...));
 
 			$this->addDoubleSelectionArea($gonContainer, _("Selected groups"), _("Available groups"),
 				$selectedGons, [], $availableGons, [], 'gon', true, true);
