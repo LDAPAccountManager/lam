@@ -1401,8 +1401,16 @@ function unescapeLdapSpecialCharactersCallback(array $matches): string {
 function compareDN(string $a, string $b): int {
 	// split DNs
 	$array_a = ldap_explode_dn(strtolower($a), 0);
+	if ($array_a === false) {
+		logNewMessage(LOG_DEBUG, 'Failed to parse DN: ' . $a);
+		return 1;
+	}
 	unset($array_a['count']);
 	$array_b = ldap_explode_dn(strtolower($b), 0);
+	if ($array_b === false) {
+		logNewMessage(LOG_DEBUG, 'Failed to parse DN: ' . $b);
+		return -1;
+	}
 	unset($array_b['count']);
 	$len_a = count($array_a);
 	$len_b = count($array_b);
