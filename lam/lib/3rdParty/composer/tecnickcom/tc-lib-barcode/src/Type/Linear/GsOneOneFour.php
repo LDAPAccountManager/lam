@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * GsOneOneFour.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -31,7 +30,6 @@ namespace Com\Tecnick\Barcode\Type\Linear;
  *
  * GS1 and GS1-128 are registered trademarks of GS1 AISBL.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

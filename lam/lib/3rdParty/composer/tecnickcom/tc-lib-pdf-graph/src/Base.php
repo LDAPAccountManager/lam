@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Base.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfGraph
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Encrypt\Encrypt;
 /**
  * Com\Tecnick\Pdf\Graph\Base
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfGraph
  * @author    Nicola Asuni <info@tecnick.com>

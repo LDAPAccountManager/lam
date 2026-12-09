@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Base.php
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -41,7 +40,6 @@ use Com\Tecnick\Unicode\Convert as ObjUniConvert;
  *
  * Output PDF data
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -272,6 +270,7 @@ use Com\Tecnick\Unicode\Convert as ObjUniConvert;
  *
  * @phpstan-type TAnnotLink array{
  *        'subtype': string,
+ *        'contents'?: string,
  *        'a'?: TAnnotActionDict,
  *        'dest'?: string|array<mixed>,
  *        'h'?: string,
@@ -717,7 +716,7 @@ abstract class Base
     /**
      * TCPDF version.
      */
-    protected string $version = '8.85.1';
+    protected string $version = '8.90.1';
 
     /**
      * Encrypt object.
@@ -916,15 +915,6 @@ abstract class Base
      * @var bool
      */
     protected bool $rtl = false;
-
-    /**
-     * Boolean flag to set temporary document language direction.
-     *    False = LTR = Left-To-Right.
-     *    True = RTL = Right-To-Left.
-     *
-     * @var bool
-     */
-    protected bool $tmprtl = false;
 
     /**
      * Document ID (32 hexadecimal digits), used for the trailer /ID array and the XMP
@@ -1638,16 +1628,6 @@ abstract class Base
     }
 
     /**
-     * Force temporary RTL language direction.
-     *
-     * @param string $mode 'L' = 'LTR' = Left-To-Right; 'R' = 'RTL' = Right-To-Left.
-     */
-    protected function setTmpRTL(string $mode): void
-    {
-        $this->tmprtl = $mode !== '' && \strtoupper($mode[0]) === 'R';
-    }
-
-    /**
      * Returns the default array of allowed file paths.
      *
      * @return array<string>
@@ -1770,16 +1750,6 @@ abstract class Base
         }
 
         $allowedPaths[] = $realPath;
-    }
-
-    /**
-     * Return the current temporary RTL status.
-     *
-     * @return bool
-     */
-    protected function isRTL(): bool
-    {
-        return $this->rtl || $this->tmprtl;
     }
 
     /**

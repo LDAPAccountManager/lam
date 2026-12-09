@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * PdfFourOneSeven.php
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -33,7 +32,6 @@ use Com\Tecnick\Barcode\Type\Square\PdfFourOneSeven\Data;
  *     Error correction characters: 2 to 512
  *     Maximum data characters:     1850 text, 2710 digits, 1108 bytes
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

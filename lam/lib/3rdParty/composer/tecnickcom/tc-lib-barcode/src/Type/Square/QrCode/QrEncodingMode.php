@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * QrEncodingMode.php
  *
- * @since       2026-07-17
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ namespace Com\Tecnick\Barcode\Type\Square\QrCode;
  * case is the token accepted as the second parameter of QrCode. Only KJ changes
  * the encoder behaviour, by adding the kanji mode to the modes it may use.
  *
- * @since       2026-07-17
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

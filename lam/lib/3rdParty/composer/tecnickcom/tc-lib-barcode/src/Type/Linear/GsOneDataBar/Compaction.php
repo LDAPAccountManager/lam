@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Compaction.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -31,7 +30,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * alphanumeric, which spends 5 or 6 bits per character, and ISO/IEC 646, which
  * spends 5, 7 or 8 bits per character. Latch characters switch between them.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

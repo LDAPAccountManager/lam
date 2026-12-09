@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Cache.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   File
  * @author    Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\File;
  *
  * File caching system with per-instance directory path and file prefix
  *
- * @since     2011-05-23
  * @category  Library
  * @package   File
  * @author    Nicola Asuni <info@tecnick.com>

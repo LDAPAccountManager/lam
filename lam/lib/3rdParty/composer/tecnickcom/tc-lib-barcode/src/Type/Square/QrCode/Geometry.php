@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Geometry.php
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ namespace Com\Tecnick\Barcode\Type\Square\QrCode;
  * the alignment patterns, and the modules reserved for the format and the
  * version information.
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

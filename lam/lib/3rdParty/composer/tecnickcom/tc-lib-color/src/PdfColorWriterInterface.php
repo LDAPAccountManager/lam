@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * PdfColorWriterInterface.php
  *
- * @since     2026-08-26
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ namespace Com\Tecnick\Color;
  *
  * Implemented by Pdf.
  *
- * @since     2026-08-26
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>

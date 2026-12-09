@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * ReedSolomon.php
  *
- * @since       2023-10-13
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\Barcode\Type;
  *
  * Reed-Solomon error correction over GF(2^n)
  *
- * @since       2023-10-13
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Dct.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ namespace Com\Tecnick\Pdf\Filter\Type;
  * A DCT stream is a self-contained JFIF/JPEG byte sequence and is passed
  * through unchanged; JPEG decompression is left to the image-rendering layer.
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>

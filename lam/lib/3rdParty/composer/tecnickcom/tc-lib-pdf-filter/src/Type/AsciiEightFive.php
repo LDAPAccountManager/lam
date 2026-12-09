@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * AsciiEightFive.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Pdf\Filter\Exception as PPException;
  * ASCII85Decode filter (PDF 32000-1:2008 §7.4.3).
  * Decodes data written in the ASCII base-85 representation.
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>

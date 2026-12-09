@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * StepXten.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Unicode\Data\Constant as UniConstant;
  * Rule X10 of the Bidirectional Algorithm: isolating run sequences and their
  * start-of-sequence and end-of-sequence types.
  *
- * @since     2015-07-13
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

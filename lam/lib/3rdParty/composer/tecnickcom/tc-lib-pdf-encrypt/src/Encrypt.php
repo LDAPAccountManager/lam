@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Encrypt.php
  *
- * @since     2008-01-02
  * @category  Library
  * @package   PdfEncrypt
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Encrypt\Exception as EncException;
  *
  * Encrypts data for PDF documents.
  *
- * @since     2008-01-02
  * @category  Library
  * @package   PdfEncrypt
  * @author    Nicola Asuni <info@tecnick.com>

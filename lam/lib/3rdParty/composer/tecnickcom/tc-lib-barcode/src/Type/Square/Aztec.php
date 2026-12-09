@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Aztec.php
  *
- * @since       2023-10-12
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use Com\Tecnick\Barcode\Type\Square\Aztec\Encode;
  *
  * Aztec Barcode type class
  *
- * @since       2023-10-12
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * ValidationMaterial.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -41,7 +40,6 @@ use Com\Tecnick\Pdf\Sign\Timestamp\Config as TimestampConfig;
  * is reported to the optional $onSkip observer, with a SkipReason separating a
  * revoked verdict from an unreachable responder.
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

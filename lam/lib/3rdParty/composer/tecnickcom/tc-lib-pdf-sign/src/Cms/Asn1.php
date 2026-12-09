@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Asn1.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Pdf\Sign\Exception;
  * structures, RFC 3161 timestamp messages, and OCSP requests. Only the subset
  * of ASN.1 needed by PDF signatures is implemented.
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * IataTwoOfFive.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ namespace Com\Tecnick\Barcode\Type\Linear;
  * and a narrow bar, and in the stop pattern, a wide bar and a narrow bar.
  * The check digit is optional and is not added.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

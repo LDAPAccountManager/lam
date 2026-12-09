@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * AztecRange.php
  *
- * @since       2026-07-17
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Barcode\Type\Square\Aztec;
  * Backed enum for the Aztec Code symbol range mode: A (automatic selection
  * between Compact and Full Range, default) or F (force Full Range).
  *
- * @since       2026-07-17
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

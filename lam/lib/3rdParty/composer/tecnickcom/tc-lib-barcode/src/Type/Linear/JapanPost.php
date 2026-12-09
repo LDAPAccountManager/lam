@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * JapanPost.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -31,7 +30,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * character is three bars of four states. A letter is a control code followed
  * by a digit, so it takes two of the thirteen positions.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

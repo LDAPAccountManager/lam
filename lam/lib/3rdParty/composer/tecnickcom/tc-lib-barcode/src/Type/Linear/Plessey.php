@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Plessey.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -34,7 +33,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * One pitch is twelve modules, the smallest whole number of modules that keeps
  * all four element widths within the tolerances of the dimension table.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

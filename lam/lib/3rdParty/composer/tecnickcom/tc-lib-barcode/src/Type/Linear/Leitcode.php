@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Leitcode.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ namespace Com\Tecnick\Barcode\Type\Linear;
  *
  * Leitcode is a trademark of Deutsche Post DHL.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

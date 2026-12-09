@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * CcittFax.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>
@@ -43,7 +42,6 @@ use Com\Tecnick\Pdf\Filter\Exception as PPException;
  * though the data were uncompressed, which under-estimates it and truncates the
  * image. Pass Rows (the image dictionary /Height) to decode the whole image.
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>

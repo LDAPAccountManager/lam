@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * MatrixTwoOfFive.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ namespace Com\Tecnick\Barcode\Type\Linear;
  * being wide, and each character is followed by a narrow separator space.
  * The check digit is optional and is not added.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

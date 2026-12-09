@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Encode.php
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Barcode\Type\ReedSolomon;
  * Symbol builder for the QrCode Barcode type class, sections 7.5 to 7.10 of
  * ISO/IEC 18004.
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

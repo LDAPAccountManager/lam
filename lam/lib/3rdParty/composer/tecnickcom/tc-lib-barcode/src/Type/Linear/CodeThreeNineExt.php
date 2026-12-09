@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * CodeThreeNineExt.php
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * CodeThreeNineExt Barcode type class
  * CODE 39 EXTENDED
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

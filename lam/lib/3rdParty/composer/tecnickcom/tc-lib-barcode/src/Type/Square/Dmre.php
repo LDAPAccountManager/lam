@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Dmre.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -30,7 +29,6 @@ use Com\Tecnick\Barcode\Type\Square\Dmre\DmreSize;
  * areas. The encodation, the symbol character placement and the Reed-Solomon
  * error correction are those of ISO/IEC 16022; only the symbol sizes differ.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

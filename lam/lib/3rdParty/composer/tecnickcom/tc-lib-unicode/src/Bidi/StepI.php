@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * StepI.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\Unicode\Bidi;
  *
  * I steps of the Bidirectional Algorithm: resolving implicit levels (I1 and I2).
  *
- * @since     2015-07-13
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

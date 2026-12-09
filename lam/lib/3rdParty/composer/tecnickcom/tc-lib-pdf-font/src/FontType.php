@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * FontType.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Pdf\Font\Exception as FontException;
  * value of each case is the canonical type name; the empty string selects
  * autodetection.
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

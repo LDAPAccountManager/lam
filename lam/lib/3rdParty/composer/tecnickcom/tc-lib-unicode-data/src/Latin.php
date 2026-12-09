@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Latin.php
  *
- * @since       2011-05-23
  * @category    Library
  * @package     UnicodeData
  * @author      Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\Unicode\Data;
  *
  * Unicode to Latin1 character substitutions.
  *
- * @since       2011-05-23
  * @category    Library
  * @package     UnicodeData
  * @author      Nicola Asuni <info@tecnick.com>

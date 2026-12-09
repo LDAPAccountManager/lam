@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * DatamatrixEncoding.php
  *
- * @since       2026-07-17
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Barcode\Type\Square\Datamatrix;
  * Backed enum for the Data Matrix default encoding scheme. The backing value of
  * each case is a public key of Data::ENCOPTS.
  *
- * @since       2026-07-17
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

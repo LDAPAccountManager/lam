@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Output.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Image\Exception as ImageException;
 /**
  * Com\Tecnick\Pdf\Image\Output
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -269,7 +267,7 @@ abstract class Output
             } elseif ($maskobj !== 0) {
                 $this->xobjdict['IMGmask' . $img['iid']] = $maskobj;
             } else {
-                $this->xobjdict['IMG' . $img['iid']] = $this->cache[$key]['obj'];
+                $this->xobjdict['IMG' . $img['iid']] = $this->cache[$key]['obj'] ?? 0;
             }
         }
 

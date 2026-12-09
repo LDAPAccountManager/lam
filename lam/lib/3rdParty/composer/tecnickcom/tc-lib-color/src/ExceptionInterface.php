@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * ExceptionInterface.php
  *
- * @since     2026-08-26
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Color;
  * Implemented by every exception this library raises: Exception and
  * UnknownComponentException.
  *
- * @since     2026-08-26
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>

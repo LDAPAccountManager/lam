@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * DocTimeStamp.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use Com\Tecnick\Pdf\Sign\Exception;
  * /ByteRange and /Contents placeholders with the signature value object so the
  * host's signing pass locates them the same way for either object type.
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

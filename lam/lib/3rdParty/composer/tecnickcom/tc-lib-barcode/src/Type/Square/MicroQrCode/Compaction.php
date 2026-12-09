@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Compaction.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Barcode\Type\Square\QrCode\Data as QrData;
  *
  * Encodation modes of the MicroQrCode Barcode type class
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * TransparencyGroupMode.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfPage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ namespace Com\Tecnick\Pdf\Page;
  * (every standard page except those explicitly flagged as opaque), 'always' or
  * 'never'.
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfPage
  * @author    Nicola Asuni <info@tecnick.com>

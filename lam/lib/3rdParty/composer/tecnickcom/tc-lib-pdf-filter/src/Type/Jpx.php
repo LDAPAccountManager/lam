@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Jpx.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Pdf\Filter\Exception as PPException;
  * Decompresses JPEG 2000 (JP2/JPX) image data with the Imagick extension
  * (ext-imagick) and returns it as a PNG image.
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>

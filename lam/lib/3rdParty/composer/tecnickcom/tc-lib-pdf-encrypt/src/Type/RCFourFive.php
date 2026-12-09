@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * RCFourFive.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfEncrypt
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Pdf\Encrypt\Type;
  * RC4-40 is the standard encryption algorithm used in PDF format
  * The key length is 5 bytes (40 bits)
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfEncrypt
  * @author    Nicola Asuni <info@tecnick.com>

@@ -27,13 +27,13 @@
   "require": {
     "php": "^8.2",
     "ext-zlib": "*",
-    "tecnickcom/tc-lib-color": "^3.1",
+    "tecnickcom/tc-lib-color": "^3.2",
     "tecnickcom/tc-lib-pdf-encrypt": "^2.12"
   },
   "minimum-stability": "stable",
   "prefer-stable": true,
   "require-dev": {
-    "carthage-software/mago": "1.60.2",
+    "carthage-software/mago": "1.64.0",
     "pdepend/pdepend": "^3.1",
     "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
   },

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * CodeOneTwoEightC.php
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * CodeOneTwoEightC Barcode type class
  * CODE 128 C
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * PdfString.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -33,7 +32,6 @@ use Com\Tecnick\Pdf\Sign\Exception;
  * PDFDocEncoding and render as mojibake, and a raw CR or CRLF is folded into a
  * single LF (ISO 32000-1 section 7.3.4.2). The hex form has neither problem.
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

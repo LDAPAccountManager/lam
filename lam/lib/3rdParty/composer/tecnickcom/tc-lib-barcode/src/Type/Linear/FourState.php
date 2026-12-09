@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * FourState.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -31,7 +30,6 @@ namespace Com\Tecnick\Barcode\Type\Linear;
  * Subclasses name the three states that are not the tracker with the FULL,
  * ASCENDER and DESCENDER constants; every other bar identifier is a tracker.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

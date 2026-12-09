@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * StepBase.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\Unicode\Bidi;
  *
  * Base class of the steps that process one isolating run sequence.
  *
- * @since     2015-07-13
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

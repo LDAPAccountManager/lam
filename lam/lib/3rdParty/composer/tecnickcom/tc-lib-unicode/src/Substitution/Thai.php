@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Thai.php
  *
- * @since     2026-04-30
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ namespace Com\Tecnick\Unicode\Substitution;
  * consonant they follow in pronunciation and are displayed in that same position, so a
  * left-to-right glyph stream needs no reordering.
  *
- * @since     2026-04-30
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

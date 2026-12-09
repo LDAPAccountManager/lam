@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * PageDisplayMode.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfPage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Pdf\Page;
  * Backed enum for the PDF /PageMode name. The backing value of each case is the
  * canonical name produced by Mode::getDisplay().
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfPage
  * @author    Nicola Asuni <info@tecnick.com>

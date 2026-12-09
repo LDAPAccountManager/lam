@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Output.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Pdf\Font\Exception as FontException;
 /**
  * Com\Tecnick\Pdf\Font\Output
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

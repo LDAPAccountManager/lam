@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * ScriptRanges.php
  *
- * @since     2026-04-30
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ namespace Com\Tecnick\Unicode\Data;
  * Unicode codepoint ranges used to detect which scripts are present in a
  * codepoint array. Each entry is [firstCodepoint, lastCodepoint].
  *
- * @since     2026-04-30
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

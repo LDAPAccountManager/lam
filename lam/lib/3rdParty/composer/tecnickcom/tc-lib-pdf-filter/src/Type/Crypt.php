@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Crypt.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use Com\Tecnick\Pdf\Filter\Exception as PPException;
  * crypt filter of the document /CF dictionary, which this library does not
  * apply: decoding throws instead.
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>

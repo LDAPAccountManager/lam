@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Telepen.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -34,7 +33,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  *
  * Telepen is a registered trademark of S.B. Electronic Systems Ltd.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

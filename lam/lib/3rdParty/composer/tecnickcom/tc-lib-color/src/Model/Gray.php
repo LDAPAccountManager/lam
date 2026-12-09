@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Gray.php
  *
- * @since     2015-02-21
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\Color\Model;
  *
  * Gray Color Model class
  *
- * @since     2015-02-21
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Devanagari.php
  *
- * @since     2026-04-30
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ namespace Com\Tecnick\Unicode\Data;
  * Devanagari codepoint tables for character substitution and cluster
  * reordering.
  *
- * @since     2026-04-30
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

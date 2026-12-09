@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Bidi.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -38,7 +37,6 @@ use Com\Tecnick\Unicode\Exception as UnicodeException;
  * the resolved levels is also available, to reorder each line after line breaking.
  * https://www.unicode.org/reports/tr9/
  *
- * @since     2015-07-13
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

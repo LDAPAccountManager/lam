@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Lab.php
  *
- * @since     2015-02-21
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\Color\Model;
  *
  * CIE Lab Color Model class
  *
- * @since     2015-02-21
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>
@@ -224,9 +222,7 @@ class Lab extends \Com\Tecnick\Color\Model
         $fzn = $fyn - ($this->cmp_bstar / 200.0);
 
         $xRel = $this->pivotLabToXyz($fxn);
-        $yRel = (float) (
-            $this->cmp_lstar > 8.0 ? \pow(($this->cmp_lstar + 16.0) / 116.0, 3.0) : $this->cmp_lstar / 903.3
-        );
+        $yRel = $this->cmp_lstar > 8.0 ? \pow(($this->cmp_lstar + 16.0) / 116.0, 3.0) : $this->cmp_lstar / 903.3;
         $zRel = $this->pivotLabToXyz($fzn);
 
         $xTri = $xRel * self::REF_WHITE_X;
@@ -297,7 +293,7 @@ class Lab extends \Com\Tecnick\Color\Model
      */
     private function pivotLabToXyz(float $value): float
     {
-        $cubed = (float) \pow($value, 3.0);
+        $cubed = \pow($value, 3.0);
         if ($cubed > 0.008_856_451_679_035_631) {
             return $cubed;
         }
@@ -314,6 +310,6 @@ class Lab extends \Com\Tecnick\Color\Model
             return 12.92 * $component;
         }
 
-        return (1.055 * (float) \pow($component, 1.0 / 2.4)) - 0.055;
+        return (1.055 * \pow($component, 1.0 / 2.4)) - 0.055;
     }
 }

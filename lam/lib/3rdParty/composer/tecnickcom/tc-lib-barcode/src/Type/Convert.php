@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Convert.php
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Color\Model\Rgb as Color;
  *
  * Barcode Convert class
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

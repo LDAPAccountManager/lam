@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Signature.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -34,7 +33,6 @@ use Com\Tecnick\Pdf\Sign\Exception;
  * (escaping, UTF-16, encryption) of the info values is delegated to an injected
  * encoder.
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

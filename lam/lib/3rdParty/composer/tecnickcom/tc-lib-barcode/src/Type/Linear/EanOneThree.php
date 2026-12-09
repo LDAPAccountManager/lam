@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * EanOneThree.php
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -30,7 +29,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * sign, as in "9781234567897+12345". Main symbol and add-on are drawn as a
  * single symbol, separated by the right quiet zone of the main symbol.
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

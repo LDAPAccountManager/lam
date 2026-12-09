@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Builder.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -39,7 +38,6 @@ use OpenSSLAsymmetricKey;
  * has to sign for a given SigningRequest, and buildFromSignature() turns those plus the
  * signature into the CMS. sign() is implemented over both.
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Core.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Unicode\Data\Encoding;
 /**
  * Com\Tecnick\Pdf\Font\Import\Core
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * File.php
  *
- * @since     2015-07-28
  * @category  Library
  * @package   File
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\File\Exception as FileException;
  *
  * Local and remote file reads behind host and path allowlists
  *
- * @since     2015-07-28
  * @category  Library
  * @package   File
  * @author    Nicola Asuni <info@tecnick.com>

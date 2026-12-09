@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Png.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ use Com\Tecnick\Pdf\Image\Exception as ImageException;
 /**
  * Com\Tecnick\Pdf\Image\Import\Png
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>

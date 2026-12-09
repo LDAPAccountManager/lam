@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Config.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -30,7 +29,6 @@ use Com\Tecnick\Pdf\Sign\Exception;
  * transport fields (host, timeout, credentials, CA file, peer verification)
  * are consumed by the caller-provided transport.
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

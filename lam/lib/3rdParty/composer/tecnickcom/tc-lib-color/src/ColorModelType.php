@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * ColorModelType.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Color\Exception as ColorException;
  * Backed enum for the color model type.
  * Each backing value is the string returned by Model::getType().
  *
- * @since     2026-07-17
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>

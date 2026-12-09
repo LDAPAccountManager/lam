@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * PathPaintOp.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfGraph
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ namespace Com\Tecnick\Pdf\Graph;
  * The backing value of each case is the canonical operator produced by
  * Style::getPathPaintOp().
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfGraph
  * @author    Nicola Asuni <info@tecnick.com>

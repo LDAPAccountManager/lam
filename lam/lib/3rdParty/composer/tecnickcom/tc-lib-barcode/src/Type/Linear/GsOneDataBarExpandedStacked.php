@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * GsOneDataBarExpandedStacked.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -40,7 +39,6 @@ use Com\Tecnick\Barcode\Type\Linear\GsOneDataBar\Data;
  *
  * GS1 and GS1 DataBar are registered trademarks of GS1 AISBL.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

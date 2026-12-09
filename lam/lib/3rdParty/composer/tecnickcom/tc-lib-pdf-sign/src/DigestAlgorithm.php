@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * DigestAlgorithm.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ namespace Com\Tecnick\Pdf\Sign;
  * closed set for both the CMS builder and the RFC 3161 message imprint. The
  * backing value is the lowercase algorithm name accepted by both.
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

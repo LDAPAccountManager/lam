@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * SignatureEncoding.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use Com\Tecnick\Pdf\Sign\Exception;
  * concatenation defined by IEEE P1363. The case selects which one is supplied.
  * An RSA signature is always Der.
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

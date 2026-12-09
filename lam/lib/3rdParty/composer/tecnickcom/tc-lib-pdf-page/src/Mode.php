@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Mode.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfPage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -21,7 +20,6 @@ namespace Com\Tecnick\Pdf\Page;
 /**
  * Com\Tecnick\Pdf\Page\Mode
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfPage
  * @author    Nicola Asuni <info@tecnick.com>

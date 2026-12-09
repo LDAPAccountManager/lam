@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Predictor.php
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>
@@ -30,7 +29,6 @@ use Com\Tecnick\Pdf\Filter\Exception as PPException;
  * differencing predictor, and 10 to 15 are the PNG predictors of RFC 2083,
  * where each row is prefixed by the tag of the algorithm used to encode it.
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Data.php
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\Barcode\Type\Square\PdfFourOneSeven;
  *
  * Data for PdfFourOneSeven Barcode type class
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * StandardTwoOfFive.php
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Barcode\Type\Linear;
  * StandardTwoOfFive Barcode type class
  * Standard 2 of 5
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Encode.php
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Barcode\Type\ReedSolomon;
  *
  * Symbol builder for the HanXin Barcode type class
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Crl.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -41,7 +40,6 @@ use Com\Tecnick\Pdf\Sign\RevokedException;
  * looked up among the revoked entries as well, and a match is reported as a
  * RevokedException.
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

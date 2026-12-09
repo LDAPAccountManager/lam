@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * RoyalMailFourCc.php
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -28,7 +27,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  *
  * Royal Mail is a registered trademark of Royal Mail Group Ltd.
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

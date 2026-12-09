@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * InterleavedTwoOfFiveCheck.php
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * InterleavedTwoOfFiveCheck Barcode type class
  * Interleaved 2 of 5 + CHECKSUM
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

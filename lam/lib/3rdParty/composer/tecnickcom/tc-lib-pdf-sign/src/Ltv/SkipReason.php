@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * SkipReason.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -30,7 +29,6 @@ use Com\Tecnick\Pdf\Sign\RevokedException;
  * Revoked stands apart from the rest: it is an answer the responder gave, not a
  * failure to obtain one.
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

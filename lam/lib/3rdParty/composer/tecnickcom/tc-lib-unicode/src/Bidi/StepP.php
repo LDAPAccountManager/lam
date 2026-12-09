@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * StepP.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Unicode\Data\Type as UniType;
  *
  * P steps of the Bidirectional Algorithm: paragraph embedding level (P2 and P3).
  *
- * @since     2015-07-13
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

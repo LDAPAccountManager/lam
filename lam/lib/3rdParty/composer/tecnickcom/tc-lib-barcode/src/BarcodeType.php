@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * BarcodeType.php
  *
- * @since       2026-07-17
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * case is the leading type token accepted by Barcode::getBarcodeObj() (before
  * any comma-separated extra parameters).
  *
- * @since       2026-07-17
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

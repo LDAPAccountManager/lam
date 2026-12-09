@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * BidiClass.php
  *
- * @since       2026-07-17
  * @category    Library
  * @package     UnicodeData
  * @author      Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ namespace Com\Tecnick\Unicode\Data;
  * Type::STRONG, Type::WEAK and Type::NEUTRAL. The explicit formatting codes
  * (LRE, LRO, RLE, RLO, PDF, LRI, RLI, FSI, PDI) are not part of this set.
  *
- * @since       2026-07-17
  * @category    Library
  * @package     UnicodeData
  * @author      Nicola Asuni <info@tecnick.com>

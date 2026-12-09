@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Definition.php
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ namespace Com\Tecnick\Pdf\Font;
  * Each member is read at the shape of its entry in Load::DEFAULT_DATA. A member that cannot
  * be read that way, or that Load::DEFAULT_DATA does not declare, is dropped.
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -92,7 +90,7 @@ final class Definition
             'desc' => self::descriptor($value),
             'cidinfo' => self::cidInfo($value),
             'mode' => self::mode($value),
-            'FontBBox' => self::numberList($value),
+            'FontBBox' => self::rectangle($value),
             'cbbox', 'cbboxu' => self::bboxMap($value),
             'cw', 'cwu', 'ctgu', 'ctgdata', 'gw', 'indexToLoc', 'usedalias', 'usedgid' => self::numberMap($value),
             'uvs' => self::numberMapMap($value),
@@ -166,6 +164,11 @@ final class Definition
         $list = [];
         /** @var mixed $item */
         foreach ($value as $item) {
+            if (\is_int($item) || \is_float($item)) {
+                $list[] = $item;
+                continue;
+            }
+
             $number = self::number($item);
             if ($number !== null) {
                 $list[] = $number;
@@ -187,6 +190,11 @@ final class Definition
         $map = [];
         /** @var mixed $item */
         foreach ($value as $key => $item) {
+            if (\is_int($key) && (\is_int($item) || \is_float($item))) {
+                $map[$key] = $item;
+                continue;
+            }
+
             $code = self::code($key);
             $number = self::number($item);
             if ($code !== null && $number !== null) {
@@ -306,18 +314,81 @@ final class Definition
         $map = [];
         /** @var mixed $box */
         foreach ($value as $key => $box) {
-            $code = self::code($key);
-            if ($code === null || !\is_array($box)) {
+            if (!\is_array($box)) {
                 continue;
             }
 
-            $corners = self::numberList($box);
-            if (\count($corners) === 4) {
+            if (\is_int($key) && self::isNumberQuad($box)) {
+                $map[$key] = $box;
+                continue;
+            }
+
+            $code = self::code($key);
+            if ($code === null) {
+                continue;
+            }
+
+            $corners = self::rectangle($box);
+            if ($corners !== null) {
                 $map[$code] = $corners;
             }
         }
 
         return $map;
+    }
+
+    /**
+     * Returns the four numbers of a rectangle in index order, or null when the value does
+     * not hold exactly the indexes 0 to 3, each with a number.
+     *
+     * @param array<array-key, mixed> $value Raw rectangle read from the definition file.
+     *
+     * @return ?array<int, int|float>
+     */
+    private static function rectangle(array $value): ?array
+    {
+        if (self::isNumberQuad($value)) {
+            return $value;
+        }
+
+        if (\count($value) !== 4) {
+            return null;
+        }
+
+        $rect = [];
+        for ($idx = 0; $idx < 4; ++$idx) {
+            $number = self::number($value[$idx] ?? null);
+            if ($number === null) {
+                return null;
+            }
+
+            $rect[] = $number;
+        }
+
+        return $rect;
+    }
+
+    /**
+     * Returns true for a list of exactly four integer or float items.
+     *
+     * @param array<array-key, mixed> $box Raw bounding box read from the definition file.
+     *
+     * @phpstan-assert-if-true array{0: int|float, 1: int|float, 2: int|float, 3: int|float} $box
+     */
+    private static function isNumberQuad(array $box): bool
+    {
+        if (\count($box) !== 4 || !\array_is_list($box)) {
+            return false;
+        }
+
+        /** @var mixed $item */
+        foreach ($box as $item) {
+            if (!\is_int($item) && !\is_float($item)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -376,7 +447,7 @@ final class Definition
 
     /**
      * Returns the bounding box of the descriptor as an array literal, or null when the
-     * value is neither a string nor an array of numbers.
+     * value is neither a string nor a rectangle of four numbers.
      *
      * @param mixed $value Raw bounding box read from the definition file.
      */
@@ -386,7 +457,12 @@ final class Definition
             return $value;
         }
 
-        return \is_array($value) ? '[' . \implode(' ', self::numberList($value)) . ']' : null;
+        if (!\is_array($value)) {
+            return null;
+        }
+
+        $rect = self::rectangle($value);
+        return $rect === null ? null : '[' . \implode(' ', $rect) . ']';
     }
 
     /**

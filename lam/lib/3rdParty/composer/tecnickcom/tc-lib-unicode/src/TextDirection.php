@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * TextDirection.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ namespace Com\Tecnick\Unicode;
  * direction: '' (auto detection), 'R' (force right-to-left) or 'L' (force
  * left-to-right).
  *
- * @since     2026-07-17
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

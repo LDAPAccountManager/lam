@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Web.php
  *
- * @since     2015-02-21
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Color\Exception as ColorException;
  *
  * Extension point: getColorObj(). Every other public method is final.
  *
- * @since     2015-02-21
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>

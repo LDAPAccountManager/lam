@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * PharmaTwoTracks.php
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -28,7 +27,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  *
  * PHARMA-CODE is a trademark of Laetus GmbH.
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

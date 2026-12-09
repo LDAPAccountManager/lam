@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Encodation.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -32,7 +31,6 @@ use Com\Tecnick\Barcode\Type\GsOneElementString;
  * selected sequences of element strings listed in section 5.5.2.3.3 of the GS1
  * General Specifications are packed into shorter fixed fields instead.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

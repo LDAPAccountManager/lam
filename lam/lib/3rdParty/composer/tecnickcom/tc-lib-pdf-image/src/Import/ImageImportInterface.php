@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * ImageImportInterface.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfImage
  * @author    jmleroux <jmleroux.pro@gmail.com>
@@ -21,7 +20,6 @@ namespace Com\Tecnick\Pdf\Image\Import;
 /**
  * Com\Tecnick\Pdf\Image\Import\ImageImportInterface
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfImage
  * @author    jmleroux <jmleroux.pro@gmail.com>

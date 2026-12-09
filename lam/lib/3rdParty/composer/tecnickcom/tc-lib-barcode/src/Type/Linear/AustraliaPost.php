@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * AustraliaPost.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -32,7 +31,6 @@ use Com\Tecnick\Barcode\Type\ReedSolomon;
  * Solomon error correction bars and the stop bars. Every group of three bars is
  * one symbol of a Reed Solomon code over GF(64).
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

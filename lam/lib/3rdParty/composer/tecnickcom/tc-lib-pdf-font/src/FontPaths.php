@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * FontPaths.php
  *
- * @since     2026-06-08
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\File\File as ObjFile;
  *
  * Shared font paths rooted at the library base directory.
  *
- * @since     2026-06-08
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

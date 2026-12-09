@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Oid.php
  *
- * @since     2026-08-25
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ namespace Com\Tecnick\Pdf\Sign\Cms;
  * Read by the builder, which emits an identifier, by the verifier, which resolves
  * one back, and by SigningRequest, which reserves the types the builder controls.
  *
- * @since     2026-08-25
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

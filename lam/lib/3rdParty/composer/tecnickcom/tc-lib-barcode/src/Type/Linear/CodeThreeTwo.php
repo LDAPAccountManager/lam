@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * CodeThreeTwo.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -33,7 +32,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * within 6 characters. The human readable interpretation is the letter A
  * followed by the 9 digits; the letter is not part of the symbol.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

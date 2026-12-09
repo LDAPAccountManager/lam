@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Geometry.php
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ namespace Com\Tecnick\Barcode\Type\Square\HanXin;
  * for a module of a function information area and null for a module of the
  * encoding region.
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

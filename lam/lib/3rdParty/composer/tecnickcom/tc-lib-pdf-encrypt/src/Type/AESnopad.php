@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * AESnopad.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfEncrypt
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Encrypt\Exception as EncException;
  *
  * AES no-padding
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfEncrypt
  * @author    Nicola Asuni <info@tecnick.com>

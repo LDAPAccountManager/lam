@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Dss.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -38,7 +37,6 @@ use Com\Tecnick\Pdf\Sign\Exception;
  * into the new dictionary instead of being dropped. Material an earlier revision
  * already wrote is referenced again rather than written a second time.
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

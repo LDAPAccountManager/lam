@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * HanXin.php
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -39,7 +38,6 @@ use Com\Tecnick\Barcode\Type\Square\HanXin\HanXinEccLevel;
  * region one and two and GB 18030 two and four byte region modes. The ECI,
  * Unicode, GS1 and URI modes are not available.
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

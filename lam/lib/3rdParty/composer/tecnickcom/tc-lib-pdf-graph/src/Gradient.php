@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Gradient.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfGraph
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Graph\Exception as GraphException;
 /**
  * Com\Tecnick\Pdf\Graph\Gradient
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfGraph
  * @author    Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Mailmark.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -41,7 +40,6 @@ use Com\Tecnick\Barcode\Type\ReedSolomon;
  *
  * Mailmark and Royal Mail are registered trademarks of Royal Mail Group Ltd.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

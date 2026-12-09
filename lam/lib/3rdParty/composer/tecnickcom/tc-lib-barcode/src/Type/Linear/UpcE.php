@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * UpcE.php
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * Variation of UPC-A that compresses the zeros of the manufacturer and product fields
  * into six digits. It is defined for the number systems 0 and 1 only.
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

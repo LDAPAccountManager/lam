@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * StepL.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Unicode\Data\Mirror as UniMirror;
  * L steps of the Bidirectional Algorithm: reordering the resolved levels (L1, L2
  * and L4).
  *
- * @since     2015-07-13
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

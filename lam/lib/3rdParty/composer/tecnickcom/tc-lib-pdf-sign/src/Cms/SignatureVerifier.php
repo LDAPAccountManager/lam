@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * SignatureVerifier.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -32,7 +31,6 @@ use Com\Tecnick\Pdf\Sign\Exception;
  * The accepted algorithms are SHA-256 and above. SHA-1 is refused unless the
  * caller passes $allowSha1.
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

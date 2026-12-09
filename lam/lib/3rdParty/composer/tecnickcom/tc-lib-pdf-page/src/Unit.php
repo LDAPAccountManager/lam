@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Unit.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfPage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Pdf\Page\Exception as PageException;
  * Backed enum for the document unit of measure. The backing value of each case
  * is the canonical unit name used as a key of Format::UNITRATIO.
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfPage
  * @author    Nicola Asuni <info@tecnick.com>

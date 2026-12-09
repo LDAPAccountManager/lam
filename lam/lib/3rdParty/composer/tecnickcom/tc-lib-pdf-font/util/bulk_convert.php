@@ -3,7 +3,6 @@
 /**
  * bulk_convert.php
  *
- * @since       2015-11-30
  * @category    Library
  * @package     PdfFont
  * @author      Nicola Asuni <info@tecnick.com>

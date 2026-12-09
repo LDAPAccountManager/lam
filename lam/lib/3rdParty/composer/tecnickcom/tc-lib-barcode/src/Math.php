@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Math.php
  *
- * @since       2026-08-06
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ namespace Com\Tecnick\Barcode;
  * The bcmath extension is used when available, otherwise the equivalent
  * pure-PHP implementation is used, so bcmath is an optional dependency.
  *
- * @since       2026-08-06
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

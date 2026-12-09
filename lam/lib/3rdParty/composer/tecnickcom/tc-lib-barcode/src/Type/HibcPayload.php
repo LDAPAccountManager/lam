@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * HibcPayload.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -28,7 +27,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * Wires the HIBC data structure of Hibc to a carrier symbology. The carriers
  * belong to different type hierarchies, so the wiring is shared here.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

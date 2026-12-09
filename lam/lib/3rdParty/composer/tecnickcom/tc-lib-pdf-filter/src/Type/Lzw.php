@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Lzw.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Pdf\Filter\Predictor;
  * LZWDecode filter (PDF 32000-1:2008 §7.4.4).
  * Decompresses LZW (Lempel-Ziv-Welch) data and reverses the optional predictor.
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>

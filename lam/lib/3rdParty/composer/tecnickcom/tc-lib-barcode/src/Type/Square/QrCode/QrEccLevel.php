@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * QrEccLevel.php
  *
- * @since       2026-07-17
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Barcode\Type\Square\QrCode;
  * Backed enum for the QR Code error correction level. The backing value of each
  * case is the letter used as a key of Data::ECC_LEVELS.
  *
- * @since       2026-07-17
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

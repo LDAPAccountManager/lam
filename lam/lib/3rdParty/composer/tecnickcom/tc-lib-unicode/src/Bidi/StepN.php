@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * StepN.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Unicode\Data\Type as UniType;
  * N steps of the Bidirectional Algorithm: resolving neutral and isolate formatting
  * types (N0 to N2).
  *
- * @since     2015-07-13
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

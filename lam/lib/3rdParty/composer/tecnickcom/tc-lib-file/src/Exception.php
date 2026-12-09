@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Exception.php
  *
- * @since     2015-07-28
  * @category  Library
  * @package   File
  * @author    Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\File;
  *
  * Library exception type
  *
- * @since     2015-07-28
  * @category  Library
  * @package   File
  * @author    Nicola Asuni <info@tecnick.com>

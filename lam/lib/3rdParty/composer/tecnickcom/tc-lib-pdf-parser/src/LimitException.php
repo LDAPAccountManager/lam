@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * LimitException.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfParser
  * @author    Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\Pdf\Parser;
  *
  * Raised when a parsing safety limit prevents an object from being resolved.
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfParser
  * @author    Nicola Asuni <info@tecnick.com>

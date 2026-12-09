@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Compaction.php
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\Barcode\Type\Square\HanXin;
  *
  * Data analysis and information bit stream of the HanXin Barcode type class
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Widget.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use Com\Tecnick\Pdf\Sign\Exception;
  * page object number, and any appearance fragment are computed by the host,
  * which knows the page geometry and appearance resources.
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

@@ -234,4 +234,3 @@ require_once '/usr/share/php/Com/Tecnick/Color/autoload.php';
 ## Contributing
 
 Contributions are welcome. Please review [CONTRIBUTING.md](https://github.com/tecnickcom/tc-lib-color/blob/main/CONTRIBUTING.md), [CODE_OF_CONDUCT.md](https://github.com/tecnickcom/tc-lib-color/blob/main/CODE_OF_CONDUCT.md), and [SECURITY.md](https://github.com/tecnickcom/tc-lib-color/blob/main/SECURITY.md).
-

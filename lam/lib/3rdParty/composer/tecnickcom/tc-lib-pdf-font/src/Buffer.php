@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Buffer.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ use Com\Tecnick\Pdf\Font\Exception as FontException;
 /**
  * Com\Tecnick\Pdf\Font\Buffer
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -79,6 +77,13 @@ abstract class Buffer
      * @var array<string, array<string, string>>
      */
     protected array $fontKeyCache = [];
+
+    /**
+     * Requested style for each (font family, style) pair in $fontKeyCache.
+     *
+     * @var array<string, array<string, string>>
+     */
+    protected array $fontReqStyleCache = [];
 
     /**
      * Array containing encoding differences
@@ -482,6 +487,16 @@ abstract class Buffer
         string $ifile = '',
         ?bool $subset = null,
     ): array {
+        // the font key depends only on (family, style, unicode, pdfa), so an already
+        // resolved key is reused when the definition file is autodetected
+        if ($ifile === '' && isset($this->fontKeyCache[$font][$style], $this->fontReqStyleCache[$font][$style])) {
+            $cachedKey = $this->fontKeyCache[$font][$style];
+            if (isset($this->font[$cachedKey])) {
+                $this->aggregateSubset($cachedKey, $subset);
+                return $this->getStyledFont($cachedKey, $this->fontReqStyleCache[$font][$style]);
+            }
+        }
+
         $fobj = new Font(
             $font,
             $style,
@@ -494,21 +509,12 @@ abstract class Buffer
         );
         $reqstyle = $fobj->getFontData()['style'];
 
-        // the font key depends only on (family, style, unicode, pdfa), so an already
-        // resolved key is reused when the definition file is autodetected
-        if ($ifile === '' && isset($this->fontKeyCache[$font][$style])) {
-            $cachedKey = $this->fontKeyCache[$font][$style];
-            if (isset($this->font[$cachedKey])) {
-                $this->aggregateSubset($cachedKey, $subset);
-                return $this->getStyledFont($cachedKey, $reqstyle);
-            }
-        }
-
         $key = $fobj->getFontkey();
         if (isset($this->font[$key])) {
             $this->aggregateSubset($key, $subset);
             if ($ifile === '') {
                 $this->fontKeyCache[$font][$style] = $key;
+                $this->fontReqStyleCache[$font][$style] = $reqstyle;
             }
 
             return $this->getStyledFont($key, $reqstyle);
@@ -521,6 +527,7 @@ abstract class Buffer
         $key = $fdata['key'];
         if ($ifile === '') {
             $this->fontKeyCache[$font][$style] = $key;
+            $this->fontReqStyleCache[$font][$style] = $reqstyle;
         }
 
         if (isset($this->font[$key])) {

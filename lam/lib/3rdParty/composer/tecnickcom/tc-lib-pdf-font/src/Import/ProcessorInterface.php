@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * ProcessorInterface.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ namespace Com\Tecnick\Pdf\Font\Import;
  * The processors take different constructor arguments, so only the call Import makes on the
  * one the font type selects is named here.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

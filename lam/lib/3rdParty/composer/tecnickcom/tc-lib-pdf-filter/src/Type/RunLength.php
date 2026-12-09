@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * RunLength.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>
@@ -30,7 +29,6 @@ use Com\Tecnick\Pdf\Filter\Exception as PPException;
  * with no byte after it, and a literal run reaching past the end of the data
  * all end the decode and return the bytes recovered so far.
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>

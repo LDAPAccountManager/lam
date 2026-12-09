@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * RevokedException.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ namespace Com\Tecnick\Pdf\Sign;
  * A distinct type from Exception, which covers an answer that did not arrive or
  * was refused. Ltv\SkipReason::Revoked is the code the $onSkip observer receives.
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Encoding.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Unicode\Data\Latin as Latin;
  *
  * Conversions between UTF-8, Latin1, UTF-16BE and hexadecimal byte strings.
  *
- * @since     2015-07-13
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

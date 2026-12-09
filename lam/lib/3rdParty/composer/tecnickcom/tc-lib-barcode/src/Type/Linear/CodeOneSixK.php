@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * CodeOneSixK.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -33,7 +32,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * set, and the last two are the modulo 107 check characters. Each row is
  * identified by its own pair of start and stop patterns.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

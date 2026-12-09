@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Bitstream.php
  *
- * @since       2023-10-13
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  *
  * Bitstream for Aztec Barcode type class
  *
- * @since       2023-10-13
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

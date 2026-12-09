@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * ImportanceNormalizer.php
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\AsciiPattern;
  *
  * Propagates !important from a shorthand declaration to all of its longhands.
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -63,6 +61,12 @@ class ImportanceNormalizer
             'border-right-color',
             'border-bottom-color',
             'border-left-color',
+        ],
+        'border-radius' => [
+            'border-top-left-radius',
+            'border-top-right-radius',
+            'border-bottom-right-radius',
+            'border-bottom-left-radius',
         ],
         'margin' => [
             'margin-top',

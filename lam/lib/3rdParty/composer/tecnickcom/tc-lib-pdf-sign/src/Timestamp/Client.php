@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Client.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -45,7 +44,6 @@ use Com\Tecnick\Pdf\Sign\Ocsp\Client as OcspClient;
  * timestamping (RFC 3161 section 2.3), and must have been inside its validity
  * period at the instant the token attests.
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

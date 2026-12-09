@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Raw.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfGraph
  * @author    Nicola Asuni <info@tecnick.com>
@@ -21,7 +20,6 @@ namespace Com\Tecnick\Pdf\Graph;
 /**
  * Com\Tecnick\Pdf\Graph\Raw
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfGraph
  * @author    Nicola Asuni <info@tecnick.com>

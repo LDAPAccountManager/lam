@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Signer.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -49,7 +48,6 @@ use OpenSSLAsymmetricKey;
  * computed here: it depends on the final signature Contents and belongs to the
  * DSS writer.
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

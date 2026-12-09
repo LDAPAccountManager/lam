@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Logmars.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -33,7 +32,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * The standard also constrains density, wide to narrow ratio and bar height,
  * which are set by the caller through the barcode width and height.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

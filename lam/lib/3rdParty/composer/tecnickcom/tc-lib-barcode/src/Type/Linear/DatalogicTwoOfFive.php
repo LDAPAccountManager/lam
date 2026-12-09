@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * DatalogicTwoOfFive.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -28,7 +27,6 @@ namespace Com\Tecnick\Barcode\Type\Linear;
  * start and stop patterns: two narrow bars for the start, a wide bar and a
  * narrow bar for the stop. The check digit is optional and is not added.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

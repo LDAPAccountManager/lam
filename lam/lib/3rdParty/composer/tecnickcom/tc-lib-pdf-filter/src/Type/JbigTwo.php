@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * JbigTwo.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Pdf\Filter\Exception as PPException;
  * Decompresses JBIG2 bi-level image data with the jbig2dec CLI tool
  * (https://jbig2dec.sourceforge.net/), which must be installed and on PATH.
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>

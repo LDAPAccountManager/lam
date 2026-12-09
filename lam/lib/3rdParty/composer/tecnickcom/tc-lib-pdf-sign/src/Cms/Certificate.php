@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Certificate.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use Com\Tecnick\Pdf\Sign\Exception;
  * CertID must carry the certificate's own encoding rather than a re-encoding of
  * the decoded value.
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

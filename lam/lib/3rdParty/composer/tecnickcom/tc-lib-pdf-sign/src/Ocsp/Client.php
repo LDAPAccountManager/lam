@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Client.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -42,7 +41,6 @@ use Com\Tecnick\Pdf\Sign\RevokedException;
  * HTTP transport is injected into fetch(), so the codec performs no network
  * access and the host controls networking and SSRF protection.
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

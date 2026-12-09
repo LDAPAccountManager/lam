@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Subset.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Pdf\Font\Import\TrueType;
 /**
  * Com\Tecnick\Pdf\Font\Subset
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

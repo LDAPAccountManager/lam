@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * AztecRune.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -32,7 +31,6 @@ use Com\Tecnick\Barcode\Type\Square\Aztec\Rune;
  *     Input:           the decimal value, from 0 to 255
  *     Transmitted as:  three decimal digits with leading zeros
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

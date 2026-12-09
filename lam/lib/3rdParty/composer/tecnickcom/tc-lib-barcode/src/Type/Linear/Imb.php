@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Imb.php
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -38,7 +37,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * Intelligent Mail is a registered trademark of the United States
  * Postal Service.
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

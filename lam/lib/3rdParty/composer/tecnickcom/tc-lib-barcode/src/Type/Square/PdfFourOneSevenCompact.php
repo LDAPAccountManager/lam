@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * PdfFourOneSevenCompact.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ namespace Com\Tecnick\Barcode\Type\Square;
  * It is intended for clean printing environments, where the loss of the right
  * row indicator does not compromise scanning.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

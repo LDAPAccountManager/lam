@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Pzn.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -32,7 +31,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * CODE 39 check character. The human readable interpretation is "PZN - " plus
  * the eight digits; those characters are not part of the symbol.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

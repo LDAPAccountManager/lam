@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Config.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ namespace Com\Tecnick\Pdf\Sign;
  * digest algorithm, and certification level, and derives the PDF /SubFilter
  * from the selected profile.
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

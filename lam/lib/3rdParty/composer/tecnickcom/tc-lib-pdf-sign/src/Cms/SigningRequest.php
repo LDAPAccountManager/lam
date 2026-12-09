@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * SigningRequest.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -36,7 +35,6 @@ use Com\Tecnick\Pdf\Sign\Exception;
  * key to that pair, or protect the channel, to catch a request edited into a
  * different valid one.
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

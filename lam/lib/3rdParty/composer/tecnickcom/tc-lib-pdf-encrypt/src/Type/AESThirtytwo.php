@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * AESThirtytwo.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfEncrypt
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Pdf\Encrypt\Type;
  * AESThirtytwo
  * 32 bytes = 256 bit
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfEncrypt
  * @author    Nicola Asuni <info@tecnick.com>

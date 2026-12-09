@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * FilterType.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Pdf\Filter\Exception as PPException;
  * Backed enum of the standard PDF stream filters (PDF 32000-1:2008 §7.4).
  * The backing value of each case is the PDF filter name.
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfFilter
  * @author    Nicola Asuni <info@tecnick.com>

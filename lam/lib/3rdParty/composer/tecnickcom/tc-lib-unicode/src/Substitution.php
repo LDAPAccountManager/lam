@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Substitution.php
  *
- * @since     2026-04-30
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -32,7 +31,6 @@ use Com\Tecnick\Unicode\Substitution\Thai as ThaiHandler;
  * applies the matching per-script handlers in sequence: Thai, Devanagari, Hangul.
  * Codepoints of unsupported scripts are passed through unmodified.
  *
- * @since     2026-04-30
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

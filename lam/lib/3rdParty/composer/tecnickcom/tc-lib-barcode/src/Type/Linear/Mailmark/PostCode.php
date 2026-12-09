@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * PostCode.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  * character types. Each pattern has its own block of values, and the blocks
  * follow one another in the order the patterns are listed, starting at one.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

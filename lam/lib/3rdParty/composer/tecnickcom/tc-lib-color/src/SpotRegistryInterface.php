@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * SpotRegistryInterface.php
  *
- * @since     2026-08-26
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use Com\Tecnick\Color\Model\Lab;
  *
  * Implemented by Spot.
  *
- * @since     2026-08-26
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>

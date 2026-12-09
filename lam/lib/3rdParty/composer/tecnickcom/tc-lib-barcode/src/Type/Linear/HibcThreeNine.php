@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * HibcThreeNine.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -35,7 +34,6 @@ use Com\Tecnick\Barcode\Type\HibcPayload;
  * HIBC and HIBCC are trademarks of the Health Industry Business
  * Communications Council.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * SignedDataVerifier.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -40,7 +39,6 @@ use Com\Tecnick\Pdf\Sign\Exception;
  * certificate it names and has not been altered since. Whether that certificate
  * is trusted stays the host's question.
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

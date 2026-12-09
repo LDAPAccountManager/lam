@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * PageBoxType.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfPage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Pdf\Page\Exception as PageException;
  * Backed enum for the PDF page boundary box names. The backing value of each
  * case matches an entry of Box::BOX validated by Box::setBox().
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfPage
  * @author    Nicola Asuni <info@tecnick.com>

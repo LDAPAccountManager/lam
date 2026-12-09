@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Compaction.php
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Barcode\Type\Square\QrCode;
  * Encodation modes of the QrCode Barcode type class, sections 7.4.3 to 7.4.7 of
  * ISO/IEC 18004.
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

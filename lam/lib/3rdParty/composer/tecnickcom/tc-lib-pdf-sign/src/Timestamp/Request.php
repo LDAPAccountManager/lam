@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Request.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ namespace Com\Tecnick\Pdf\Sign\Timestamp;
  * RFC 3161 section 2.4.2 requires the requester to check against the returned
  * token.
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * MicroQrEncodingMode.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Barcode\Type\Square\MicroQrCode;
  * Backed enum for the Micro QR Code encodation mode. The Kanji, ECI, FNC1 and
  * structured append modes are not available.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

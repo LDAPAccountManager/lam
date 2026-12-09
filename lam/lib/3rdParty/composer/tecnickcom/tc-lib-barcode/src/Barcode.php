@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Barcode.php
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  *
  * Barcode factory class
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Encoding.php
  *
- * @since       2011-05-23
  * @category    Library
  * @package     UnicodeData
  * @author      Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\Unicode\Data;
  *
  * Font encoding maps: character code to glyph name for each supported encoding.
  *
- * @since       2011-05-23
  * @category    Library
  * @package     UnicodeData
  * @author      Nicola Asuni <info@tecnick.com>

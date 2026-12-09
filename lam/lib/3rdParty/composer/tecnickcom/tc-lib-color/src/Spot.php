@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Spot.php
  *
- * @since     2015-02-21
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>
@@ -30,7 +29,6 @@ use Com\Tecnick\Color\Model\Lab;
  * Extension points: getSpotColor() and the protected resolveSpotColorData().
  * The registry mutators and the PDF emitters are final.
  *
- * @since     2015-02-21
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>
@@ -207,6 +205,17 @@ class Spot extends \Com\Tecnick\Color\Web implements SpotRegistryInterface
         }
 
         return $out;
+    }
+
+    /**
+     * Return true when a spot color with the given name is registered.
+     *
+     * @param string $name Full name of the spot color.
+     */
+    final public function hasSpotColor(string $name): bool
+    {
+        $key = $this->normalizeSpotColorName($name);
+        return $key !== '' && isset($this->spot_colors[$key]);
     }
 
     /**
@@ -636,6 +645,8 @@ class Spot extends \Com\Tecnick\Color\Web implements SpotRegistryInterface
                 $body = $this->getPdfLabSeparation($color['name'], $color['lab']);
             } elseif ($this->isCmykSpotColor($color['color'])) {
                 $body = $this->getPdfCmykSeparation($color['name'], $color['color']);
+
+                // @mago-expect analysis:unreachable-else-clause
             } else {
                 // neither a Lab nor a CMYK spot color: no object number is consumed
                 continue;

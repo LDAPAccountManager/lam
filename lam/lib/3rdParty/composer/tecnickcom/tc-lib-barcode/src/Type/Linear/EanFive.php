@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * EanFive.php
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Barcode\Type\Linear;
  * EanFive Barcode type class
  * EAN 5-Digits UPC-Based Extension
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

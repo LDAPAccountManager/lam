@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Exception.php
  *
- * @since     2015-02-21
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ namespace Com\Tecnick\Color;
  * Raised for an invalid input condition: an unparsable color string, an unknown
  * color or spot color name, a PDF resource that cannot be referenced.
  *
- * @since     2015-02-21
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>

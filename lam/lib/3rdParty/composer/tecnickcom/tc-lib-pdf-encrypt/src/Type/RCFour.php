@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * RCFour.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfEncrypt
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Encrypt\Exception as EncException;
  *
  * RC4 is the standard encryption algorithm used in PDF format
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfEncrypt
  * @author    Nicola Asuni <info@tecnick.com>

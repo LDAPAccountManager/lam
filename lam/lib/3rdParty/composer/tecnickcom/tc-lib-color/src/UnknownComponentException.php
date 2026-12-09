@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * UnknownComponentException.php
  *
- * @since     2026-08-26
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ namespace Com\Tecnick\Color;
  * It extends LogicException and is not caught by the lenient accessors
  * tryGetColorObj() and getColorObject().
  *
- * @since     2026-08-26
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * HanXinEccLevel.php
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\Barcode\Type\Square\HanXin;
  *
  * Backed enum for the Han Xin Code error correction level.
  *
- * @since       2026-09-02
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

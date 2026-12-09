@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * BlendMode.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfGraph
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Pdf\Graph;
  * Backed enum of the PDF blend modes (PDF 32000-1:2008 - 11.3.5).
  * The backing value of each case is the /BM name.
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfGraph
  * @author    Nicola Asuni <info@tecnick.com>

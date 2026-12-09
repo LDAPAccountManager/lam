@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Data.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\Barcode\Type\Square\MicroQrCode;
  *
  * Symbol tables for the MicroQrCode Barcode type class
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

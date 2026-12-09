@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Orientation.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfPage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Pdf\Page;
  * Backed enum for the requested page orientation: 'P' (portrait), 'L'
  * (landscape) or '' (auto-detect from the page dimensions).
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfPage
  * @author    Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Draw.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfGraph
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ use Com\Tecnick\Pdf\Graph\Exception as GraphException;
 /**
  * Com\Tecnick\Pdf\Graph\Draw
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfGraph
  * @author    Nicola Asuni <info@tecnick.com>
@@ -33,6 +31,11 @@ use Com\Tecnick\Pdf\Graph\Exception as GraphException;
  * @link      https://github.com/tecnickcom/tc-lib-pdf-graph
  *
  * @phpstan-import-type StyleDataOpt from \Com\Tecnick\Pdf\Graph\Base
+ *
+ * @phpstan-type TPoint array{0: float, 1: float}
+ * @phpstan-type TBezierCurve array{0: TPoint, 1: TPoint, 2: TPoint, 3: TPoint}
+ * @phpstan-type TCornerRadii array{TR: TPoint, BR: TPoint, BL: TPoint, TL: TPoint}
+ * @phpstan-type TCornerRadiiOpt array{TR?: TPoint, BR?: TPoint, BL?: TPoint, TL?: TPoint}
  *
  * @SuppressWarnings("PHPMD.ExcessiveClassComplexity")
  */
@@ -548,9 +551,6 @@ class Draw extends \Com\Tecnick\Pdf\Graph\Gradient
      * @param StyleDataOpt       $style  Style.
      *
      * @return string PDF command
-     *
-     * @SuppressWarnings("PHPMD.CyclomaticComplexity")
-     * @SuppressWarnings("PHPMD.NPathComplexity")
      */
     public function getRoundedRect(
         float $posx,
@@ -567,15 +567,7 @@ class Draw extends \Com\Tecnick\Pdf\Graph\Gradient
         $corner = \str_pad(\substr($corner, 0, 4), 4, '1');
 
         // a negative extent becomes a positive one with a shifted origin
-        if ($width < 0) {
-            $posx += $width;
-            $width = -$width;
-        }
-
-        if ($height < 0) {
-            $posy += $height;
-            $height = -$height;
-        }
+        $this->normalizeRectExtent($posx, $posy, $width, $height);
 
         // the corner radii are limited to half of each side
         $hrad = \max(0.0, \min($hrad, $width / 2));
@@ -586,46 +578,304 @@ class Draw extends \Com\Tecnick\Pdf\Graph\Gradient
             return $this->getBasicRect($posx, $posy, $width, $height, $mode, $style);
         }
 
-        $out = $this->getStyleCmd($style);
-        $out .= $corner[3] !== '0' ? $this->getRawPoint($posx + $hrad, $posy) : $this->getRawPoint($posx, $posy);
-
-        $posxc = $posx + $width - $hrad;
-        $posyc = $posy + $vrad;
-        $out .= $this->getRawLine($posxc, $posy);
-        $arc = (4 / 3) * (\sqrt(2) - 1);
-        $harc = $hrad * $arc;
-        $varc = $vrad * $arc;
-
-        $out .= $corner[0] !== '0'
-            ? $this->getRawCurve($posxc + $harc, $posyc - $vrad, $posxc + $hrad, $posyc - $varc, $posxc + $hrad, $posyc)
-            : $this->getRawLine($posx + $width, $posy);
-
-        $posxc = $posx + $width - $hrad;
-        $posyc = $posy + $height - $vrad;
-        $out .= $this->getRawLine($posx + $width, $posyc);
-
-        $out .= $corner[1] !== '0'
-            ? $this->getRawCurve($posxc + $hrad, $posyc + $varc, $posxc + $harc, $posyc + $vrad, $posxc, $posyc + $vrad)
-            : $this->getRawLine($posx + $width, $posy + $height);
-
-        $posxc = $posx + $hrad;
-        $posyc = $posy + $height - $vrad;
-        $out .= $this->getRawLine($posxc, $posy + $height);
-
-        $out .= $corner[2] !== '0'
-            ? $this->getRawCurve($posxc - $harc, $posyc + $vrad, $posxc - $hrad, $posyc + $varc, $posxc - $hrad, $posyc)
-            : $this->getRawLine($posx, $posy + $height);
-
-        $posxc = $posx + $hrad;
-        $posyc = $posy + $vrad;
-        $out .= $this->getRawLine($posx, $posyc);
-
-        $out .= $corner[3] !== '0'
-            ? $this->getRawCurve($posxc - $hrad, $posyc - $varc, $posxc - $harc, $posyc - $vrad, $posxc, $posyc - $vrad)
-            : $this->getRawLine($posx, $posy);
+        $radii = ['TR' => [$hrad, $vrad], 'BR' => [$hrad, $vrad], 'BL' => [$hrad, $vrad], 'TL' => [$hrad, $vrad]];
+        $rounded = [
+            'TR' => $corner[0] !== '0',
+            'BR' => $corner[1] !== '0',
+            'BL' => $corner[2] !== '0',
+            'TL' => $corner[3] !== '0',
+        ];
 
         // a stroking mode closes the subpath to join the first and last segments
-        return $out . $this->getPathPaintOp($this->getModeWithClose($mode));
+        return (
+            $this->getStyleCmd($style)
+            . $this->getRoundedRectPath($posx, $posy, $width, $height, $radii, $rounded)
+            . $this->getPathPaintOp($this->getModeWithClose($mode))
+        );
+    }
+
+    /**
+     * Draws a rectangle with a separate radius pair for each corner.
+     * A corner with a zero or negative radius on one axis is square. When the radii of the
+     * two corners on one side exceed the side length, all radii are scaled down by the same
+     * factor, so that the corner curves do not overlap.
+     * getRoundedRect() instead limits each radius to half of each side and keeps a corner
+     * curved when only one radius is zero.
+     *
+     * @param float              $posx   Abscissa of upper-left corner.
+     * @param float              $posy   Ordinate of upper-left corner.
+     * @param float              $width  Width.
+     * @param float              $height Height.
+     * @param TCornerRadiiOpt    $radii  Horizontal and vertical radius of each corner, keyed by
+     *                                   'TL' (top left), 'TR' (top right), 'BR' (bottom right) and
+     *                                   'BL' (bottom left). Missing corners are square; other
+     *                                   keys are ignored.
+     * @param string|PathPaintOp $mode   Mode of rendering. @see getPathPaintOp()
+     * @param StyleDataOpt       $style  Style.
+     *
+     * @return string PDF command
+     */
+    public function getRoundedRectCorners(
+        float $posx,
+        float $posy,
+        float $width,
+        float $height,
+        array $radii,
+        string|PathPaintOp $mode = 'S',
+        array $style = [],
+    ): string {
+        $this->normalizeRectExtent($posx, $posy, $width, $height);
+        $radii = $this->getRoundedRectRadii($width, $height, $radii);
+        $rounded = [];
+        foreach ($radii as $key => $rad) {
+            $rounded[$key] = $rad[0] > 0.0;
+        }
+
+        if (!\in_array(true, $rounded, true)) {
+            return $this->getBasicRect($posx, $posy, $width, $height, $mode, $style);
+        }
+
+        return (
+            $this->getStyleCmd($style)
+            . $this->getRoundedRectPath($posx, $posy, $width, $height, $radii, $rounded)
+            . $this->getPathPaintOp($this->getModeWithClose($mode))
+        );
+    }
+
+    /**
+     * Draws one side of a rectangle with a separate radius pair for each corner (see
+     * getRoundedRectCorners()). The side runs from the middle of its start corner curve to
+     * the middle of its end corner curve, clockwise; with square corners it is the straight
+     * side between the two corners.
+     *
+     * @param float           $posx   Abscissa of upper-left corner.
+     * @param float           $posy   Ordinate of upper-left corner.
+     * @param float           $width  Width.
+     * @param float           $height Height.
+     * @param TCornerRadiiOpt $radii  Corner radii (see getRoundedRectCorners()).
+     * @param int             $side   Side: 0 = top, 1 = right, 2 = bottom, 3 = left.
+     * @param StyleDataOpt    $style  Line style to apply.
+     *
+     * @return string PDF command
+     */
+    public function getRoundedRectSide(
+        float $posx,
+        float $posy,
+        float $width,
+        float $height,
+        array $radii,
+        int $side,
+        array $style = [],
+    ): string {
+        $corners = [0 => ['TL', 'TR'], 1 => ['TR', 'BR'], 2 => ['BR', 'BL'], 3 => ['BL', 'TL']];
+        if (!isset($corners[$side])) {
+            return '';
+        }
+
+        $this->normalizeRectExtent($posx, $posy, $width, $height);
+        $radii = $this->getRoundedRectRadii($width, $height, $radii);
+        $arcs = $this->getRoundedRectArcs($posx, $posy, $width, $height, $radii);
+        [$start, $end] = $corners[$side];
+        $tail = $this->splitBezierCurve($arcs[$start])[1];
+        $head = $this->splitBezierCurve($arcs[$end])[0];
+        $out = $this->getStyleCmd($style) . $this->getRawPoint($tail[0][0], $tail[0][1]);
+        if ($radii[$start][0] > 0.0) {
+            $out .= $this->getRawCurve($tail[1][0], $tail[1][1], $tail[2][0], $tail[2][1], $tail[3][0], $tail[3][1]);
+        }
+
+        $out .= $this->getRawLine($head[0][0], $head[0][1]);
+        if ($radii[$end][0] > 0.0) {
+            $out .= $this->getRawCurve($head[1][0], $head[1][1], $head[2][0], $head[2][1], $head[3][0], $head[3][1]);
+        }
+
+        return $out . $this->getPathPaintOp('S');
+    }
+
+    /**
+     * Turns a negative rectangle extent into a positive one with a shifted origin.
+     *
+     * @param float $posx   Abscissa of upper-left corner.
+     * @param float $posy   Ordinate of upper-left corner.
+     * @param float $width  Width.
+     * @param float $height Height.
+     */
+    protected function normalizeRectExtent(float &$posx, float &$posy, float &$width, float &$height): void
+    {
+        if ($width < 0) {
+            $posx += $width;
+            $width = -$width;
+        }
+
+        if ($height < 0) {
+            $posy += $height;
+            $height = -$height;
+        }
+    }
+
+    /**
+     * Returns the radius pair of every corner of a rectangle: square corners as zero pairs,
+     * and all radii scaled down when two corners on one side exceed the side length.
+     *
+     * @param float           $width  Width.
+     * @param float           $height Height.
+     * @param TCornerRadiiOpt $radii  Corner radii.
+     *
+     * @return TCornerRadii
+     */
+    protected function getRoundedRectRadii(float $width, float $height, array $radii): array
+    {
+        $out = ['TR' => [0.0, 0.0], 'BR' => [0.0, 0.0], 'BL' => [0.0, 0.0], 'TL' => [0.0, 0.0]];
+        foreach (\array_keys($out) as $key) {
+            $hrad = $radii[$key][0] ?? 0.0;
+            $vrad = $radii[$key][1] ?? 0.0;
+            if ($hrad > 0.0 && $vrad > 0.0) {
+                $out[$key] = [$hrad, $vrad];
+            }
+        }
+
+        $sums = [
+            [$out['TL'][0] + $out['TR'][0], $width],
+            [$out['BL'][0] + $out['BR'][0], $width],
+            [$out['TL'][1] + $out['BL'][1], $height],
+            [$out['TR'][1] + $out['BR'][1], $height],
+        ];
+        $scale = 1.0;
+        foreach ($sums as [$sum, $length]) {
+            if ($sum <= $length) {
+                continue;
+            }
+
+            $scale = \min($scale, $length / $sum);
+        }
+
+        if ($scale < 1.0) {
+            foreach ($out as $key => $rad) {
+                $out[$key] = [$rad[0] * $scale, $rad[1] * $scale];
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * Returns the Bezier points of the four corner curves of a rectangle, clockwise from the
+     * top-right corner. Each curve approximates a quarter ellipse from the end of one side to
+     * the start of the next; a zero radius pair gives four points at the corner.
+     *
+     * @param float        $posx   Abscissa of upper-left corner.
+     * @param float        $posy   Ordinate of upper-left corner.
+     * @param float        $width  Width.
+     * @param float        $height Height.
+     * @param TCornerRadii $radii  Corner radii.
+     *
+     * @return array{TR: TBezierCurve, BR: TBezierCurve, BL: TBezierCurve, TL: TBezierCurve}
+     */
+    protected function getRoundedRectArcs(float $posx, float $posy, float $width, float $height, array $radii): array
+    {
+        $arc = (4 / 3) * (\sqrt(2) - 1);
+        [$trh, $trv] = $radii['TR'];
+        [$brh, $brv] = $radii['BR'];
+        [$blh, $blv] = $radii['BL'];
+        [$tlh, $tlv] = $radii['TL'];
+        $right = $posx + $width;
+        $bottom = $posy + $height;
+
+        return [
+            'TR' => [
+                [$right - $trh, $posy],
+                [$right - $trh + ($trh * $arc), $posy],
+                [$right, $posy + $trv - ($trv * $arc)],
+                [$right, $posy + $trv],
+            ],
+            'BR' => [
+                [$right, $bottom - $brv],
+                [$right, $bottom - $brv + ($brv * $arc)],
+                [$right - $brh + ($brh * $arc), $bottom],
+                [$right - $brh, $bottom],
+            ],
+            'BL' => [
+                [$posx + $blh, $bottom],
+                [$posx + $blh - ($blh * $arc), $bottom],
+                [$posx, $bottom - $blv + ($blv * $arc)],
+                [$posx, $bottom - $blv],
+            ],
+            'TL' => [
+                [$posx, $posy + $tlv],
+                [$posx, $posy + $tlv - ($tlv * $arc)],
+                [$posx + $tlh - ($tlh * $arc), $posy],
+                [$posx + $tlh, $posy],
+            ],
+        ];
+    }
+
+    /**
+     * Returns the path construction operators of a closed rectangle outline starting on the
+     * top side: each corner is drawn as its curve when rounded, otherwise as a line through
+     * the corner point.
+     *
+     * @param float               $posx    Abscissa of upper-left corner.
+     * @param float               $posy    Ordinate of upper-left corner.
+     * @param float               $width   Width.
+     * @param float               $height  Height.
+     * @param TCornerRadii        $radii   Corner radii.
+     * @param array<string, bool> $rounded Rounded state of each corner.
+     *
+     * @return string PDF command
+     */
+    protected function getRoundedRectPath(
+        float $posx,
+        float $posy,
+        float $width,
+        float $height,
+        array $radii,
+        array $rounded,
+    ): string {
+        $arcs = $this->getRoundedRectArcs($posx, $posy, $width, $height, $radii);
+        $corners = [
+            'TR' => [$posx + $width, $posy],
+            'BR' => [$posx + $width, $posy + $height],
+            'BL' => [$posx, $posy + $height],
+            'TL' => [$posx, $posy],
+        ];
+        $out = $rounded['TL'] ?? false
+            ? $this->getRawPoint($arcs['TL'][3][0], $arcs['TL'][3][1])
+            : $this->getRawPoint($posx, $posy);
+        foreach ($arcs as $key => $pts) {
+            $out .= $this->getRawLine($pts[0][0], $pts[0][1]);
+            if ($rounded[$key] ?? false) {
+                $out .= $this->getRawCurve($pts[1][0], $pts[1][1], $pts[2][0], $pts[2][1], $pts[3][0], $pts[3][1]);
+                continue;
+            }
+
+            if ($radii[$key][0] > 0.0 || $radii[$key][1] > 0.0) {
+                $out .= $this->getRawLine($corners[$key][0], $corners[$key][1]);
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * Splits a cubic Bezier curve at its parameter midpoint (de Casteljau).
+     *
+     * @param TBezierCurve $pts Start point, two control points and end point.
+     *
+     * @return array{0: TBezierCurve, 1: TBezierCurve} First and second half.
+     */
+    protected function splitBezierCurve(array $pts): array
+    {
+        [$pt0, $pt1, $pt2, $pt3] = $pts;
+        $mid01 = [($pt0[0] + $pt1[0]) / 2, ($pt0[1] + $pt1[1]) / 2];
+        $mid12 = [($pt1[0] + $pt2[0]) / 2, ($pt1[1] + $pt2[1]) / 2];
+        $mid23 = [($pt2[0] + $pt3[0]) / 2, ($pt2[1] + $pt3[1]) / 2];
+        $left = [($mid01[0] + $mid12[0]) / 2, ($mid01[1] + $mid12[1]) / 2];
+        $right = [($mid12[0] + $mid23[0]) / 2, ($mid12[1] + $mid23[1]) / 2];
+        $mid = [($left[0] + $right[0]) / 2, ($left[1] + $right[1]) / 2];
+
+        return [
+            [$pt0, $mid01, $left,  $mid],
+            [$mid, $right, $mid23, $pt3],
+        ];
     }
 
     /**

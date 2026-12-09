@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * FontSubsetCacheInterface.php
  *
- * @since     2026-06-16
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -30,7 +29,6 @@ namespace Com\Tecnick\Pdf\Font;
  * The library never evicts entries: expiration and size limits are up to the
  * implementation.
  *
- * @since     2026-06-16
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

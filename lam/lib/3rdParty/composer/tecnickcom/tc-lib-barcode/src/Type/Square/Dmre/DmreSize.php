@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * DmreSize.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Barcode\Type\Square\Dmre;
  * Backed enum for the DMRE symbol size: the eighteen sizes of ISO/IEC 21471 as
  * rows by columns, or Auto to choose the smallest one that fits the data.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

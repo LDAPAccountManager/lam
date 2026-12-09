@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * XrefStream.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfParser
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Parser\Exception as PPException;
  *
  * Process the cross-reference stream entries
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfParser
  * @author    Nicola Asuni <info@tecnick.com>

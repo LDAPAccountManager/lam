@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * TypeOne.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Unicode\Data\Encoding;
 /**
  * Com\Tecnick\Pdf\Font\Import\TypeOne
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

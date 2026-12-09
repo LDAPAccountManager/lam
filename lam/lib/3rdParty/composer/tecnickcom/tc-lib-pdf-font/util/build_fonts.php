@@ -3,7 +3,6 @@
 /**
  * build_fonts.php
  *
- * @since       2026-10-03
  * @category    Library
  * @package     PdfFont
  * @author      Nicola Asuni <info@tecnick.com>

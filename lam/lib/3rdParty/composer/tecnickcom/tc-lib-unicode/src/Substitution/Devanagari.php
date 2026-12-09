@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Devanagari.php
  *
- * @since     2026-04-30
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -33,7 +32,6 @@ use Com\Tecnick\Unicode\Data\Devanagari as DevanagariData;
  * U+0978-U+097F are recognized as cluster heads. Orphaned matras (no preceding
  * consonant) and unknown codepoints are left unchanged.
  *
- * @since     2026-04-30
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Shaping.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Unicode\Data\Arabic as UniArabic;
  * Arabic shaping: replaces the characters of an isolating run sequence with their
  * positional presentation forms and ligatures.
  *
- * @since     2015-07-13
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

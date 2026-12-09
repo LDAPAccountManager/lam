@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * ImageCacheInterface.php
  *
- * @since     2026-06-16
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -39,7 +38,6 @@ namespace Com\Tecnick\Pdf\Image;
  * deserializes data it MUST disable object restoration
  * (e.g. unserialize($s, ['allowed_classes' => false])).
  *
- * @since     2026-06-16
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>

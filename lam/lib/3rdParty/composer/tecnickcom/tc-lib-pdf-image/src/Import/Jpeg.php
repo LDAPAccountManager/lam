@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Jpeg.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -21,7 +20,6 @@ namespace Com\Tecnick\Pdf\Image\Import;
 /**
  * Com\Tecnick\Pdf\Image\Import\Jpeg
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfImage
  * @author    Nicola Asuni <info@tecnick.com>

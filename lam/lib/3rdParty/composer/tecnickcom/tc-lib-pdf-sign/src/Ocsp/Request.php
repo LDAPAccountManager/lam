@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Request.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Pdf\Sign\Ocsp;
  * An OCSP request together with the CertID it asks about, which RFC 6960 section
  * 3.2 requires the response to be matched against before it is accepted.
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

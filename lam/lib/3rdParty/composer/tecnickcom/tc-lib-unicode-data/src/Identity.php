@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Identity.php
  *
- * @since       2011-05-23
  * @category    Library
  * @package     UnicodeData
  * @author      Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\Unicode\Data;
  *
  * CMap stream for the Identity-H encoding.
  *
- * @since       2011-05-23
  * @category    Library
  * @package     UnicodeData
  * @author      Nicola Asuni <info@tecnick.com>

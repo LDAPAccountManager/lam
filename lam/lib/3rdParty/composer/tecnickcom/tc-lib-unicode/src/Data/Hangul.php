@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Hangul.php
  *
- * @since     2026-04-30
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -33,7 +32,6 @@ namespace Com\Tecnick\Unicode\Data;
  * where T = TBase means "no trailing consonant" (TBase itself is not a
  * trailing consonant; the effective trailing index is 0 in that case).
  *
- * @since     2026-04-30
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

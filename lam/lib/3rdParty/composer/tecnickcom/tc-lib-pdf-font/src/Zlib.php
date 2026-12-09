@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Zlib.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Font\Exception as FontException;
  *
  * Compression and decompression of the stored font artifacts.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

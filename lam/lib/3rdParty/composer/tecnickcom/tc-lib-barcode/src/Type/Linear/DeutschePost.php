@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * DeutschePost.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -30,7 +29,6 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  *
  * Identcode and Leitcode are trademarks of Deutsche Post DHL.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Byte.php
  *
- * @since     2015-07-28
  * @category  Library
  * @package   File
  * @author    Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use RangeException;
  * build: on a 32-bit build the intermediate left shift overflows the platform
  * integer.
  *
- * @since     2015-07-28
  * @category  Library
  * @package   File
  * @author    Nicola Asuni <info@tecnick.com>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Data.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\Barcode\Type\Linear\GsOneDataBar;
  *
  * Tables of the GS1 DataBar family (ISO/IEC 24724)
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

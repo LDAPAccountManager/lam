@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * TrueType.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use Com\Tecnick\Pdf\Font\Zlib;
 /**
  * Com\Tecnick\Pdf\Font\Import\TrueType
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

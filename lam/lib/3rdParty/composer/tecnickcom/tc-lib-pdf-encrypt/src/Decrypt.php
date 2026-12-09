@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Decrypt.php
  *
- * @since     2026-04-30
  * @category  Library
  * @package   PdfEncrypt
  * @author    Nicola Asuni <info@tecnick.com>
@@ -51,7 +50,6 @@ use Com\Tecnick\Pdf\Encrypt\Type\AESnopad;
  *     PDFDocEncoding for R2 to R4, neither of which is applied here, so
  *     non-ASCII passwords may not match other implementations.
  *
- * @since     2026-04-30
  * @category  Library
  * @package   PdfEncrypt
  * @author    Nicola Asuni <info@tecnick.com>

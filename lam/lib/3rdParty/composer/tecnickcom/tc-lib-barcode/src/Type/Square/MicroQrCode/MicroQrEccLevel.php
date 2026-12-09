@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * MicroQrEccLevel.php
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ namespace Com\Tecnick\Barcode\Type\Square\MicroQrCode;
  * QR Code is not available; the version M1 carries error detection only and is
  * selected by the automatic level.
  *
- * @since       2026-09-01
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

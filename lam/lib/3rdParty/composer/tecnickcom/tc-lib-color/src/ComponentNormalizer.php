@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * ComponentNormalizer.php
  *
- * @since     2026-08-26
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Color;
  * Scales a parsed CSS component value into the [0..1] range used by the color
  * models. Held as a collaborator by Css.
  *
- * @since     2026-08-26
  * @category  Library
  * @package   Color
  * @author    Nicola Asuni <info@tecnick.com>

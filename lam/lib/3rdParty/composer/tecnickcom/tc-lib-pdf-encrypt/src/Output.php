@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Output.php
  *
- * @since     2008-01-02
  * @category  Library
  * @package   PdfEncrypt
  * @author    Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ namespace Com\Tecnick\Pdf\Encrypt;
  *
  * Generates the PDF encryption dictionary.
  *
- * @since     2008-01-02
  * @category  Library
  * @package   PdfEncrypt
  * @author    Nicola Asuni <info@tecnick.com>

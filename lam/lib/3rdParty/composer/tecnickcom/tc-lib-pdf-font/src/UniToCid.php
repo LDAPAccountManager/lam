@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * UniToCid.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -21,7 +20,6 @@ namespace Com\Tecnick\Pdf\Font;
 /**
  * Com\Tecnick\Pdf\Font\UniToCid
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

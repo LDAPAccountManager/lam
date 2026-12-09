@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * StepW.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Unicode\Data\Constant as UniConstant;
  *
  * W steps of the Bidirectional Algorithm: resolving weak types (W1 to W7).
  *
- * @since     2015-07-13
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

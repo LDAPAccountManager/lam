@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Arabic.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Unicode\Data\Arabic as UniArabic;
  * Joining_Type of the nearest non-transparent characters around it, as defined by
  * ArabicShaping.txt and section 9.2 of the Unicode standard.
  *
- * @since     2015-07-13
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

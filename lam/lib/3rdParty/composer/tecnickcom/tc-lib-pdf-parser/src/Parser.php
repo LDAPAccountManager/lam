@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Parser.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfParser
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Pdf\Parser\LimitException as PPLimitException;
  *
  * PHP class for parsing PDF documents.
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfParser
  * @author    Nicola Asuni <info@tecnick.com>

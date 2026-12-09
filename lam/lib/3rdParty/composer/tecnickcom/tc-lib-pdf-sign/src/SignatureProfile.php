@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * SignatureProfile.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ namespace Com\Tecnick\Pdf\Sign;
  * Backed enum for the supported signature profiles. The backing value of each
  * case matches the corresponding Config::PROFILE_* constant validated by Config.
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

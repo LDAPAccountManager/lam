@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Datamatrix.php
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>
@@ -30,7 +29,6 @@ use Com\Tecnick\Barcode\Type\Square\Datamatrix\Encode;
  * Datamatrix Barcode type class
  * DATAMATRIX (ISO/IEC 16022)
  *
- * @since       2015-02-21
  * @category    Library
  * @package     Barcode
  * @author      Nicola Asuni <info@tecnick.com>

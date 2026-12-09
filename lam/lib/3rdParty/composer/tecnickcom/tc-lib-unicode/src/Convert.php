@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Convert.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Unicode\Exception as UniException;
  * exception, while a code point that cannot be encoded (negative, surrogate or greater
  * than U+10FFFF) is replaced with '?'.
  *
- * @since     2015-07-13
  * @category  Library
  * @package   Unicode
  * @author    Nicola Asuni <info@tecnick.com>

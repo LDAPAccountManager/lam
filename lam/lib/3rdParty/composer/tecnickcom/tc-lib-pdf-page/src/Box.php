@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Box.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfPage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ use Com\Tecnick\Pdf\Page\Exception as PageException;
 /**
  * Com\Tecnick\Pdf\Page\Box
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfPage
  * @author    Nicola Asuni <info@tecnick.com>
@@ -141,6 +139,18 @@ use Com\Tecnick\Pdf\Page\Exception as PageException;
  *            'SS': float,
  *        }
  *
+ * @phpstan-type PageLabelInput array{
+ *            'style'?: string,
+ *            'prefix'?: string|int|float,
+ *            'start'?: int|float|string,
+ *        }
+ *
+ * @phpstan-type PageLabelData array{
+ *            'style': string,
+ *            'prefix': string,
+ *            'start': int,
+ *        }
+ *
  * @phpstan-type PageData array{
  *        'annotrefs': array<int,int>,
  *        'autobreak': bool,
@@ -156,6 +166,7 @@ use Com\Tecnick\Pdf\Page\Exception as PageException;
  *        'format': string,
  *        'group': int,
  *        'height': float,
+ *        'label'?: PageLabelData,
  *        'margin': PageMarginData,
  *        'n': int,
  *        'num': int,
@@ -187,6 +198,7 @@ use Com\Tecnick\Pdf\Page\Exception as PageException;
  *        'format'?: string,
  *        'group'?: int,
  *        'height'?: float,
+ *        'label'?: PageLabelInput,
  *        'margin'?: array{
  *            'booklet'?: bool,
  *            'CB'?: float,
