@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace Jose\Component\Console;
 
-use InvalidArgumentException;
-use Jose\Component\KeyManagement\JWKFactory;
+use Jose\Component\Core\Exception\InvalidArgumentException;
 use Override;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputArgument;
@@ -37,7 +36,8 @@ final class P12CertificateLoaderCommand extends GeneratorCommand
             throw new InvalidArgumentException('Invalid secret');
         }
         $args = $this->getOptions($input);
-        $jwk = JWKFactory::createFromPKCS12CertificateFile($file, $password, $args);
+        $jwk = $this->getJwkFactory()
+            ->fromPKCS12CertificateFile($file, $password, $args);
         $this->prepareJsonOutput($input, $output, $jwk);
 
         return self::SUCCESS;

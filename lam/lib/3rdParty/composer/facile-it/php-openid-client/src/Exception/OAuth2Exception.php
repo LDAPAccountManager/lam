@@ -10,26 +10,22 @@ use Psr\Http\Message\ResponseInterface;
 use Throwable;
 use Override;
 
-use function array_key_exists;
-use function is_array;
 use function json_decode;
-use function sprintf;
 
 /**
- * @psalm-type OAuth2ErrorType = array{}&array{
+ * @psalm-type OAuth2ErrorType = array<string, mixed>&array{
  *     error: string,
  *     error_description?: string,
  *     error_uri?: string,
  *     state?: string,
+ *     ...
  * }
  */
 final class OAuth2Exception extends RuntimeException implements JsonSerializable
 {
-    private string $error;
+    private readonly string $error;
 
-    private ?string $description;
-
-    private ?string $errorUri;
+    private readonly ?string $description;
 
     /**
      * @psalm-param array<string, mixed> $data
@@ -38,7 +34,7 @@ final class OAuth2Exception extends RuntimeException implements JsonSerializable
      */
     public static function isOAuth2Error(array $data): bool
     {
-        return array_key_exists('error', $data);
+        return \array_key_exists('error', $data);
     }
 
     /**
@@ -48,12 +44,12 @@ final class OAuth2Exception extends RuntimeException implements JsonSerializable
     {
         try {
             /** @psalm-var false|array{error?: string, error_description?: string, error_uri?: string}  $data */
-            $data = json_decode((string) $response->getBody(), true, 512, JSON_THROW_ON_ERROR);
-        } catch (JsonException $e) {
+            $data = json_decode((string) $response->getBody(), true, 512, \JSON_THROW_ON_ERROR);
+        } catch (JsonException) {
             throw new RemoteException($response, $response->getReasonPhrase(), $previous);
         }
 
-        if (! is_array($data) || ! isset($data['error'])) {
+        if (! \is_array($data) || ! isset($data['error'])) {
             throw new RemoteException($response, $response->getReasonPhrase(), $previous);
         }
 
@@ -67,7 +63,7 @@ final class OAuth2Exception extends RuntimeException implements JsonSerializable
      */
     public static function fromParameters(array $params, ?Throwable $previous = null): self
     {
-        if (! static::isOAuth2Error($params)) {
+        if (! self::isOAuth2Error($params)) {
             throw new InvalidArgumentException('Invalid OAuth2 exception', 0, $previous);
         }
 
@@ -76,26 +72,25 @@ final class OAuth2Exception extends RuntimeException implements JsonSerializable
             $params['error_description'] ?? null,
             $params['error_uri'] ?? null,
             0,
-            $previous
+            $previous,
         );
     }
 
     public function __construct(
         string $error,
         ?string $description = null,
-        ?string $errorUri = null,
+        private readonly ?string $errorUri = null,
         int $code = 0,
-        ?Throwable $previous = null
+        ?Throwable $previous = null,
     ) {
         $message = $error;
         if (null !== $description) {
-            $message = sprintf('%s (%s)', $description, $error);
+            $message = \sprintf('%s (%s)', $description, $error);
         }
 
         parent::__construct($message, $code, $previous);
         $this->error = $error;
         $this->description = $description;
-        $this->errorUri = $errorUri;
     }
 
     public function getError(): string

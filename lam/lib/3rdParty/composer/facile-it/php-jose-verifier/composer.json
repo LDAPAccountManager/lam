@@ -43,7 +43,7 @@
         "symfony/http-client": "^6.0 || ^7.0 || ^8.0",
         "symfony/polyfill-mbstring": "^1.15",
         "symfony/polyfill-php83": "^1.33",
-        "web-token/jwt-library": "^4.0"
+        "web-token/jwt-library": "^4.3"
     },
     "autoload": {
         "files": [
@@ -63,10 +63,11 @@
         "facile-it/facile-coding-standard": "1.5.0",
         "friendsofphp/php-cs-fixer": "^3.92.3",
         "phpspec/prophecy-phpunit": "^2.0.1",
+        "phpstan/phpstan": "~2.3.7",
         "phpunit/phpunit": "^10.5.60 || ^11.5.46 || ^12.0.0",
-        "rector/rector": "2.3.9",
+        "rector/rector": "2.9.2",
         "spomky-labs/aes-key-wrap": "^7.0",
-        "vimeo/psalm": "^6.14.3"
+        "vimeo/psalm": "^7.0.0"
     },
     "scripts": {
         "rector-check": "rector --dry-run",

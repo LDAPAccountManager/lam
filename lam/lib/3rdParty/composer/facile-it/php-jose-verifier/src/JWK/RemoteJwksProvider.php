@@ -9,7 +9,6 @@ use JsonException;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
-use Psr\Http\Message\RequestInterface;
 
 use function json_decode;
 
@@ -49,7 +48,6 @@ final class RemoteJwksProvider extends AbstractJwksProvider
         $request = $this->requestFactory->createRequest('GET', $this->uri);
 
         foreach ($this->headers as $k => $v) {
-            /** @var RequestInterface $request */
             $request = $request->withHeader($k, $v);
         }
 

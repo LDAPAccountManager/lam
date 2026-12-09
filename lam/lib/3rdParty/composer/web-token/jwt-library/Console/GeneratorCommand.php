@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace Jose\Component\Console;
 
-use InvalidArgumentException;
+use Jose\Component\Core\Exception\InvalidArgumentException;
 use Jose\Component\Core\Util\Base64UrlSafe;
 use Jose\Component\KeyManagement\JWKFactory;
+use Jose\Component\KeyManagement\JWKFactoryInterface;
 use Override;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -14,6 +15,18 @@ use function is_bool;
 
 abstract class GeneratorCommand extends ObjectOutputCommand
 {
+    /**
+     * The factory is injected through a setter and held in a private property, so that nothing this abstract command
+     * publishes changes: the constructor inherited from the Symfony command keeps the signature it always had, and a
+     * subclass that already declares a member of that name is left alone.
+     */
+    private ?JWKFactoryInterface $jwkFactory = null;
+
+    public function setJwkFactory(JWKFactoryInterface $jwkFactory): void
+    {
+        $this->jwkFactory = $jwkFactory;
+    }
+
     #[Override]
     public function isEnabled(): bool
     {
@@ -35,6 +48,9 @@ abstract class GeneratorCommand extends ObjectOutputCommand
             );
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function getOptions(InputInterface $input): array
     {
         $args = [];
@@ -53,6 +69,14 @@ abstract class GeneratorCommand extends ObjectOutputCommand
         }
 
         return $args;
+    }
+
+    /**
+     * Falls back to a default factory, so that the commands stay usable outside of a container.
+     */
+    protected function getJwkFactory(): JWKFactoryInterface
+    {
+        return $this->jwkFactory ??= new JWKFactory();
     }
 
     private function generateKeyID(): string

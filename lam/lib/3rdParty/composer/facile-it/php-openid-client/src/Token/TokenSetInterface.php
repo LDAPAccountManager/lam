@@ -96,7 +96,7 @@ interface TokenSetInterface
      *
      * @psalm-param TokenSetClaimsType $claims
      *
-     * @return $this
+     * @return static
      */
     public function withClaims(array $claims): self;
 }

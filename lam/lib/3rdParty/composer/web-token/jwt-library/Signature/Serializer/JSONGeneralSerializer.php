@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace Jose\Component\Signature\Serializer;
 
-use InvalidArgumentException;
+use Jose\Component\Core\Exception\InvalidPayloadException;
+use Jose\Component\Core\Exception\InvalidSerializationException;
+use Jose\Component\Core\Exception\LogicException;
+use Jose\Component\Core\Exception\UnrecognizedSerializationException;
 use Jose\Component\Core\Util\Base64UrlSafe;
 use Jose\Component\Core\Util\BoundedJsonDecoder;
 use Jose\Component\Core\Util\JsonConverter;
 use Jose\Component\Signature\JWS;
 use Jose\Component\Signature\Signature;
-use LogicException;
 use Override;
 use SensitiveParameter;
 use function array_key_exists;
@@ -74,12 +76,9 @@ final readonly class JSONGeneralSerializer extends Serializer
     public function unserialize(#[SensitiveParameter] string $input): JWS
     {
         $json = new BoundedJsonDecoder();
-        $data = $json->decode($input);
-        if (! is_array($data)) {
-            throw new InvalidArgumentException('Unsupported input.');
-        }
-        if (! isset($data['signatures'])) {
-            throw new InvalidArgumentException('Unsupported input.');
+        $data = $json->decodeSerialization($input);
+        if (! is_array($data) || ! isset($data['signatures'])) {
+            throw new UnrecognizedSerializationException('Unsupported input.');
         }
 
         $isPayloadEncoded = null;
@@ -87,7 +86,7 @@ final readonly class JSONGeneralSerializer extends Serializer
         $signatures = [];
         foreach ($data['signatures'] as $signature) {
             if (! isset($signature['signature'])) {
-                throw new InvalidArgumentException('Unsupported input.');
+                throw new InvalidSerializationException('Unsupported input.');
             }
             [$encodedProtectedHeader, $protectedHeader, $header] = $this->processHeaders($signature, $json);
             $signatures[] = [
@@ -122,7 +121,7 @@ final readonly class JSONGeneralSerializer extends Serializer
             return $this->isPayloadEncoded($protectedHeader);
         }
         if ($this->isPayloadEncoded($protectedHeader) !== $isPayloadEncoded) {
-            throw new InvalidArgumentException('Foreign payload encoding detected.');
+            throw new InvalidPayloadException('Foreign payload encoding detected.');
         }
 
         return $isPayloadEncoded;

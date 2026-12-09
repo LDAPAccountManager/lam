@@ -4,29 +4,53 @@ declare(strict_types=1);
 
 namespace Jose\Component\Checker;
 
+use Jose\Component\Core\Util\InheritanceChecker;
 use function array_key_exists;
 use function count;
+use function get_debug_type;
 use function sprintf;
+use function trigger_deprecation;
 
 /**
  * This class manages claim checkers and performs claim checks.
+ *
+ * The set of checkers is fixed at construction time: a manager expresses a policy that no consumer is allowed to widen
+ * afterwards. It holds one checker per claim, so the rules of a claim belong in a single checker.
+ *
+ * @final The class will be final in 5.0.0: implement ClaimCheckerManagerInterface and decorate the service instead of
+ * extending it.
+ *
  * @see \Jose\Tests\Component\Checker\ClaimCheckerManagerTest
  */
-class ClaimCheckerManager
+class ClaimCheckerManager implements ClaimCheckerManagerInterface
 {
     /**
      * @var ClaimChecker[]
      */
-    private array $checkers = [];
+    private readonly array $checkers;
 
     /**
      * @param ClaimChecker[] $checkers
      */
     public function __construct(iterable $checkers)
     {
+        InheritanceChecker::warnIfExtended(static::class, self::class, ClaimCheckerManagerInterface::class);
+        $indexedCheckers = [];
         foreach ($checkers as $checker) {
-            $this->add($checker);
+            $claim = $checker->supportedClaim();
+            if (isset($indexedCheckers[$claim]) && $indexedCheckers[$claim] !== $checker) {
+                trigger_deprecation(
+                    'web-token/jwt-library',
+                    '4.3.0',
+                    'Building a claim checker manager with more than one checker of the claim "%s" is deprecated and will not be possible in 5.0.0: only the last one is kept, so "%s" replaces "%s", which never runs. Combine the rules of a claim in a single checker.',
+                    $claim,
+                    get_debug_type($checker),
+                    get_debug_type($indexedCheckers[$claim])
+                );
+            }
+            $indexedCheckers[$claim] = $checker;
         }
+        $this->checkers = $indexedCheckers;
     }
 
     /**
@@ -60,12 +84,6 @@ class ClaimCheckerManager
         }
 
         return $checkedClaims;
-    }
-
-    private function add(ClaimChecker $checker): void
-    {
-        $claim = $checker->supportedClaim();
-        $this->checkers[$claim] = $checker;
     }
 
     /**

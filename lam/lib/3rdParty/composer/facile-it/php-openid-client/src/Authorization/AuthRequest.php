@@ -12,10 +12,11 @@ use function array_diff_key;
 use function array_flip;
 use function array_keys;
 use function array_merge;
-use function count;
 use function implode;
 
 /**
+ * @api
+ *
  * @psalm-type AuthRequestParams = array{client_id: string, redirect_uri: string, scope: string, response_type: string, response_mode: string, state?: string, nonce?: string, display?: string, prompt?: string, max_age?: int, ui_locales?: string, id_token_hint?: string, login_hint?: string, acr_values?: string, request?: string, code_challenge?: string, code_challenge_method?: string}
  */
 final class AuthRequest implements AuthRequestInterface
@@ -39,7 +40,7 @@ final class AuthRequest implements AuthRequestInterface
     public function __construct(
         string $clientId,
         string $redirectUri,
-        array $params = []
+        array $params = [],
     ) {
         $defaults = [
             'scope' => 'openid',
@@ -61,20 +62,18 @@ final class AuthRequest implements AuthRequestInterface
      * @param array<string, mixed> $params
      *
      * @psalm-param array{client_id: string, redirect_uri: string} $params
-     *
-     * @return static
      */
     public static function fromParams(array $params): self
     {
         $missingKeys = array_diff(self::$requiredKeys, array_keys($params));
-        if (0 !== count($missingKeys)) {
+        if (0 !== \count($missingKeys)) {
             throw new InvalidArgumentException(implode(', ', $missingKeys) . ' keys not provided');
         }
 
-        return new static(
+        return new self(
             $params['client_id'],
             $params['redirect_uri'],
-            $params
+            $params,
         );
     }
 
@@ -256,7 +255,7 @@ final class AuthRequest implements AuthRequestInterface
 
         $instance->params = $params;
 
-        if (0 === count(array_diff_key($instance->params, array_flip(self::$requiredKeys)))) {
+        if (0 === \count(array_diff_key($instance->params, array_flip(self::$requiredKeys)))) {
             throw new InvalidArgumentException(implode(', ', self::$requiredKeys) . ' should be provided');
         }
 

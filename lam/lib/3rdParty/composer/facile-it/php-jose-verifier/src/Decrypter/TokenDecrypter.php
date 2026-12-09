@@ -95,13 +95,12 @@ final class TokenDecrypter implements TokenDecrypterInterface
         $enc = $header['enc'] ?? '';
 
         if (preg_match('/^(?:RSA|ECDH)/', $alg)) {
-            $jwks = JWKSet::createFromKeyData($this->jwksProvider->getJwks());
-        } else {
-            $jwk = jose_secret_key($this->clientSecret ?? '', $alg === 'dir' ? $enc : $alg);
-            $jwks = new JWKSet([$jwk]);
+            return JWKSet::createFromKeyData($this->jwksProvider->getJwks());
         }
 
-        return $jwks;
+        $jwk = jose_secret_key($this->clientSecret ?? '', $alg === 'dir' ? $enc : $alg);
+
+        return new JWKSet([$jwk]);
     }
 
     /**
@@ -135,11 +134,10 @@ final class TokenDecrypter implements TokenDecrypterInterface
         );
 
         try {
-            return $jweLoader->loadAndDecryptWithKeySet(
+            return $jweLoader->loadAndDecrypt(
                 $jwt,
                 $this->buildJwks($jwt),
-                $recipient,
-            )->getPayload();
+            )->getJwe()->getPayload();
         } catch (Throwable $e) {
             throw new InvalidTokenException('Unable to decrypt JWE', 0, $e);
         }
@@ -171,7 +169,7 @@ final class TokenDecrypter implements TokenDecrypterInterface
             KeyEncryption\PBES2HS256A128KW::class,
             KeyEncryption\PBES2HS384A192KW::class,
             KeyEncryption\PBES2HS512A256KW::class,
-            KeyEncryption\RSA15::class,
+            \Jose\Rsa15\KeyEncryption\RSA15::class,
             KeyEncryption\RSAOAEP::class,
             KeyEncryption\RSAOAEP256::class,
             ContentEncryption\A128GCM::class,

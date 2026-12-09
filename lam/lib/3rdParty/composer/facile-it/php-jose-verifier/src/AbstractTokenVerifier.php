@@ -106,8 +106,10 @@ abstract class AbstractTokenVerifier implements TokenVerifierInterface
             $expectedIssuer = str_replace('{tenantid}', (string) ($payload['tid'] ?? ''), $expectedIssuer);
         }
 
+        $unsecured = 'none' === $this->expectedAlg;
+
         $validator = Validate::withToken($jwt)
-            ->withJWKSet($this->buildJwks($jwt))
+            ->withJWKSet($unsecured ? new JWKSet([]) : $this->buildJwks($jwt))
             ->withClaim(new IssuerChecker([$expectedIssuer], true))
             ->withClaim(new IssuedAtChecker($this->clock, $this->clockTolerance, true))
             ->withClaim(new AudienceChecker($this->clientId, true))
@@ -120,6 +122,9 @@ abstract class AbstractTokenVerifier implements TokenVerifierInterface
 
         if (null !== $this->expectedAlg) {
             $validator = $validator->withHeader(new AlgorithmChecker([$this->expectedAlg], true));
+            if ($unsecured) {
+                $validator = $validator->withUnsecuredAllowed();
+            }
         }
 
         if (null !== $this->nonce) {

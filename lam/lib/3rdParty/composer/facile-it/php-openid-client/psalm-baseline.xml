@@ -1,13 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="6.14.3@d0b040a91f280f071c1abcb1b77ce3822058725a">
+<files psalm-version="7.22.1@9a62015d2e17c4d4a8f5299f503bfcc889920e00">
+  <file src="src/Exception/OAuth2Exception.php">
+    <TypeDoesNotContainType>
+      <code><![CDATA[self::isOAuth2Error($params)]]></code>
+    </TypeDoesNotContainType>
+  </file>
   <file src="src/Issuer/Metadata/Provider/CachedProviderDecorator.php">
     <UnusedPsalmSuppress>
       <code><![CDATA[MixedReturnTypeCoercion]]></code>
     </UnusedPsalmSuppress>
+    <WeakHash>
+      <code><![CDATA[sha1($uri)]]></code>
+    </WeakHash>
   </file>
   <file src="src/Issuer/Metadata/Provider/DiscoveryProvider.php">
     <UnusedPsalmSuppress>
       <code><![CDATA[MixedReturnTypeCoercion]]></code>
     </UnusedPsalmSuppress>
+  </file>
+  <file src="src/functions/get_endpoint_uri.php">
+    <MixedAssignment>
+      <code><![CDATA[$endpoint]]></code>
+    </MixedAssignment>
   </file>
 </files>

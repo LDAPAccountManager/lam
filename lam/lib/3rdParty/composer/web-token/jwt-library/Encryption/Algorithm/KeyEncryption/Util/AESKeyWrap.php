@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Jose\Component\Encryption\Algorithm\KeyEncryption\Util;
 
 use AESKW\Wrapper;
-use InvalidArgumentException;
+use Jose\Component\Core\Exception\InvalidArgumentException;
 use SensitiveParameter;
 use Throwable;
 

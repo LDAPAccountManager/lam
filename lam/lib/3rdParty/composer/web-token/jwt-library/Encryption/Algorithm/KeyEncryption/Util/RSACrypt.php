@@ -4,16 +4,18 @@ declare(strict_types=1);
 
 namespace Jose\Component\Encryption\Algorithm\KeyEncryption\Util;
 
-use InvalidArgumentException;
-use Jose\Component\Core\Util\BigInteger;
+use Jose\Component\Core\Exception\DecryptionFailedException;
+use Jose\Component\Core\Exception\InvalidArgumentException;
+use Jose\Component\Core\Exception\LogicException;
+use Jose\Component\Core\Exception\RuntimeException;
+use Jose\Component\Core\Exception\UnsupportedAlgorithmException;
 use Jose\Component\Core\Util\Hash;
 use Jose\Component\Core\Util\RSAKey;
-use LogicException;
-use RuntimeException;
 use SensitiveParameter;
 use function chr;
 use function ord;
 use function strlen;
+use function trigger_deprecation;
 use const STR_PAD_LEFT;
 
 /**
@@ -43,7 +45,7 @@ final readonly class RSACrypt
             case self::ENCRYPTION_PKCS1:
                 return self::encryptWithRSA15($key, $data);
             default:
-                throw new InvalidArgumentException('Unsupported mode.');
+                throw new UnsupportedAlgorithmException('Unsupported mode.');
         }
     }
 
@@ -64,7 +66,7 @@ final readonly class RSACrypt
             case self::ENCRYPTION_PKCS1:
                 return self::decryptWithRSA15($key, $plaintext, $expectedKeyLength);
             default:
-                throw new InvalidArgumentException('Unsupported mode.');
+                throw new UnsupportedAlgorithmException('Unsupported mode.');
         }
     }
 
@@ -85,10 +87,7 @@ final readonly class RSACrypt
         $type = 2;
         $data = chr(0) . chr($type) . $ps . chr(0) . $data;
 
-        $binaryData = BigInteger::createFromBinaryString($data);
-        $c = self::getRSAEP($key, $binaryData);
-
-        return self::convertIntegerToOctetString($c, $key->getModulusLength());
+        return RSAKey::applyPublicKey($key, $data);
     }
 
     public static function decryptWithRSA15(RSAKey $key, string $c, ?int $expectedKeyLength = null): string
@@ -96,9 +95,7 @@ final readonly class RSACrypt
         if (strlen($c) !== $key->getModulusLength()) {
             throw new InvalidArgumentException('Unable to decrypt');
         }
-        $c = BigInteger::createFromBinaryString($c);
-        $m = self::getRSADP($key, $c);
-        $em = self::convertIntegerToOctetString($m, $key->getModulusLength());
+        $em = RSAKey::applyPrivateKey($key, $c);
         if ($expectedKeyLength === null) {
             if (ord($em[0]) !== 0 || ord($em[1]) > 2) {
                 throw new InvalidArgumentException('Unable to decrypt');
@@ -192,60 +189,30 @@ final readonly class RSACrypt
      */
     public static function decryptWithRSAOAEP(RSAKey $key, string $ciphertext, string $hash_algorithm): string
     {
-        if ($key->getModulusLength() <= 0) {
+        $modulusLength = $key->getModulusLength();
+        if ($modulusLength <= 0) {
             throw new RuntimeException('Invalid modulus length');
         }
-        if (strlen($ciphertext) > $key->getModulusLength()) {
-            throw new RuntimeException('Unable to decrypt');
+        $ciphertextLength = strlen($ciphertext);
+        if ($ciphertextLength > $modulusLength) {
+            throw new DecryptionFailedException('Unable to decrypt');
         }
-
-        return self::getRSAESOAEP(
+        $plaintext = self::getRSAESOAEP(
             $key,
-            str_pad($ciphertext, $key->getModulusLength(), chr(0), STR_PAD_LEFT),
+            str_pad($ciphertext, $modulusLength, chr(0), STR_PAD_LEFT),
             Hash::$hash_algorithm()
         );
-    }
-
-    private static function convertIntegerToOctetString(BigInteger $x, int $xLen): string
-    {
-        $x = $x->toBytes();
-        if (strlen($x) > $xLen) {
-            throw new RuntimeException('Invalid length.');
+        if ($ciphertextLength < $modulusLength) {
+            trigger_deprecation(
+                'web-token/jwt-library',
+                '4.3.0',
+                'An RSA-OAEP encrypted key of %d bytes is deprecated and will be rejected in 5.0.0: it must be as long as the modulus, %d bytes.',
+                $ciphertextLength,
+                $modulusLength
+            );
         }
 
-        return str_pad($x, $xLen, chr(0), STR_PAD_LEFT);
-    }
-
-    /**
-     * Octet-String-to-Integer primitive.
-     */
-    private static function convertOctetStringToInteger(string $x): BigInteger
-    {
-        return BigInteger::createFromBinaryString($x);
-    }
-
-    /**
-     * RSA EP.
-     */
-    private static function getRSAEP(RSAKey $key, BigInteger $m): BigInteger
-    {
-        if ($m->compare(BigInteger::createFromDecimal(0)) < 0 || $m->compare($key->getModulus()) >= 0) {
-            throw new RuntimeException();
-        }
-
-        return RSAKey::exponentiate($key, $m);
-    }
-
-    /**
-     * RSA DP.
-     */
-    private static function getRSADP(RSAKey $key, BigInteger $c): BigInteger
-    {
-        if ($c->compare(BigInteger::createFromDecimal(0)) < 0 || $c->compare($key->getModulus()) >= 0) {
-            throw new RuntimeException();
-        }
-
-        return RSAKey::exponentiate($key, $c);
+        return $plaintext;
     }
 
     /**
@@ -279,10 +246,7 @@ final readonly class RSACrypt
         $maskedSeed = $seed ^ $seedMask;
         $em = chr(0) . $maskedSeed . $maskedDB;
 
-        $m = self::convertOctetStringToInteger($em);
-        $c = self::getRSAEP($key, $m);
-
-        return self::convertIntegerToOctetString($c, $key->getModulusLength());
+        return RSAKey::applyPublicKey($key, $em);
     }
 
     /**
@@ -290,9 +254,7 @@ final readonly class RSACrypt
      */
     private static function getRSAESOAEP(RSAKey $key, string $c, Hash $hash): string
     {
-        $c = self::convertOctetStringToInteger($c);
-        $m = self::getRSADP($key, $c);
-        $em = self::convertIntegerToOctetString($m, $key->getModulusLength());
+        $em = RSAKey::applyPrivateKey($key, $c);
         $lHash = $hash->hash('');
         $maskedSeed = substr($em, 1, $hash->getLength());
         $maskedDB = substr($em, $hash->getLength() + 1);

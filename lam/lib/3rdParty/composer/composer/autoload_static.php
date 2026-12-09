@@ -112,6 +112,8 @@ class ComposerStaticInited73ceb9c1bdec18b7c6d09764d1bce5
         ),
         'J' => 
         array (
+            'Jose\\Unsecured\\' => 15,
+            'Jose\\Rsa15\\' => 11,
             'Jose\\Component\\' => 15,
             'JmesPath\\' => 9,
         ),
@@ -365,6 +367,14 @@ class ComposerStaticInited73ceb9c1bdec18b7c6d09764d1bce5
         'Monolog\\' => 
         array (
             0 => __DIR__ . '/..' . '/monolog/monolog/src/Monolog',
+        ),
+        'Jose\\Unsecured\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/web-token/jwt-unsecured',
+        ),
+        'Jose\\Rsa15\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/web-token/jwt-rsa15',
         ),
         'Jose\\Component\\' => 
         array (

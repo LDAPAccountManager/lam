@@ -4,23 +4,27 @@ declare(strict_types=1);
 
 namespace Jose\Component\Core\Util;
 
-use InvalidArgumentException;
+use Jose\Component\Core\Exception\InvalidKeyException;
+use Jose\Component\Core\Exception\RuntimeException;
 use Jose\Component\Core\JWK;
-use RuntimeException;
-use SpomkyLabs\Pki\ASN1\Component\Length;
 use SpomkyLabs\Pki\ASN1\DERData;
 use SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
-use SpomkyLabs\Pki\ASN1\Type\Primitive\BitString;
 use SpomkyLabs\Pki\ASN1\Type\Primitive\Integer;
 use SpomkyLabs\Pki\ASN1\Type\Primitive\OctetString;
 use SpomkyLabs\Pki\CryptoEncoding\PEM;
 use SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Asymmetric\RSAEncryptionAlgorithmIdentifier;
 use function array_key_exists;
+use function chr;
 use function count;
+use function extension_loaded;
+use function is_string;
 use function ltrim;
+use function min;
 use function ord;
 use function sprintf;
 use function strlen;
+use const OPENSSL_NO_PADDING;
+use const STR_PAD_LEFT;
 
 /**
  * @internal
@@ -28,15 +32,38 @@ use function strlen;
 final class RSAKey
 {
     /**
-     * The limits of OpenSSL, in bytes: a modulus of 16384 bits at most, and a public exponent no longer than the
-     * modulus and of 64 bits at most above 3072 bits. RSA-PSS and RSAES compute the public operation in PHP, at a cost
-     * set by these lengths.
+     * In bytes: a modulus of 16384 bits at most, the limit of OpenSSL, and a public exponent no longer than the modulus
+     * and of 64 bits at most whatever the modulus, a limit OpenSSL applies above 3072 bits only. RSA-PSS and RSAES
+     * compute the public operation in PHP, at a cost set by these lengths.
      */
     private const MAX_MODULUS_LENGTH = 2048;
 
-    private const SMALL_MODULUS_LENGTH = 384;
-
     private const MAX_PUBLIC_EXPONENT_LENGTH = 8;
+
+    /**
+     * AlgorithmIdentifier of rsaEncryption (1.2.840.113549.1.1.1) with NULL parameters, in DER.
+     */
+    private const RSA_ALGORITHM_IDENTIFIER = "\x30\x0D\x06\x09\x2A\x86\x48\x86\xF7\x0D\x01\x01\x01\x05\x00";
+
+    /**
+     * The members of a private key, as openssl_pkey_new() names them.
+     */
+    private const OPENSSL_MEMBERS = [
+        'n' => 'n',
+        'e' => 'e',
+        'd' => 'd',
+    ];
+
+    /**
+     * The CRT members, handed to OpenSSL only when all of them are present, as exponentiate() uses them.
+     */
+    private const OPENSSL_CRT_MEMBERS = [
+        'p' => 'p',
+        'q' => 'q',
+        'dp' => 'dmp1',
+        'dq' => 'dmq1',
+        'qi' => 'iqmp',
+    ];
 
     private null|Sequence $sequence = null;
 
@@ -69,11 +96,10 @@ final class RSAKey
         $this->values = $data->all();
         $modulusLength = $this->getMemberLength('n');
         if ($modulusLength > self::MAX_MODULUS_LENGTH) {
-            throw new InvalidArgumentException('The key parameter "n" is too long.');
+            throw new InvalidKeyException('The key parameter "n" is too long.');
         }
-        $limit = $modulusLength > self::SMALL_MODULUS_LENGTH ? self::MAX_PUBLIC_EXPONENT_LENGTH : $modulusLength;
-        if ($this->getMemberLength('e') > $limit) {
-            throw new InvalidArgumentException('The key parameter "e" is too long.');
+        if ($this->getMemberLength('e') > min($modulusLength, self::MAX_PUBLIC_EXPONENT_LENGTH)) {
+            throw new InvalidKeyException('The key parameter "e" is too long.');
         }
         $this->modulusLength = $modulusLength;
     }
@@ -190,18 +216,72 @@ final class RSAKey
             return PEM::create(PEM::TYPE_PRIVATE_KEY, $this->sequence->toDER())
                 ->string();
         }
-        $this->sequence = Sequence::create(
-            RSAEncryptionAlgorithmIdentifier::create()->toASN1(),
-            BitString::create(
-                Sequence::create(
-                    $this->fromBase64ToInteger($this->values['n']),
-                    $this->fromBase64ToInteger($this->values['e'])
-                )->toDER()
-            )
+        $publicKey = self::encodeDER(
+            0x30,
+            $this->fromBase64ToInteger($this->values['n'])->toDER() . $this->fromBase64ToInteger(
+                $this->values['e']
+            )->toDER()
         );
 
-        return PEM::create(PEM::TYPE_PUBLIC_KEY, $this->sequence->toDER())
-            ->string();
+        return PEM::create(
+            PEM::TYPE_PUBLIC_KEY,
+            self::encodeDER(0x30, self::RSA_ALGORITHM_IDENTIFIER . self::encodeDER(0x03, "\0" . $publicKey))
+        )->string();
+    }
+
+    /**
+     * Computes input^e mod n (RSAEP, RSAVP1) on big-endian strings as long as the modulus. OpenSSL computes it when the
+     * extension is loaded, so that the cost does not depend on the brick/math calculator.
+     */
+    public static function applyPublicKey(self $key, string $input): string
+    {
+        $public = self::toPublic($key);
+        if (strlen($input) !== $public->getModulusLength()) {
+            throw new RuntimeException('The input must be as long as the modulus.');
+        }
+        if (! extension_loaded('openssl')) {
+            $output = self::exponentiate($public, BigInteger::createFromBinaryString($input))->toBytes();
+
+            return str_pad($output, $public->getModulusLength(), "\0", STR_PAD_LEFT);
+        }
+        $output = '';
+        if (! openssl_public_encrypt($input, $output, $public->toPEM(), OPENSSL_NO_PADDING) || ! is_string($output)) {
+            throw new RuntimeException('Unable to apply the public key.');
+        }
+
+        return $output;
+    }
+
+    /**
+     * Computes input^d mod n (RSADP, RSASP1) on big-endian strings as long as the modulus. OpenSSL computes it, blinded,
+     * when the extension is loaded, so that the cost does not depend on the brick/math calculator: without GMP, the
+     * private key operation took minutes in pure PHP, for every token the sender of which chooses the input. The key is
+     * handed to OpenSSL by its members, so a key without its CRT members is accepted as before.
+     */
+    public static function applyPrivateKey(self $key, string $input): string
+    {
+        if (strlen($input) !== $key->getModulusLength()) {
+            throw new RuntimeException('The input must be as long as the modulus.');
+        }
+        if (! extension_loaded('openssl')) {
+            $output = self::exponentiate($key, BigInteger::createFromBinaryString($input))->toBytes();
+
+            return str_pad($output, $key->getModulusLength(), "\0", STR_PAD_LEFT);
+        }
+        $privateKey = openssl_pkey_new([
+            'rsa' => $key->toOpenSSLMembers(),
+        ]);
+        $output = '';
+        if ($privateKey === false || ! openssl_private_decrypt(
+            $input,
+            $output,
+            $privateKey,
+            OPENSSL_NO_PADDING
+        ) || ! is_string($output)) {
+            throw new RuntimeException('Unable to apply the private key.');
+        }
+
+        return $output;
     }
 
     /**
@@ -293,11 +373,43 @@ final class RSAKey
         $this->privateBigIntegersPopulated = true;
     }
 
+    /**
+     * @return array<string, string>
+     */
+    private function toOpenSSLMembers(): array
+    {
+        $members = $this->decodeMembers(self::OPENSSL_MEMBERS);
+        $crtMembers = $this->decodeMembers(self::OPENSSL_CRT_MEMBERS);
+        if (count($crtMembers) === count(self::OPENSSL_CRT_MEMBERS)) {
+            $members += $crtMembers;
+        }
+
+        return $members;
+    }
+
+    /**
+     * @param array<string, string> $names
+     *
+     * @return array<string, string>
+     */
+    private function decodeMembers(array $names): array
+    {
+        $members = [];
+        foreach ($names as $member => $name) {
+            $value = $this->values[$member] ?? null;
+            if (is_string($value)) {
+                $members[$name] = Base64UrlSafe::decodeNoPadding($value);
+            }
+        }
+
+        return $members;
+    }
+
     private function getMemberLength(string $member): int
     {
         $value = Base64UrlSafe::decodeNoPadding($this->values[$member]);
         if ($value === '') {
-            throw new InvalidArgumentException(sprintf('The key parameter "%s" is invalid.', $member));
+            throw new InvalidKeyException(sprintf('The key parameter "%s" is invalid.', $member));
         }
 
         return strlen(ltrim($value, "\0"));
@@ -315,13 +427,28 @@ final class RSAKey
     {
         $value = Base64UrlSafe::decodeNoPadding($value);
         if ($value === '') {
-            throw new InvalidArgumentException('Unable to get the private key');
+            throw new InvalidKeyException('Unable to get the private key');
         }
         $value = ltrim($value, "\0");
         if ($value === '' || ord($value[0]) > 0x7F) {
             $value = "\0" . $value;
         }
 
-        return DERData::create("\x02" . Length::create(strlen($value))->toDER() . $value);
+        return DERData::create(self::encodeDER(0x02, $value));
+    }
+
+    /**
+     * Encodes a DER element without the big integers pki-framework uses for lengths: a public key is written for every
+     * RSA public key operation.
+     */
+    private static function encodeDER(int $tag, string $content): string
+    {
+        $length = strlen($content);
+        if ($length < 0x80) {
+            return chr($tag) . chr($length) . $content;
+        }
+        $lengthOctets = ltrim(pack('N', $length), "\0");
+
+        return chr($tag) . chr(0x80 | strlen($lengthOctets)) . $lengthOctets . $content;
     }
 }

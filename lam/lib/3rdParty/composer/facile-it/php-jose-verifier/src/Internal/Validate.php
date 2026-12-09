@@ -8,6 +8,7 @@ use Facile\JoseVerifier\Exception\InvalidTokenClaimException;
 use Facile\JoseVerifier\Exception\InvalidTokenException;
 use Jose\Component\Checker;
 use Jose\Component\Core\AlgorithmManager;
+use Jose\Component\Core\Exception\UnsupportedAlgorithmException;
 use Jose\Component\Core\JWKSet;
 use Jose\Component\Core\Util\JsonConverter;
 use Jose\Component\Signature\Algorithm;
@@ -37,6 +38,8 @@ final class Validate
 
     /** @var string[] */
     private array $mandatoryClaims = [];
+
+    private bool $unsecuredAllowed = false;
 
     private function __construct(
         private string $token,
@@ -71,9 +74,24 @@ final class Validate
         $headerChecker = new Checker\HeaderCheckerManager($this->headerCheckers, [new JWSTokenSupport()]);
         $headerChecker->check($jws, 0);
 
-        $verifier = new JWSVerifier(new AlgorithmManager($this->algorithms));
-        if (! $verifier->verifyWithKeySet($jws, $this->jwkset, 0)) {
-            throw new InvalidTokenException('Invalid token signature');
+        $signature = $jws->getSignature(0);
+        $isUnsecured = 'none' === ($signature->getProtectedHeader()['alg'] ?? null);
+
+        if ($isUnsecured) {
+            if (! $this->unsecuredAllowed || '' !== $signature->getSignature()) {
+                throw new InvalidTokenException('Invalid token signature');
+            }
+        } else {
+            $verifier = new JWSVerifier(new AlgorithmManager($this->algorithms));
+            try {
+                $verified = $verifier->verify($jws, $this->jwkset, 0)->isVerified();
+            } catch (UnsupportedAlgorithmException $e) {
+                throw new InvalidTokenException($e->getMessage(), 0, $e);
+            }
+
+            if (! $verified) {
+                throw new InvalidTokenException('Invalid token signature');
+            }
         }
 
         try {
@@ -103,11 +121,12 @@ final class Validate
      * @return string[]
      *
      * @psalm-return list<class-string<Algorithm\SignatureAlgorithm|Algorithm\MacAlgorithm>>
+     *
+     * @psalm-suppress DeprecatedClass "EdDSA" is still needed to verify tokens that use this legacy alg
      */
     private function getAlgorithmMap(): array
     {
         return [
-            Algorithm\None::class,
             Algorithm\HS256::class,
             Algorithm\HS384::class,
             Algorithm\HS512::class,
@@ -120,6 +139,8 @@ final class Validate
             Algorithm\ES256::class,
             Algorithm\ES384::class,
             Algorithm\ES512::class,
+            Algorithm\Ed25519::class,
+            Algorithm\Ed448::class,
             Algorithm\EdDSA::class,
         ];
     }
@@ -157,6 +178,14 @@ final class Validate
     {
         $clone = clone $this;
         $clone->jwkset = $jwkset;
+
+        return $clone;
+    }
+
+    public function withUnsecuredAllowed(): static
+    {
+        $clone = clone $this;
+        $clone->unsecuredAllowed = true;
 
         return $clone;
     }

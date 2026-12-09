@@ -6,20 +6,37 @@ namespace Jose\Component\Core;
 
 use ArrayIterator;
 use Countable;
-use InvalidArgumentException;
 use IteratorAggregate;
+use Jose\Component\Core\Exception\InvalidArgumentException;
+use Jose\Component\Core\Exception\InvalidKeyException;
+use Jose\Component\Core\Exception\InvalidKeySetException;
+use Jose\Component\Core\Util\BoundedJsonDecoder;
+use Jose\Component\Core\Util\InheritanceChecker;
+use JsonException;
 use JsonSerializable;
+use SensitiveParameter;
 use Traversable;
 use function array_key_exists;
 use function count;
+use function func_get_arg;
+use function func_num_args;
 use function in_array;
 use function is_array;
 use function is_int;
 use function is_string;
 use function sprintf;
+use function trigger_deprecation;
 use const COUNT_NORMAL;
 use const JSON_THROW_ON_ERROR;
 
+/**
+ * A set of JSON Web Keys.
+ *
+ * Keys carrying a "kid" are indexed by it, so that get() and has() accept either a position or a "kid". The class will
+ * be final and readonly in 5.0.0.
+ *
+ * @final The class will be final and readonly in 5.0.0: build it with its constructor instead of extending it.
+ */
 class JWKSet implements Countable, IteratorAggregate, JsonSerializable
 {
     private array $keys = [];
@@ -29,9 +46,10 @@ class JWKSet implements Countable, IteratorAggregate, JsonSerializable
      */
     public function __construct(array $keys)
     {
+        InheritanceChecker::warnIfValueObjectExtended(static::class, self::class);
         foreach ($keys as $key) {
             if (! $key instanceof JWK) {
-                throw new InvalidArgumentException('Invalid list. Should only contains JWK objects');
+                throw new InvalidKeySetException('Invalid list. Should only contains JWK objects');
             }
 
             $this->add($key);
@@ -44,10 +62,10 @@ class JWKSet implements Countable, IteratorAggregate, JsonSerializable
     public static function createFromKeyData(array $data): self
     {
         if (! isset($data['keys'])) {
-            throw new InvalidArgumentException('Invalid data.');
+            throw new InvalidKeySetException('Invalid data.');
         }
         if (! is_array($data['keys'])) {
-            throw new InvalidArgumentException('Invalid data.');
+            throw new InvalidKeySetException('Invalid data.');
         }
 
         $jwkset = new self([]);
@@ -60,12 +78,25 @@ class JWKSet implements Countable, IteratorAggregate, JsonSerializable
 
     /**
      * Creates a JWKSet object using the given Json string.
+     *
+     * A second argument, read with func_get_arg(1) until it is part of the signature in 5.0.0, bounds the values of
+     * the document: true decodes a document of any number of values, false refuses a document of more than
+     * BoundedJsonDecoder::MAX_VALUES values, and without it, or with null, such a document is decoded with a
+     * deprecation, as 5.0.0 refuses it by default. The JsonException of json_decode() is thrown again as a copy:
+     * the arguments recorded in its trace include the document, and the key with it.
+     *
+     * @throws JsonException if the document is not valid JSON
      */
-    public static function createFromJson(string $json): self
+    public static function createFromJson(#[SensitiveParameter] string $json): self
     {
-        $data = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+        BoundedJsonDecoder::checkDocument($json, func_num_args() > 1 ? func_get_arg(1) : null, __METHOD__);
+        try {
+            $data = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+        } catch (JsonException $exception) {
+            throw new JsonException($exception->getMessage(), $exception->getCode());
+        }
         if (! is_array($data)) {
-            throw new InvalidArgumentException('Invalid argument.');
+            throw new InvalidKeySetException('Invalid argument.');
         }
 
         return self::createFromKeyData($data);
@@ -129,7 +160,7 @@ class JWKSet implements Countable, IteratorAggregate, JsonSerializable
     {
         $index = $this->indexOf($index);
         if ($index === null) {
-            throw new InvalidArgumentException('Undefined index.');
+            throw new InvalidKeySetException('Undefined index.');
         }
 
         return $this->keys[$index];
@@ -158,6 +189,10 @@ class JWKSet implements Countable, IteratorAggregate, JsonSerializable
     /**
      * Try to find a key that fits on the selected requirements. Returns null if not found.
      *
+     * A key that does not fit is skipped, never rejected: a key set is often built from a remote source and a single
+     * key carrying a malformed "kty", "alg" or "use" must not make the whole selection fail. This is why the selection
+     * reads those parameters with find() and compares them, instead of asserting their type with the typed accessors.
+     *
      * @param string $type Must be 'sig' (signature) or 'enc' (encryption)
      * @param Algorithm|null $algorithm Specifies the algorithm to be used
      * @param array<string, mixed> $restrictions More restrictions such as 'kid' or 'kty'
@@ -165,7 +200,7 @@ class JWKSet implements Countable, IteratorAggregate, JsonSerializable
     public function selectKey(string $type, ?Algorithm $algorithm = null, array $restrictions = []): ?JWK
     {
         if (! in_array($type, ['enc', 'sig'], true)) {
-            throw new InvalidArgumentException('Allowed key types are "sig" or "enc".');
+            throw new InvalidKeySetException('Allowed key types are "sig" or "enc".');
         }
 
         $result = [];
@@ -198,25 +233,63 @@ class JWKSet implements Countable, IteratorAggregate, JsonSerializable
             return null;
         }
 
-        usort($result, [$this, 'sortKeys']);
+        usort($result, static fn (array $a, array $b): int => $b['ind'] <=> $a['ind']);
 
         return $result[0]['key'];
     }
 
     /**
-     * Internal method only. Should not be used.
+     * Returns the key identified by the given JWK Thumbprint URI (RFC 9278), or null when no key of the set matches.
      *
-     * @internal
+     * The thumbprint of every key is recomputed with the hash function named by the URI, so the lookup does not
+     * depend on the "kid" of the keys. It is the verifier-side counterpart of JWK::thumbprintUri(): given the "sub"
+     * of a DPoP proof or of a SIOP "id_token", it finds the key the token was bound to. As in selectKey(), a key
+     * whose thumbprint cannot be computed is skipped, not rejected.
+     */
+    public function selectKeyByThumbprintUri(string|JwkThumbprintUri $uri): ?JWK
+    {
+        if (is_string($uri)) {
+            $uri = JwkThumbprintUri::parse($uri);
+        }
+        foreach ($this->all() as $key) {
+            try {
+                if ($uri->matches($key)) {
+                    return $key;
+                }
+            } catch (InvalidKeyException) {
+                continue;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Compares two candidates of selectKey() by the score they were given.
+     *
+     * The method was only public because the comparison used to be passed to usort() as a callable; it is a closure
+     * now and nothing in the library calls this method any more.
+     *
+     * @param array{key: JWK, ind: int} $a
+     * @param array{key: JWK, ind: int} $b
+     *
+     * @deprecated since 4.3.0 and will be removed in 5.0.0. The method is an implementation detail of selectKey().
      */
     public static function sortKeys(array $a, array $b): int
     {
+        trigger_deprecation(
+            'web-token/jwt-framework',
+            '4.3.0',
+            'The method "%s::sortKeys()" is deprecated and will be removed in 5.0.0. It is an implementation detail of "selectKey()".',
+            self::class
+        );
+
         return $b['ind'] <=> $a['ind'];
     }
 
     /**
-     * Internal method only. Should not be used.
-     *
-     * @internal
+     * Returns an iterator over the keys of the key set, as required by the IteratorAggregate contract: iterating over
+     * a key set with "foreach" is supported.
      */
     public function getIterator(): Traversable
     {
@@ -230,13 +303,11 @@ class JWKSet implements Countable, IteratorAggregate, JsonSerializable
      */
     private function add(JWK $jwk): void
     {
-        if ($jwk->has('kid')) {
-            $kid = $jwk->get('kid');
-            if ((is_string($kid) || is_int($kid)) && ! array_key_exists($kid, $this->keys)) {
-                $this->keys[$kid] = $jwk;
+        $kid = $jwk->find('kid');
+        if ((is_string($kid) || is_int($kid)) && ! array_key_exists($kid, $this->keys)) {
+            $this->keys[$kid] = $jwk;
 
-                return;
-            }
+            return;
         }
 
         $this->keys[] = $jwk;
@@ -256,7 +327,7 @@ class JWKSet implements Countable, IteratorAggregate, JsonSerializable
             return null;
         }
         foreach ($this->all() as $key => $jwk) {
-            if ($jwk->has('kid') && $jwk->get('kid') === $index) {
+            if ($jwk->find('kid') === $index) {
                 return $key;
             }
         }
@@ -266,13 +337,14 @@ class JWKSet implements Countable, IteratorAggregate, JsonSerializable
 
     private function canKeyBeUsedFor(string $type, JWK $key): bool|int
     {
-        if ($key->has('use')) {
-            return $type === $key->get('use') ? 1 : false;
+        $use = $key->find('use');
+        if ($use !== null) {
+            return $type === $use ? 1 : false;
         }
         if ($key->has('key_ops')) {
             $key_ops = $key->get('key_ops');
             if (! is_array($key_ops) || $key_ops !== array_filter($key_ops, static fn (mixed $v): bool => is_string($v))) {
-                throw new InvalidArgumentException(
+                throw new InvalidKeyException(
                     'Invalid key parameter "key_ops". Should be a list of key operations'
                 );
             }
@@ -288,11 +360,12 @@ class JWKSet implements Countable, IteratorAggregate, JsonSerializable
         if ($algorithm === null) {
             return 0;
         }
-        if (! in_array($key->get('kty'), $algorithm->allowedKeyTypes(), true)) {
+        if (! in_array($key->find('kty'), $algorithm->allowedKeyTypes(), true)) {
             return false;
         }
-        if ($key->has('alg')) {
-            return $algorithm->name() === $key->get('alg') ? 2 : false;
+        $alg = $key->find('alg');
+        if ($alg !== null) {
+            return $algorithm->name() === $alg ? 2 : false;
         }
 
         return 1;

@@ -4,16 +4,18 @@ declare(strict_types=1);
 
 namespace Jose\Component\Signature\Serializer;
 
-use InvalidArgumentException;
+use Jose\Component\Core\Exception\InvalidSerializationException;
+use Jose\Component\Core\Exception\LogicException;
+use Jose\Component\Core\Exception\UnrecognizedSerializationException;
 use Jose\Component\Core\Util\Base64UrlSafe;
 use Jose\Component\Core\Util\BoundedJsonDecoder;
 use Jose\Component\Signature\JWS;
-use LogicException;
 use Override;
 use SensitiveParameter;
 use Throwable;
 use function count;
 use function is_array;
+use function preg_match;
 use function sprintf;
 
 final readonly class CompactSerializer extends Serializer
@@ -62,20 +64,24 @@ final readonly class CompactSerializer extends Serializer
      * detect and reject any longer input. Without that bound, a delimiter-heavy string would be expanded into one
      * array entry per delimiter before the segment count is checked, which costs about twenty-five times the size
      * of the input in memory.
+     *
+     * A protected header that holds too many JSON values or is nested too deeply is rejected with the message of the
+     * JSON decoder, which names the bound; any other failure is an unsupported input.
      */
     #[Override]
     public function unserialize(#[SensitiveParameter] string $input): JWS
     {
         $parts = explode('.', $input, 4);
         if (count($parts) !== 3) {
-            throw new InvalidArgumentException('Unsupported input');
+            throw new UnrecognizedSerializationException('Unsupported input');
         }
 
+        $decoder = new BoundedJsonDecoder();
         try {
             $encodedProtectedHeader = $parts[0];
-            $protectedHeader = (new BoundedJsonDecoder())->decode(Base64UrlSafe::decodeNoPadding($parts[0]));
+            $protectedHeader = $decoder->decode(Base64UrlSafe::decodeNoPadding($parts[0]));
             if (! is_array($protectedHeader)) {
-                throw new InvalidArgumentException('Bad protected header.');
+                throw new InvalidSerializationException('Bad protected header.');
             }
             $hasPayload = $parts[1] !== '';
             if (! $hasPayload) {
@@ -93,7 +99,16 @@ final readonly class CompactSerializer extends Serializer
 
             return $jws->addSignature($signature, $protectedHeader, $encodedProtectedHeader);
         } catch (Throwable $throwable) {
-            throw new InvalidArgumentException('Unsupported input', $throwable->getCode(), $throwable);
+            if (preg_match('/^[A-Za-z0-9_-]*\z/', $parts[0]) !== 1) {
+                throw new UnrecognizedSerializationException('Unsupported input', $throwable->getCode(), $throwable);
+            }
+            throw new InvalidSerializationException(
+                $decoder->hasExceededMaxValues() || $decoder->hasExceededMaxDepth()
+                    ? $throwable->getMessage()
+                    : 'Unsupported input',
+                $throwable->getCode(),
+                $throwable
+            );
         }
     }
 }

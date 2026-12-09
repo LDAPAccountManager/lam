@@ -18,22 +18,22 @@ use Facile\JoseVerifier\TokenVerifierInterface;
 interface TokenVerifierBuilderInterface
 {
     /**
-     * @return TokenVerifierBuilderInterface<T>
+     * @psalm-return static
      */
     public function withClockTolerance(int $clockTolerance): TokenVerifierBuilderInterface;
 
     /**
-     * @return TokenVerifierBuilderInterface<T>
+     * @psalm-return static
      */
     public function withAadIssValidation(bool $aadIssValidation): TokenVerifierBuilderInterface;
 
     /**
-     * @return TokenVerifierBuilderInterface<T>
+     * @psalm-return static
      */
     public function withJwksProvider(JwksProviderInterface $jwksProvider): TokenVerifierBuilderInterface;
 
     /**
-     * @return TokenVerifierBuilderInterface<T>
+     * @psalm-return static
      */
     public function withClientJwksProvider(JwksProviderInterface $clientJwksProvider): TokenVerifierBuilderInterface;
 

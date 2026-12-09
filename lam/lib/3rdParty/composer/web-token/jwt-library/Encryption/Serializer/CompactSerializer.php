@@ -4,16 +4,18 @@ declare(strict_types=1);
 
 namespace Jose\Component\Encryption\Serializer;
 
-use InvalidArgumentException;
+use Jose\Component\Core\Exception\InvalidSerializationException;
+use Jose\Component\Core\Exception\LogicException;
+use Jose\Component\Core\Exception\UnrecognizedSerializationException;
 use Jose\Component\Core\Util\Base64UrlSafe;
 use Jose\Component\Core\Util\BoundedJsonDecoder;
 use Jose\Component\Encryption\JWE;
 use Jose\Component\Encryption\Recipient;
-use LogicException;
 use Override;
 use Throwable;
 use function count;
 use function is_array;
+use function preg_match;
 use function sprintf;
 
 final readonly class CompactSerializer implements JWESerializer
@@ -57,22 +59,26 @@ final readonly class CompactSerializer implements JWESerializer
      * detect and reject any longer input. Without that bound, a delimiter-heavy string would be expanded into one
      * array entry per delimiter before the segment count is checked, which costs about twenty-five times the size
      * of the input in memory.
+     *
+     * A protected header that holds too many JSON values or is nested too deeply is rejected with the message of the
+     * JSON decoder, which names the bound; any other failure is an unsupported input.
      */
     #[Override]
     public function unserialize(string $input): JWE
     {
         $parts = explode('.', $input, 6);
         if (count($parts) !== 5) {
-            throw new InvalidArgumentException('Unsupported input');
+            throw new UnrecognizedSerializationException('Unsupported input');
         }
 
+        $decoder = new BoundedJsonDecoder();
         try {
             $encodedSharedProtectedHeader = $parts[0];
-            $sharedProtectedHeader = (new BoundedJsonDecoder())->decode(
+            $sharedProtectedHeader = $decoder->decode(
                 Base64UrlSafe::decodeNoPadding($encodedSharedProtectedHeader)
             );
             if (! is_array($sharedProtectedHeader)) {
-                throw new InvalidArgumentException('Unsupported input.');
+                throw new InvalidSerializationException('Unsupported input.');
             }
             $encryptedKey = $parts[1] === '' ? null : Base64UrlSafe::decodeNoPadding($parts[1]);
             $iv = Base64UrlSafe::decodeNoPadding($parts[2]);
@@ -90,7 +96,16 @@ final readonly class CompactSerializer implements JWESerializer
                 [new Recipient([], $encryptedKey)]
             );
         } catch (Throwable $throwable) {
-            throw new InvalidArgumentException('Unsupported input', $throwable->getCode(), $throwable);
+            if (preg_match('/^[A-Za-z0-9_-]*\z/', $parts[0]) !== 1) {
+                throw new UnrecognizedSerializationException('Unsupported input', $throwable->getCode(), $throwable);
+            }
+            throw new InvalidSerializationException(
+                $decoder->hasExceededMaxValues() || $decoder->hasExceededMaxDepth()
+                    ? $throwable->getMessage()
+                    : 'Unsupported input',
+                $throwable->getCode(),
+                $throwable
+            );
         }
     }
 

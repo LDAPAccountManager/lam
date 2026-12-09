@@ -48,7 +48,7 @@ final class IdTokenVerifierBuilder extends AbstractTokenVerifierBuilder
 
     protected function getExpectedAlg(): ?string
     {
-        return $this->clientMetadata['id_token_signed_response_alg'] ?? null;
+        return $this->clientMetadata['id_token_signed_response_alg'] ?? 'RS256';
     }
 
     protected function getExpectedEncAlg(): ?string

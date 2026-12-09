@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace Jose\Component\Core\Util;
 
-use InvalidArgumentException;
+use Jose\Component\Core\Exception\InvalidKeyException;
 use Jose\Component\Core\JWK;
 use function in_array;
 use function is_array;
-use function is_string;
 use function sprintf;
 
 /**
@@ -26,38 +25,67 @@ final readonly class KeyChecker
         }
     }
 
-    public static function checkKeyAlgorithm(JWK $key, string $algorithm): void
+    /**
+     * A key agreement algorithm derives the key that encrypts the content or wraps the CEK: "deriveKey" and
+     * "deriveBits" let the key encrypt and decrypt, as an ECDH key may carry either of them.
+     */
+    public static function checkKeyAgreementKeyUsage(JWK $key, string $usage): void
     {
-        if (! $key->has('alg')) {
-            return;
+        if ($key->has('use')) {
+            self::checkUsage($key, $usage);
         }
-        $alg = $key->get('alg');
-        if (! is_string($alg)) {
-            throw new InvalidArgumentException('Invalid algorithm.');
-        }
-        if ($alg !== $algorithm) {
-            throw new InvalidArgumentException(sprintf('Key is only allowed for algorithm "%s".', $alg));
+        if ($key->has('key_ops')) {
+            self::checkOperation($key, $usage, ['deriveKey', 'deriveBits']);
         }
     }
 
-    private static function checkOperation(JWK $key, string $usage): void
+    public static function allowsOperation(JWK $key, string $operation): bool
+    {
+        if (! $key->has('key_ops')) {
+            return true;
+        }
+        $ops = $key->get('key_ops');
+
+        return is_array($ops) && in_array($operation, $ops, true);
+    }
+
+    public static function checkKeyAlgorithm(JWK $key, string $algorithm): void
+    {
+        $alg = $key->alg();
+        if ($alg === null) {
+            return;
+        }
+        if ($alg !== $algorithm) {
+            throw new InvalidKeyException(sprintf('Key is only allowed for algorithm "%s".', $alg));
+        }
+    }
+
+    /**
+     * @param list<string> $additionalOperations Operations that allow the usage besides those listed for it
+     */
+    private static function checkOperation(JWK $key, string $usage, array $additionalOperations = []): void
     {
         $ops = $key->get('key_ops');
         if (! is_array($ops)) {
-            throw new InvalidArgumentException('Invalid key parameter "key_ops". Should be a list of key operations');
+            throw new InvalidKeyException('Invalid key parameter "key_ops". Should be a list of key operations');
+        }
+        foreach ($additionalOperations as $operation) {
+            if (in_array($operation, $ops, true)) {
+                return;
+            }
         }
 
         switch ($usage) {
             case 'verification':
                 if (! in_array('verify', $ops, true)) {
-                    throw new InvalidArgumentException('Key cannot be used to verify a signature');
+                    throw new InvalidKeyException('Key cannot be used to verify a signature');
                 }
 
                 break;
 
             case 'signature':
                 if (! in_array('sign', $ops, true)) {
-                    throw new InvalidArgumentException('Key cannot be used to sign');
+                    throw new InvalidKeyException('Key cannot be used to sign');
                 }
 
                 break;
@@ -68,7 +96,7 @@ final readonly class KeyChecker
                     $ops,
                     true
                 )) {
-                    throw new InvalidArgumentException('Key cannot be used to encrypt');
+                    throw new InvalidKeyException('Key cannot be used to encrypt');
                 }
 
                 break;
@@ -79,25 +107,25 @@ final readonly class KeyChecker
                     $ops,
                     true
                 )) {
-                    throw new InvalidArgumentException('Key cannot be used to decrypt');
+                    throw new InvalidKeyException('Key cannot be used to decrypt');
                 }
 
                 break;
 
             default:
-                throw new InvalidArgumentException('Unsupported key usage.');
+                throw new InvalidKeyException('Unsupported key usage.');
         }
     }
 
     private static function checkUsage(JWK $key, string $usage): void
     {
-        $use = $key->get('use');
+        $use = $key->use();
 
         switch ($usage) {
             case 'verification':
             case 'signature':
                 if ($use !== 'sig') {
-                    throw new InvalidArgumentException('Key cannot be used to sign or verify a signature.');
+                    throw new InvalidKeyException('Key cannot be used to sign or verify a signature.');
                 }
 
                 break;
@@ -105,13 +133,13 @@ final readonly class KeyChecker
             case 'encryption':
             case 'decryption':
                 if ($use !== 'enc') {
-                    throw new InvalidArgumentException('Key cannot be used to encrypt or decrypt.');
+                    throw new InvalidKeyException('Key cannot be used to encrypt or decrypt.');
                 }
 
                 break;
 
             default:
-                throw new InvalidArgumentException('Unsupported key usage.');
+                throw new InvalidKeyException('Unsupported key usage.');
         }
     }
 }
