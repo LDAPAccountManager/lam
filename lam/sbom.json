@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:af8b81af-8c7b-4383-9fee-9dbe97b240ee",
+  "serialNumber": "urn:uuid:e114331b-0512-42da-8147-ea199ae10f4e",
   "version": 1,
   "metadata": {
     "tools": [
@@ -151,11 +151,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "aws/aws-sdk-php-3.407.1.0",
+      "bom-ref": "aws/aws-sdk-php-3.413.0.0",
       "author": "Amazon Web Services",
       "group": "aws",
       "name": "aws-sdk-php",
-      "version": "3.407.1",
+      "version": "3.413.0",
       "description": "AWS SDK for PHP - Use Amazon Web Services in your PHP project",
       "licenses": [
         {
@@ -164,17 +164,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/aws/aws-sdk-php@3.407.1",
+      "purl": "pkg:composer/aws/aws-sdk-php@3.413.0",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/205fcddb1f2bc9ac98412d6f1eeb4ad5d5ac7229",
+          "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/88bb97e27a07152f9d0755ebb8d97f4c06331649",
           "type": "distribution",
-          "comment": "dist reference: 205fcddb1f2bc9ac98412d6f1eeb4ad5d5ac7229"
+          "comment": "dist reference: 88bb97e27a07152f9d0755ebb8d97f4c06331649"
         },
         {
           "url": "https://github.com/aws/aws-sdk-php.git",
           "type": "vcs",
-          "comment": "source reference: 205fcddb1f2bc9ac98412d6f1eeb4ad5d5ac7229"
+          "comment": "source reference: 88bb97e27a07152f9d0755ebb8d97f4c06331649"
         },
         {
           "url": "https://aws.amazon.com/sdk-for-php",
@@ -192,7 +192,7 @@
           "comment": "as detected from Composer manifest \u0027support.issues\u0027"
         },
         {
-          "url": "https://github.com/aws/aws-sdk-php/tree/3.407.1",
+          "url": "https://github.com/aws/aws-sdk-php/tree/3.413.0",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -200,11 +200,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "205fcddb1f2bc9ac98412d6f1eeb4ad5d5ac7229"
+          "value": "88bb97e27a07152f9d0755ebb8d97f4c06331649"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "205fcddb1f2bc9ac98412d6f1eeb4ad5d5ac7229"
+          "value": "88bb97e27a07152f9d0755ebb8d97f4c06331649"
         },
         {
           "name": "cdx:composer:package:type",
@@ -554,11 +554,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "facile-it/php-jose-verifier-1.0.0.0",
+      "bom-ref": "facile-it/php-jose-verifier-1.0.2.0",
       "author": "Thomas Vargiu",
       "group": "facile-it",
       "name": "php-jose-verifier",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "description": "JWT Token Verifier. A JWT verifier for access tokens, id tokens and others",
       "licenses": [
         {
@@ -567,17 +567,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/facile-it/php-jose-verifier@1.0.0",
+      "purl": "pkg:composer/facile-it/php-jose-verifier@1.0.2",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/facile-it/php-jose-verifier/zipball/2fed59e21b28729c1fa57456ac129ffc2bc2c08e",
+          "url": "https://api.github.com/repos/facile-it/php-jose-verifier/zipball/42a49f246950f16a78f3914455339c6fa47bdfc2",
           "type": "distribution",
-          "comment": "dist reference: 2fed59e21b28729c1fa57456ac129ffc2bc2c08e"
+          "comment": "dist reference: 42a49f246950f16a78f3914455339c6fa47bdfc2"
         },
         {
           "url": "https://github.com/facile-it/php-jose-verifier.git",
           "type": "vcs",
-          "comment": "source reference: 2fed59e21b28729c1fa57456ac129ffc2bc2c08e"
+          "comment": "source reference: 42a49f246950f16a78f3914455339c6fa47bdfc2"
         },
         {
           "url": "https://github.com/facile-it/php-jose-verifier/issues",
@@ -585,7 +585,7 @@
           "comment": "as detected from Composer manifest \u0027support.issues\u0027"
         },
         {
-          "url": "https://github.com/facile-it/php-jose-verifier/tree/1.0.0",
+          "url": "https://github.com/facile-it/php-jose-verifier/tree/1.0.2",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -593,11 +593,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "2fed59e21b28729c1fa57456ac129ffc2bc2c08e"
+          "value": "42a49f246950f16a78f3914455339c6fa47bdfc2"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "2fed59e21b28729c1fa57456ac129ffc2bc2c08e"
+          "value": "42a49f246950f16a78f3914455339c6fa47bdfc2"
         },
         {
           "name": "cdx:composer:package:type",
@@ -607,11 +607,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "facile-it/php-openid-client-1.0.0.0",
+      "bom-ref": "facile-it/php-openid-client-1.1.1.0",
       "author": "Thomas Vargiu",
       "group": "facile-it",
       "name": "php-openid-client",
-      "version": "1.0.0",
+      "version": "1.1.1",
       "description": "OpenID (OIDC) Client",
       "licenses": [
         {
@@ -620,17 +620,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/facile-it/php-openid-client@1.0.0",
+      "purl": "pkg:composer/facile-it/php-openid-client@1.1.1",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/facile-it/php-openid-client/zipball/4257463518a8a9f1de6fe6014c130330030331fb",
+          "url": "https://api.github.com/repos/facile-it/php-openid-client/zipball/ce390b28ba8f4a7210c61faba907cf797665cdfc",
           "type": "distribution",
-          "comment": "dist reference: 4257463518a8a9f1de6fe6014c130330030331fb"
+          "comment": "dist reference: ce390b28ba8f4a7210c61faba907cf797665cdfc"
         },
         {
           "url": "https://github.com/facile-it/php-openid-client.git",
           "type": "vcs",
-          "comment": "source reference: 4257463518a8a9f1de6fe6014c130330030331fb"
+          "comment": "source reference: ce390b28ba8f4a7210c61faba907cf797665cdfc"
         },
         {
           "url": "https://github.com/facile-it/php-openid-client/issues",
@@ -638,7 +638,7 @@
           "comment": "as detected from Composer manifest \u0027support.issues\u0027"
         },
         {
-          "url": "https://github.com/facile-it/php-openid-client/tree/1.0.0",
+          "url": "https://github.com/facile-it/php-openid-client/tree/1.1.1",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -646,11 +646,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "4257463518a8a9f1de6fe6014c130330030331fb"
+          "value": "ce390b28ba8f4a7210c61faba907cf797665cdfc"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "4257463518a8a9f1de6fe6014c130330030331fb"
+          "value": "ce390b28ba8f4a7210c61faba907cf797665cdfc"
         },
         {
           "name": "cdx:composer:package:type",
@@ -660,11 +660,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "firebase/php-jwt-7.2.2.0",
+      "bom-ref": "firebase/php-jwt-7.3.0.0",
       "author": "Neuman Vong, Anant Narayanan",
       "group": "firebase",
       "name": "php-jwt",
-      "version": "v7.2.2",
+      "version": "v7.3.0",
       "description": "A simple library to encode and decode JSON Web Tokens (JWT) in PHP. Should conform to the current spec.",
       "licenses": [
         {
@@ -673,17 +673,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/firebase/php-jwt@v7.2.2",
+      "purl": "pkg:composer/firebase/php-jwt@v7.3.0",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/googleapis/php-jwt/zipball/99efeb17d6def8c0295777f2d45b07ff4fdb4e40",
+          "url": "https://api.github.com/repos/googleapis/php-jwt/zipball/80013d089d8de1b69c8cf4b495d44c11738d8ef3",
           "type": "distribution",
-          "comment": "dist reference: 99efeb17d6def8c0295777f2d45b07ff4fdb4e40"
+          "comment": "dist reference: 80013d089d8de1b69c8cf4b495d44c11738d8ef3"
         },
         {
           "url": "https://github.com/googleapis/php-jwt.git",
           "type": "vcs",
-          "comment": "source reference: 99efeb17d6def8c0295777f2d45b07ff4fdb4e40"
+          "comment": "source reference: 80013d089d8de1b69c8cf4b495d44c11738d8ef3"
         },
         {
           "url": "https://github.com/googleapis/php-jwt",
@@ -696,7 +696,7 @@
           "comment": "as detected from Composer manifest \u0027support.issues\u0027"
         },
         {
-          "url": "https://github.com/googleapis/php-jwt/tree/v7.2.2",
+          "url": "https://github.com/googleapis/php-jwt/tree/v7.3.0",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -704,11 +704,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "99efeb17d6def8c0295777f2d45b07ff4fdb4e40"
+          "value": "80013d089d8de1b69c8cf4b495d44c11738d8ef3"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "99efeb17d6def8c0295777f2d45b07ff4fdb4e40"
+          "value": "80013d089d8de1b69c8cf4b495d44c11738d8ef3"
         },
         {
           "name": "cdx:composer:package:type",
@@ -718,11 +718,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "guzzlehttp/guzzle-8.6.0.0",
+      "bom-ref": "guzzlehttp/guzzle-8.6.4.0",
       "author": "Graham Campbell, Michael Dowling, Jeremy Lindblom, George Mponos, Tobias Nyholm, M\u00E1rk S\u00E1gi-Kaz\u00E1r, Tobias Schultze",
       "group": "guzzlehttp",
       "name": "guzzle",
-      "version": "8.6.0",
+      "version": "8.6.4",
       "description": "Guzzle is a PHP HTTP client library",
       "licenses": [
         {
@@ -731,17 +731,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/guzzlehttp/guzzle@8.6.0",
+      "purl": "pkg:composer/guzzlehttp/guzzle@8.6.4",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/guzzle/guzzle/zipball/ba6574fd975ab16f87dc356729a36777c03851e8",
+          "url": "https://api.github.com/repos/guzzle/guzzle/zipball/f2ac974d8335478af49fe4a1dc201e5a338b990d",
           "type": "distribution",
-          "comment": "dist reference: ba6574fd975ab16f87dc356729a36777c03851e8"
+          "comment": "dist reference: f2ac974d8335478af49fe4a1dc201e5a338b990d"
         },
         {
           "url": "https://github.com/guzzle/guzzle.git",
           "type": "vcs",
-          "comment": "source reference: ba6574fd975ab16f87dc356729a36777c03851e8"
+          "comment": "source reference: f2ac974d8335478af49fe4a1dc201e5a338b990d"
         },
         {
           "url": "https://github.com/guzzle/guzzle/issues",
@@ -749,7 +749,7 @@
           "comment": "as detected from Composer manifest \u0027support.issues\u0027"
         },
         {
-          "url": "https://github.com/guzzle/guzzle/tree/8.6.0",
+          "url": "https://github.com/guzzle/guzzle/tree/8.6.4",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -757,11 +757,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "ba6574fd975ab16f87dc356729a36777c03851e8"
+          "value": "f2ac974d8335478af49fe4a1dc201e5a338b990d"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "ba6574fd975ab16f87dc356729a36777c03851e8"
+          "value": "f2ac974d8335478af49fe4a1dc201e5a338b990d"
         },
         {
           "name": "cdx:composer:package:type",
@@ -824,11 +824,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "guzzlehttp/psr7-3.6.0.0",
+      "bom-ref": "guzzlehttp/psr7-3.6.1.0",
       "author": "Graham Campbell, Michael Dowling, George Mponos, Tobias Nyholm, M\u00E1rk S\u00E1gi-Kaz\u00E1r, Tobias Schultze, M\u00E1rk S\u00E1gi-Kaz\u00E1r",
       "group": "guzzlehttp",
       "name": "psr7",
-      "version": "3.6.0",
+      "version": "3.6.1",
       "description": "PSR-7 message implementation that also provides common utility methods",
       "licenses": [
         {
@@ -837,17 +837,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/guzzlehttp/psr7@3.6.0",
+      "purl": "pkg:composer/guzzlehttp/psr7@3.6.1",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/guzzle/psr7/zipball/1fa0f8319c046b7dec80030460254283d851388e",
+          "url": "https://api.github.com/repos/guzzle/psr7/zipball/6f23394b2526b93712bd77d2036243304c90beaa",
           "type": "distribution",
-          "comment": "dist reference: 1fa0f8319c046b7dec80030460254283d851388e"
+          "comment": "dist reference: 6f23394b2526b93712bd77d2036243304c90beaa"
         },
         {
           "url": "https://github.com/guzzle/psr7.git",
           "type": "vcs",
-          "comment": "source reference: 1fa0f8319c046b7dec80030460254283d851388e"
+          "comment": "source reference: 6f23394b2526b93712bd77d2036243304c90beaa"
         },
         {
           "url": "https://github.com/guzzle/psr7/issues",
@@ -855,7 +855,7 @@
           "comment": "as detected from Composer manifest \u0027support.issues\u0027"
         },
         {
-          "url": "https://github.com/guzzle/psr7/tree/3.6.0",
+          "url": "https://github.com/guzzle/psr7/tree/3.6.1",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -863,11 +863,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "1fa0f8319c046b7dec80030460254283d851388e"
+          "value": "6f23394b2526b93712bd77d2036243304c90beaa"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "1fa0f8319c046b7dec80030460254283d851388e"
+          "value": "6f23394b2526b93712bd77d2036243304c90beaa"
         },
         {
           "name": "cdx:composer:package:type",
@@ -877,11 +877,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "illuminate/collections-12.73.0.0",
+      "bom-ref": "illuminate/collections-12.76.0.0",
       "author": "Taylor Otwell",
       "group": "illuminate",
       "name": "collections",
-      "version": "v12.73.0",
+      "version": "v12.76.0",
       "description": "The Illuminate Collections package.",
       "licenses": [
         {
@@ -890,7 +890,7 @@
           }
         }
       ],
-      "purl": "pkg:composer/illuminate/collections@v12.73.0",
+      "purl": "pkg:composer/illuminate/collections@v12.76.0",
       "externalReferences": [
         {
           "url": "https://api.github.com/repos/illuminate/collections/zipball/3ba94b5a4c12a8785a6155444a60c9f46cb1898d",
@@ -935,11 +935,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "illuminate/conditionable-12.73.0.0",
+      "bom-ref": "illuminate/conditionable-12.76.0.0",
       "author": "Taylor Otwell",
       "group": "illuminate",
       "name": "conditionable",
-      "version": "v12.73.0",
+      "version": "v12.76.0",
       "description": "The Illuminate Conditionable package.",
       "licenses": [
         {
@@ -948,7 +948,7 @@
           }
         }
       ],
-      "purl": "pkg:composer/illuminate/conditionable@v12.73.0",
+      "purl": "pkg:composer/illuminate/conditionable@v12.76.0",
       "externalReferences": [
         {
           "url": "https://api.github.com/repos/illuminate/conditionable/zipball/ec677967c1f2faf90b8428919124d2184a4c9b49",
@@ -993,11 +993,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "illuminate/contracts-12.73.0.0",
+      "bom-ref": "illuminate/contracts-12.76.0.0",
       "author": "Taylor Otwell",
       "group": "illuminate",
       "name": "contracts",
-      "version": "v12.73.0",
+      "version": "v12.76.0",
       "description": "The Illuminate Contracts package.",
       "licenses": [
         {
@@ -1006,7 +1006,7 @@
           }
         }
       ],
-      "purl": "pkg:composer/illuminate/contracts@v12.73.0",
+      "purl": "pkg:composer/illuminate/contracts@v12.76.0",
       "externalReferences": [
         {
           "url": "https://api.github.com/repos/illuminate/contracts/zipball/c16fd7ba7d8e6b8f336639ceb6b7e1ff6ed0efb5",
@@ -1051,11 +1051,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "illuminate/macroable-12.73.0.0",
+      "bom-ref": "illuminate/macroable-12.76.0.0",
       "author": "Taylor Otwell",
       "group": "illuminate",
       "name": "macroable",
-      "version": "v12.73.0",
+      "version": "v12.76.0",
       "description": "The Illuminate Macroable package.",
       "licenses": [
         {
@@ -1064,7 +1064,7 @@
           }
         }
       ],
-      "purl": "pkg:composer/illuminate/macroable@v12.73.0",
+      "purl": "pkg:composer/illuminate/macroable@v12.76.0",
       "externalReferences": [
         {
           "url": "https://api.github.com/repos/illuminate/macroable/zipball/e295d62d89dcdb87e2b1bd70dd14d074a0ed73cc",
@@ -1109,11 +1109,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "illuminate/pagination-12.73.0.0",
+      "bom-ref": "illuminate/pagination-12.76.0.0",
       "author": "Taylor Otwell",
       "group": "illuminate",
       "name": "pagination",
-      "version": "v12.73.0",
+      "version": "v12.76.0",
       "description": "The Illuminate Pagination package.",
       "licenses": [
         {
@@ -1122,7 +1122,7 @@
           }
         }
       ],
-      "purl": "pkg:composer/illuminate/pagination@v12.73.0",
+      "purl": "pkg:composer/illuminate/pagination@v12.76.0",
       "externalReferences": [
         {
           "url": "https://api.github.com/repos/illuminate/pagination/zipball/8327d828676654053906a771abf5eea5426354ec",
@@ -1167,11 +1167,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "illuminate/reflection-12.73.0.0",
+      "bom-ref": "illuminate/reflection-12.76.0.0",
       "author": "Taylor Otwell",
       "group": "illuminate",
       "name": "reflection",
-      "version": "v12.73.0",
+      "version": "v12.76.0",
       "description": "The Illuminate Reflection package.",
       "licenses": [
         {
@@ -1180,7 +1180,7 @@
           }
         }
       ],
-      "purl": "pkg:composer/illuminate/reflection@v12.73.0",
+      "purl": "pkg:composer/illuminate/reflection@v12.76.0",
       "externalReferences": [
         {
           "url": "https://api.github.com/repos/illuminate/reflection/zipball/348cf5da9de89b596d7723be6425fb048e2bf4bb",
@@ -1225,11 +1225,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "illuminate/support-12.73.0.0",
+      "bom-ref": "illuminate/support-12.76.0.0",
       "author": "Taylor Otwell",
       "group": "illuminate",
       "name": "support",
-      "version": "v12.73.0",
+      "version": "v12.76.0",
       "description": "The Illuminate Support package.",
       "licenses": [
         {
@@ -1238,17 +1238,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/illuminate/support@v12.73.0",
+      "purl": "pkg:composer/illuminate/support@v12.76.0",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/illuminate/support/zipball/ffd7e110a06b200b3828d8433f17029daa95f552",
+          "url": "https://api.github.com/repos/illuminate/support/zipball/53c8aa169e682202ccd473d691eeb6df37dd31c8",
           "type": "distribution",
-          "comment": "dist reference: ffd7e110a06b200b3828d8433f17029daa95f552"
+          "comment": "dist reference: 53c8aa169e682202ccd473d691eeb6df37dd31c8"
         },
         {
           "url": "https://github.com/illuminate/support.git",
           "type": "vcs",
-          "comment": "source reference: ffd7e110a06b200b3828d8433f17029daa95f552"
+          "comment": "source reference: 53c8aa169e682202ccd473d691eeb6df37dd31c8"
         },
         {
           "url": "https://laravel.com",
@@ -1269,11 +1269,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "ffd7e110a06b200b3828d8433f17029daa95f552"
+          "value": "53c8aa169e682202ccd473d691eeb6df37dd31c8"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "ffd7e110a06b200b3828d8433f17029daa95f552"
+          "value": "53c8aa169e682202ccd473d691eeb6df37dd31c8"
         },
         {
           "name": "cdx:composer:package:type",
@@ -1341,11 +1341,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "mtdowling/jmespath.php-2.10.0.0",
+      "bom-ref": "mtdowling/jmespath.php-2.11.0.0",
       "author": "Graham Campbell, Michael Dowling",
       "group": "mtdowling",
       "name": "jmespath.php",
-      "version": "2.10.0",
+      "version": "2.11.0",
       "description": "Declaratively specify how to extract elements from a JSON document",
       "licenses": [
         {
@@ -1354,17 +1354,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/mtdowling/jmespath.php@2.10.0",
+      "purl": "pkg:composer/mtdowling/jmespath.php@2.11.0",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/jmespath/jmespath.php/zipball/3fec5e616a35a06a65bc3c0b97aa6f384c218814",
+          "url": "https://api.github.com/repos/jmespath/jmespath.php/zipball/eba15fffa2c76e272a41428548a0166d3075c35a",
           "type": "distribution",
-          "comment": "dist reference: 3fec5e616a35a06a65bc3c0b97aa6f384c218814"
+          "comment": "dist reference: eba15fffa2c76e272a41428548a0166d3075c35a"
         },
         {
           "url": "https://github.com/jmespath/jmespath.php.git",
           "type": "vcs",
-          "comment": "source reference: 3fec5e616a35a06a65bc3c0b97aa6f384c218814"
+          "comment": "source reference: eba15fffa2c76e272a41428548a0166d3075c35a"
         },
         {
           "url": "https://github.com/jmespath/jmespath.php/issues",
@@ -1372,7 +1372,7 @@
           "comment": "as detected from Composer manifest \u0027support.issues\u0027"
         },
         {
-          "url": "https://github.com/jmespath/jmespath.php/tree/2.10.0",
+          "url": "https://github.com/jmespath/jmespath.php/tree/2.11.0",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -1380,11 +1380,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "3fec5e616a35a06a65bc3c0b97aa6f384c218814"
+          "value": "eba15fffa2c76e272a41428548a0166d3075c35a"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "3fec5e616a35a06a65bc3c0b97aa6f384c218814"
+          "value": "eba15fffa2c76e272a41428548a0166d3075c35a"
         },
         {
           "name": "cdx:composer:package:type",
@@ -1394,11 +1394,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "nesbot/carbon-3.15.1.0",
+      "bom-ref": "nesbot/carbon-3.15.2.0",
       "author": "Brian Nesbitt, kylekatarnls",
       "group": "nesbot",
       "name": "carbon",
-      "version": "3.15.1",
+      "version": "3.15.2",
       "description": "An API extension for DateTime that supports 281 different languages.",
       "licenses": [
         {
@@ -1407,17 +1407,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/nesbot/carbon@3.15.1",
+      "purl": "pkg:composer/nesbot/carbon@3.15.2",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/ce0e5636fae7d1e99856eb70cae4c719a284aa08",
+          "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/43b160763c066ffa86450b215fde6253e5c866b1",
           "type": "distribution",
-          "comment": "dist reference: ce0e5636fae7d1e99856eb70cae4c719a284aa08"
+          "comment": "dist reference: 43b160763c066ffa86450b215fde6253e5c866b1"
         },
         {
           "url": "https://github.com/CarbonPHP/carbon.git",
           "type": "vcs",
-          "comment": "source reference: ce0e5636fae7d1e99856eb70cae4c719a284aa08"
+          "comment": "source reference: 43b160763c066ffa86450b215fde6253e5c866b1"
         },
         {
           "url": "https://carbonphp.github.io/carbon/",
@@ -1443,11 +1443,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "ce0e5636fae7d1e99856eb70cae4c719a284aa08"
+          "value": "43b160763c066ffa86450b215fde6253e5c866b1"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "ce0e5636fae7d1e99856eb70cae4c719a284aa08"
+          "value": "43b160763c066ffa86450b215fde6253e5c866b1"
         },
         {
           "name": "cdx:composer:package:type",
@@ -1457,11 +1457,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "nyholm/psr7-1.8.2.0",
+      "bom-ref": "nyholm/psr7-1.8.3.0",
       "author": "Tobias Nyholm, Martijn van der Ven",
       "group": "nyholm",
       "name": "psr7",
-      "version": "1.8.2",
+      "version": "1.8.3",
       "description": "A fast PHP7 implementation of PSR-7",
       "licenses": [
         {
@@ -1470,17 +1470,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/nyholm/psr7@1.8.2",
+      "purl": "pkg:composer/nyholm/psr7@1.8.3",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/Nyholm/psr7/zipball/a71f2b11690f4b24d099d6b16690a90ae14fc6f3",
+          "url": "https://api.github.com/repos/Nyholm/psr7/zipball/26c1581611614447a5ff753a450390a23f3e323e",
           "type": "distribution",
-          "comment": "dist reference: a71f2b11690f4b24d099d6b16690a90ae14fc6f3"
+          "comment": "dist reference: 26c1581611614447a5ff753a450390a23f3e323e"
         },
         {
           "url": "https://github.com/Nyholm/psr7.git",
           "type": "vcs",
-          "comment": "source reference: a71f2b11690f4b24d099d6b16690a90ae14fc6f3"
+          "comment": "source reference: 26c1581611614447a5ff753a450390a23f3e323e"
         },
         {
           "url": "https://tnyholm.se",
@@ -1493,7 +1493,7 @@
           "comment": "as detected from Composer manifest \u0027support.issues\u0027"
         },
         {
-          "url": "https://github.com/Nyholm/psr7/tree/1.8.2",
+          "url": "https://github.com/Nyholm/psr7/tree/1.8.3",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -1501,11 +1501,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "a71f2b11690f4b24d099d6b16690a90ae14fc6f3"
+          "value": "26c1581611614447a5ff753a450390a23f3e323e"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "a71f2b11690f4b24d099d6b16690a90ae14fc6f3"
+          "value": "26c1581611614447a5ff753a450390a23f3e323e"
         },
         {
           "name": "cdx:composer:package:type",
@@ -1631,11 +1631,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "php-http/discovery-1.20.0.0",
+      "bom-ref": "php-http/discovery-1.21.0.0",
       "author": "M\u00E1rk S\u00E1gi-Kaz\u00E1r",
       "group": "php-http",
       "name": "discovery",
-      "version": "1.20.0",
+      "version": "1.21.0",
       "description": "Finds and installs PSR-7, PSR-17, PSR-18 and HTTPlug implementations",
       "licenses": [
         {
@@ -1644,17 +1644,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/php-http/discovery@1.20.0",
+      "purl": "pkg:composer/php-http/discovery@1.21.0",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/php-http/discovery/zipball/82fe4c73ef3363caed49ff8dd1539ba06044910d",
+          "url": "https://api.github.com/repos/php-http/discovery/zipball/ada129ac8a187eadcd9ebaaa48ff6f989bd179f6",
           "type": "distribution",
-          "comment": "dist reference: 82fe4c73ef3363caed49ff8dd1539ba06044910d"
+          "comment": "dist reference: ada129ac8a187eadcd9ebaaa48ff6f989bd179f6"
         },
         {
           "url": "https://github.com/php-http/discovery.git",
           "type": "vcs",
-          "comment": "source reference: 82fe4c73ef3363caed49ff8dd1539ba06044910d"
+          "comment": "source reference: ada129ac8a187eadcd9ebaaa48ff6f989bd179f6"
         },
         {
           "url": "http://php-http.org",
@@ -1667,7 +1667,7 @@
           "comment": "as detected from Composer manifest \u0027support.issues\u0027"
         },
         {
-          "url": "https://github.com/php-http/discovery/tree/1.20.0",
+          "url": "https://github.com/php-http/discovery/tree/1.21.0",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -1675,11 +1675,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "82fe4c73ef3363caed49ff8dd1539ba06044910d"
+          "value": "ada129ac8a187eadcd9ebaaa48ff6f989bd179f6"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "82fe4c73ef3363caed49ff8dd1539ba06044910d"
+          "value": "ada129ac8a187eadcd9ebaaa48ff6f989bd179f6"
         },
         {
           "name": "cdx:composer:package:type",
@@ -1853,11 +1853,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "phpmailer/phpmailer-7.2.0.0",
+      "bom-ref": "phpmailer/phpmailer-7.5.0.0",
       "author": "Marcus Bointon, Jim Jagielski, Andy Prevost, Brent R. Matzelle",
       "group": "phpmailer",
       "name": "phpmailer",
-      "version": "v7.2.0",
+      "version": "v7.5.0",
       "description": "PHPMailer is a full-featured email creation and transfer class for PHP",
       "licenses": [
         {
@@ -1866,17 +1866,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/phpmailer/phpmailer@v7.2.0",
+      "purl": "pkg:composer/phpmailer/phpmailer@v7.5.0",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/PHPMailer/PHPMailer/zipball/f5eb50148734d03bbbb81825c722c1889636d51a",
+          "url": "https://api.github.com/repos/PHPMailer/PHPMailer/zipball/1e4667f4341d9c084a5ab1f1cb8399f99f5a6741",
           "type": "distribution",
-          "comment": "dist reference: f5eb50148734d03bbbb81825c722c1889636d51a"
+          "comment": "dist reference: 1e4667f4341d9c084a5ab1f1cb8399f99f5a6741"
         },
         {
           "url": "https://github.com/PHPMailer/PHPMailer.git",
           "type": "vcs",
-          "comment": "source reference: f5eb50148734d03bbbb81825c722c1889636d51a"
+          "comment": "source reference: 1e4667f4341d9c084a5ab1f1cb8399f99f5a6741"
         },
         {
           "url": "https://github.com/PHPMailer/PHPMailer/issues",
@@ -1884,7 +1884,7 @@
           "comment": "as detected from Composer manifest \u0027support.issues\u0027"
         },
         {
-          "url": "https://github.com/PHPMailer/PHPMailer/tree/v7.2.0",
+          "url": "https://github.com/PHPMailer/PHPMailer/tree/v7.5.0",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -1892,11 +1892,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "f5eb50148734d03bbbb81825c722c1889636d51a"
+          "value": "1e4667f4341d9c084a5ab1f1cb8399f99f5a6741"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "f5eb50148734d03bbbb81825c722c1889636d51a"
+          "value": "1e4667f4341d9c084a5ab1f1cb8399f99f5a6741"
         },
         {
           "name": "cdx:composer:package:type",
@@ -1964,10 +1964,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "phpstan/phpdoc-parser-2.4.1.0",
+      "bom-ref": "phpstan/phpdoc-parser-2.6.1.0",
       "group": "phpstan",
       "name": "phpdoc-parser",
-      "version": "2.4.1",
+      "version": "2.6.1",
       "description": "PHPDoc parser with support for nullable, intersection and generic types",
       "licenses": [
         {
@@ -1976,17 +1976,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/phpstan/phpdoc-parser@2.4.1",
+      "purl": "pkg:composer/phpstan/phpdoc-parser@2.6.1",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/af8e840551031d254cfdb3a18a62c3470a309c10",
+          "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/1bc0488cf416c438c4b2194bebf57840f16c1eb6",
           "type": "distribution",
-          "comment": "dist reference: af8e840551031d254cfdb3a18a62c3470a309c10"
+          "comment": "dist reference: 1bc0488cf416c438c4b2194bebf57840f16c1eb6"
         },
         {
           "url": "https://github.com/phpstan/phpdoc-parser.git",
           "type": "vcs",
-          "comment": "source reference: af8e840551031d254cfdb3a18a62c3470a309c10"
+          "comment": "source reference: 1bc0488cf416c438c4b2194bebf57840f16c1eb6"
         },
         {
           "url": "https://github.com/phpstan/phpdoc-parser/issues",
@@ -1994,7 +1994,7 @@
           "comment": "as detected from Composer manifest \u0027support.issues\u0027"
         },
         {
-          "url": "https://github.com/phpstan/phpdoc-parser/tree/2.4.1",
+          "url": "https://github.com/phpstan/phpdoc-parser/tree/2.6.1",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -2002,11 +2002,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "af8e840551031d254cfdb3a18a62c3470a309c10"
+          "value": "1bc0488cf416c438c4b2194bebf57840f16c1eb6"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "af8e840551031d254cfdb3a18a62c3470a309c10"
+          "value": "1bc0488cf416c438c4b2194bebf57840f16c1eb6"
         },
         {
           "name": "cdx:composer:package:type",
@@ -2541,11 +2541,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "spomky-labs/aes-key-wrap-7.0.0.0",
+      "bom-ref": "spomky-labs/aes-key-wrap-7.0.1.0",
       "author": "Florent Morselli",
       "group": "spomky-labs",
       "name": "aes-key-wrap",
-      "version": "v7.0.0",
+      "version": "v7.0.1",
       "description": "AES Key Wrap for PHP.",
       "licenses": [
         {
@@ -2554,17 +2554,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/spomky-labs/aes-key-wrap@v7.0.0",
+      "purl": "pkg:composer/spomky-labs/aes-key-wrap@v7.0.1",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/Spomky-Labs/aes-key-wrap/zipball/fbeb834b1f83aa8fbdfbd4c12124f71d4c1606ae",
+          "url": "https://api.github.com/repos/Spomky-Labs/aes-key-wrap/zipball/08a83f62d311ab348f137cad30a893d5cbe58580",
           "type": "distribution",
-          "comment": "dist reference: fbeb834b1f83aa8fbdfbd4c12124f71d4c1606ae"
+          "comment": "dist reference: 08a83f62d311ab348f137cad30a893d5cbe58580"
         },
         {
           "url": "https://github.com/Spomky-Labs/aes-key-wrap.git",
           "type": "vcs",
-          "comment": "source reference: fbeb834b1f83aa8fbdfbd4c12124f71d4c1606ae"
+          "comment": "source reference: 08a83f62d311ab348f137cad30a893d5cbe58580"
         },
         {
           "url": "https://github.com/Spomky-Labs/aes-key-wrap",
@@ -2577,7 +2577,7 @@
           "comment": "as detected from Composer manifest \u0027support.issues\u0027"
         },
         {
-          "url": "https://github.com/Spomky-Labs/aes-key-wrap/tree/v7.0.0",
+          "url": "https://github.com/Spomky-Labs/aes-key-wrap/tree/v7.0.1",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -2585,11 +2585,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "fbeb834b1f83aa8fbdfbd4c12124f71d4c1606ae"
+          "value": "08a83f62d311ab348f137cad30a893d5cbe58580"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "fbeb834b1f83aa8fbdfbd4c12124f71d4c1606ae"
+          "value": "08a83f62d311ab348f137cad30a893d5cbe58580"
         },
         {
           "name": "cdx:composer:package:type",
@@ -2647,11 +2647,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "spomky-labs/cbor-php-3.4.2.0",
+      "bom-ref": "spomky-labs/cbor-php-3.5.0.0",
       "author": "Florent Morselli, All contributors",
       "group": "spomky-labs",
       "name": "cbor-php",
-      "version": "3.4.2",
+      "version": "3.5.0",
       "description": "CBOR Encoder/Decoder for PHP",
       "licenses": [
         {
@@ -2660,17 +2660,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/spomky-labs/cbor-php@3.4.2",
+      "purl": "pkg:composer/spomky-labs/cbor-php@3.5.0",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/Spomky-Labs/cbor-php/zipball/8f5ea00a07ad529d20886505cdbeb2b9ac7bb2d6",
+          "url": "https://api.github.com/repos/Spomky-Labs/cbor-php/zipball/bd9637e9dc31115c1616a419582425864a12e630",
           "type": "distribution",
-          "comment": "dist reference: 8f5ea00a07ad529d20886505cdbeb2b9ac7bb2d6"
+          "comment": "dist reference: bd9637e9dc31115c1616a419582425864a12e630"
         },
         {
           "url": "https://github.com/Spomky-Labs/cbor-php.git",
           "type": "vcs",
-          "comment": "source reference: 8f5ea00a07ad529d20886505cdbeb2b9ac7bb2d6"
+          "comment": "source reference: bd9637e9dc31115c1616a419582425864a12e630"
         },
         {
           "url": "https://github.com/Spomky-Labs/cbor-php/issues",
@@ -2678,7 +2678,7 @@
           "comment": "as detected from Composer manifest \u0027support.issues\u0027"
         },
         {
-          "url": "https://github.com/Spomky-Labs/cbor-php/tree/3.4.2",
+          "url": "https://github.com/Spomky-Labs/cbor-php/tree/3.5.0",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -2686,11 +2686,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "8f5ea00a07ad529d20886505cdbeb2b9ac7bb2d6"
+          "value": "bd9637e9dc31115c1616a419582425864a12e630"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "8f5ea00a07ad529d20886505cdbeb2b9ac7bb2d6"
+          "value": "bd9637e9dc31115c1616a419582425864a12e630"
         },
         {
           "name": "cdx:composer:package:type",
@@ -2700,11 +2700,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "spomky-labs/pki-framework-1.6.3.0",
+      "bom-ref": "spomky-labs/pki-framework-1.6.4.0",
       "author": "Joni Eskelinen, Florent Morselli",
       "group": "spomky-labs",
       "name": "pki-framework",
-      "version": "1.6.3",
+      "version": "1.6.4",
       "description": "A PHP framework for managing Public Key Infrastructures. It comprises X.509 public key certificates, attribute certificates, certification requests and certification path validation.",
       "licenses": [
         {
@@ -2713,17 +2713,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/spomky-labs/pki-framework@1.6.3",
+      "purl": "pkg:composer/spomky-labs/pki-framework@1.6.4",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/Spomky-Labs/pki-framework/zipball/792e909d4e387adffe3c4f404451c7d57a3d2022",
+          "url": "https://api.github.com/repos/Spomky-Labs/pki-framework/zipball/7768557b0dfce77f4be5fa45085fedf195b3b589",
           "type": "distribution",
-          "comment": "dist reference: 792e909d4e387adffe3c4f404451c7d57a3d2022"
+          "comment": "dist reference: 7768557b0dfce77f4be5fa45085fedf195b3b589"
         },
         {
           "url": "https://github.com/Spomky-Labs/pki-framework.git",
           "type": "vcs",
-          "comment": "source reference: 792e909d4e387adffe3c4f404451c7d57a3d2022"
+          "comment": "source reference: 7768557b0dfce77f4be5fa45085fedf195b3b589"
         },
         {
           "url": "https://github.com/spomky-labs/pki-framework",
@@ -2736,7 +2736,7 @@
           "comment": "as detected from Composer manifest \u0027support.issues\u0027"
         },
         {
-          "url": "https://github.com/Spomky-Labs/pki-framework/tree/1.6.3",
+          "url": "https://github.com/Spomky-Labs/pki-framework/tree/1.6.4",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -2744,11 +2744,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "792e909d4e387adffe3c4f404451c7d57a3d2022"
+          "value": "7768557b0dfce77f4be5fa45085fedf195b3b589"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "792e909d4e387adffe3c4f404451c7d57a3d2022"
+          "value": "7768557b0dfce77f4be5fa45085fedf195b3b589"
         },
         {
           "name": "cdx:composer:package:type",
@@ -2864,11 +2864,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "symfony/filesystem-7.4.23.0",
+      "bom-ref": "symfony/filesystem-7.4.25.0",
       "author": "Fabien Potencier, Symfony Community",
       "group": "symfony",
       "name": "filesystem",
-      "version": "v7.4.23",
+      "version": "v7.4.25",
       "description": "Provides basic utilities for the filesystem",
       "licenses": [
         {
@@ -2877,17 +2877,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/symfony/filesystem@v7.4.23",
+      "purl": "pkg:composer/symfony/filesystem@v7.4.25",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/symfony/filesystem/zipball/53d609da66578dad5a39fe290e8f924ec8f05e93",
+          "url": "https://api.github.com/repos/symfony/filesystem/zipball/c6adf2262feb9e08ba64632d2703987c24555e0d",
           "type": "distribution",
-          "comment": "dist reference: 53d609da66578dad5a39fe290e8f924ec8f05e93"
+          "comment": "dist reference: c6adf2262feb9e08ba64632d2703987c24555e0d"
         },
         {
           "url": "https://github.com/symfony/filesystem.git",
           "type": "vcs",
-          "comment": "source reference: 53d609da66578dad5a39fe290e8f924ec8f05e93"
+          "comment": "source reference: c6adf2262feb9e08ba64632d2703987c24555e0d"
         },
         {
           "url": "https://symfony.com",
@@ -2895,7 +2895,7 @@
           "comment": "as detected from Composer manifest \u0027homepage\u0027"
         },
         {
-          "url": "https://github.com/symfony/filesystem/tree/v7.4.23",
+          "url": "https://github.com/symfony/filesystem/tree/v7.4.25",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -2903,11 +2903,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "53d609da66578dad5a39fe290e8f924ec8f05e93"
+          "value": "c6adf2262feb9e08ba64632d2703987c24555e0d"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "53d609da66578dad5a39fe290e8f924ec8f05e93"
+          "value": "c6adf2262feb9e08ba64632d2703987c24555e0d"
         },
         {
           "name": "cdx:composer:package:type",
@@ -2917,11 +2917,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "symfony/http-client-7.4.23.0",
+      "bom-ref": "symfony/http-client-7.4.25.0",
       "author": "Nicolas Grekas, Symfony Community",
       "group": "symfony",
       "name": "http-client",
-      "version": "v7.4.23",
+      "version": "v7.4.25",
       "description": "Provides powerful methods to fetch HTTP resources synchronously or asynchronously",
       "licenses": [
         {
@@ -2930,17 +2930,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/symfony/http-client@v7.4.23",
+      "purl": "pkg:composer/symfony/http-client@v7.4.25",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/symfony/http-client/zipball/ed012bfca0f7b45d97016efcdf9b0639c52a1722",
+          "url": "https://api.github.com/repos/symfony/http-client/zipball/fe047cdc68aee54b315b2f142ab4c0e9c705cefc",
           "type": "distribution",
-          "comment": "dist reference: ed012bfca0f7b45d97016efcdf9b0639c52a1722"
+          "comment": "dist reference: fe047cdc68aee54b315b2f142ab4c0e9c705cefc"
         },
         {
           "url": "https://github.com/symfony/http-client.git",
           "type": "vcs",
-          "comment": "source reference: ed012bfca0f7b45d97016efcdf9b0639c52a1722"
+          "comment": "source reference: fe047cdc68aee54b315b2f142ab4c0e9c705cefc"
         },
         {
           "url": "https://symfony.com",
@@ -2948,7 +2948,7 @@
           "comment": "as detected from Composer manifest \u0027homepage\u0027"
         },
         {
-          "url": "https://github.com/symfony/http-client/tree/v7.4.23",
+          "url": "https://github.com/symfony/http-client/tree/v7.4.25",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -2956,11 +2956,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "ed012bfca0f7b45d97016efcdf9b0639c52a1722"
+          "value": "fe047cdc68aee54b315b2f142ab4c0e9c705cefc"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "ed012bfca0f7b45d97016efcdf9b0639c52a1722"
+          "value": "fe047cdc68aee54b315b2f142ab4c0e9c705cefc"
         },
         {
           "name": "cdx:composer:package:type",
@@ -3023,11 +3023,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "symfony/http-foundation-7.4.23.0",
+      "bom-ref": "symfony/http-foundation-7.4.25.0",
       "author": "Fabien Potencier, Symfony Community",
       "group": "symfony",
       "name": "http-foundation",
-      "version": "v7.4.23",
+      "version": "v7.4.25",
       "description": "Defines an object-oriented layer for the HTTP specification",
       "licenses": [
         {
@@ -3036,17 +3036,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/symfony/http-foundation@v7.4.23",
+      "purl": "pkg:composer/symfony/http-foundation@v7.4.25",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/symfony/http-foundation/zipball/7fb73cffa06e2bcc2cb523fcccb1e8174106b206",
+          "url": "https://api.github.com/repos/symfony/http-foundation/zipball/1ebfef402856383ce114ff009d4fc961bf290743",
           "type": "distribution",
-          "comment": "dist reference: 7fb73cffa06e2bcc2cb523fcccb1e8174106b206"
+          "comment": "dist reference: 1ebfef402856383ce114ff009d4fc961bf290743"
         },
         {
           "url": "https://github.com/symfony/http-foundation.git",
           "type": "vcs",
-          "comment": "source reference: 7fb73cffa06e2bcc2cb523fcccb1e8174106b206"
+          "comment": "source reference: 1ebfef402856383ce114ff009d4fc961bf290743"
         },
         {
           "url": "https://symfony.com",
@@ -3054,7 +3054,7 @@
           "comment": "as detected from Composer manifest \u0027homepage\u0027"
         },
         {
-          "url": "https://github.com/symfony/http-foundation/tree/v7.4.23",
+          "url": "https://github.com/symfony/http-foundation/tree/v7.4.25",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -3062,11 +3062,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "7fb73cffa06e2bcc2cb523fcccb1e8174106b206"
+          "value": "1ebfef402856383ce114ff009d4fc961bf290743"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "7fb73cffa06e2bcc2cb523fcccb1e8174106b206"
+          "value": "1ebfef402856383ce114ff009d4fc961bf290743"
         },
         {
           "name": "cdx:composer:package:type",
@@ -3129,11 +3129,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "symfony/polyfill-intl-grapheme-1.43.3.0",
+      "bom-ref": "symfony/polyfill-intl-grapheme-1.44.1.0",
       "author": "Nicolas Grekas, Symfony Community",
       "group": "symfony",
       "name": "polyfill-intl-grapheme",
-      "version": "v1.43.3",
+      "version": "v1.44.1",
       "description": "Symfony polyfill for intl\u0027s grapheme_* functions",
       "licenses": [
         {
@@ -3142,17 +3142,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/symfony/polyfill-intl-grapheme@v1.43.3",
+      "purl": "pkg:composer/symfony/polyfill-intl-grapheme@v1.44.1",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/symfony/polyfill-intl-grapheme/zipball/5a8f33c87aeecffce24e721b5064fab05f4becf8",
+          "url": "https://api.github.com/repos/symfony/polyfill-intl-grapheme/zipball/68f4e4ee12c3f5195dc32ba01e9a2fb56c998ea9",
           "type": "distribution",
-          "comment": "dist reference: 5a8f33c87aeecffce24e721b5064fab05f4becf8"
+          "comment": "dist reference: 68f4e4ee12c3f5195dc32ba01e9a2fb56c998ea9"
         },
         {
           "url": "https://github.com/symfony/polyfill-intl-grapheme.git",
           "type": "vcs",
-          "comment": "source reference: 5a8f33c87aeecffce24e721b5064fab05f4becf8"
+          "comment": "source reference: 68f4e4ee12c3f5195dc32ba01e9a2fb56c998ea9"
         },
         {
           "url": "https://symfony.com",
@@ -3160,7 +3160,7 @@
           "comment": "as detected from Composer manifest \u0027homepage\u0027"
         },
         {
-          "url": "https://github.com/symfony/polyfill-intl-grapheme/tree/v1.43.3",
+          "url": "https://github.com/symfony/polyfill-intl-grapheme/tree/v1.44.1",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -3168,11 +3168,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "5a8f33c87aeecffce24e721b5064fab05f4becf8"
+          "value": "68f4e4ee12c3f5195dc32ba01e9a2fb56c998ea9"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "5a8f33c87aeecffce24e721b5064fab05f4becf8"
+          "value": "68f4e4ee12c3f5195dc32ba01e9a2fb56c998ea9"
         },
         {
           "name": "cdx:composer:package:type",
@@ -3235,11 +3235,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "symfony/polyfill-mbstring-1.43.3.0",
+      "bom-ref": "symfony/polyfill-mbstring-1.44.1.0",
       "author": "Nicolas Grekas, Symfony Community",
       "group": "symfony",
       "name": "polyfill-mbstring",
-      "version": "v1.43.3",
+      "version": "v1.44.1",
       "description": "Symfony polyfill for the Mbstring extension",
       "licenses": [
         {
@@ -3248,17 +3248,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/symfony/polyfill-mbstring@v1.43.3",
+      "purl": "pkg:composer/symfony/polyfill-mbstring@v1.44.1",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/122889ed24dc000165bcbfd77ec412f15cbdfc6a",
+          "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/405fab322b57b5de45db8af1b1ef00d2190c8637",
           "type": "distribution",
-          "comment": "dist reference: 122889ed24dc000165bcbfd77ec412f15cbdfc6a"
+          "comment": "dist reference: 405fab322b57b5de45db8af1b1ef00d2190c8637"
         },
         {
           "url": "https://github.com/symfony/polyfill-mbstring.git",
           "type": "vcs",
-          "comment": "source reference: 122889ed24dc000165bcbfd77ec412f15cbdfc6a"
+          "comment": "source reference: 405fab322b57b5de45db8af1b1ef00d2190c8637"
         },
         {
           "url": "https://symfony.com",
@@ -3266,7 +3266,7 @@
           "comment": "as detected from Composer manifest \u0027homepage\u0027"
         },
         {
-          "url": "https://github.com/symfony/polyfill-mbstring/tree/v1.43.3",
+          "url": "https://github.com/symfony/polyfill-mbstring/tree/v1.44.1",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -3274,11 +3274,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "122889ed24dc000165bcbfd77ec412f15cbdfc6a"
+          "value": "405fab322b57b5de45db8af1b1ef00d2190c8637"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "122889ed24dc000165bcbfd77ec412f15cbdfc6a"
+          "value": "405fab322b57b5de45db8af1b1ef00d2190c8637"
         },
         {
           "name": "cdx:composer:package:type",
@@ -3447,11 +3447,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "symfony/polyfill-php83-1.43.0.0",
+      "bom-ref": "symfony/polyfill-php83-1.44.1.0",
       "author": "Nicolas Grekas, Symfony Community",
       "group": "symfony",
       "name": "polyfill-php83",
-      "version": "v1.43.0",
+      "version": "v1.44.1",
       "description": "Symfony polyfill backporting some PHP 8.3\u002B features to lower PHP versions",
       "licenses": [
         {
@@ -3460,17 +3460,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/symfony/polyfill-php83@v1.43.0",
+      "purl": "pkg:composer/symfony/polyfill-php83@v1.44.1",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/symfony/polyfill-php83/zipball/80ccff923a8d61f73ebe9da0aa94e25232f004ce",
+          "url": "https://api.github.com/repos/symfony/polyfill-php83/zipball/8d93f651f4021e21a5f4bf8d993062bd7665d1b0",
           "type": "distribution",
-          "comment": "dist reference: 80ccff923a8d61f73ebe9da0aa94e25232f004ce"
+          "comment": "dist reference: 8d93f651f4021e21a5f4bf8d993062bd7665d1b0"
         },
         {
           "url": "https://github.com/symfony/polyfill-php83.git",
           "type": "vcs",
-          "comment": "source reference: 80ccff923a8d61f73ebe9da0aa94e25232f004ce"
+          "comment": "source reference: 8d93f651f4021e21a5f4bf8d993062bd7665d1b0"
         },
         {
           "url": "https://symfony.com",
@@ -3478,7 +3478,7 @@
           "comment": "as detected from Composer manifest \u0027homepage\u0027"
         },
         {
-          "url": "https://github.com/symfony/polyfill-php83/tree/v1.43.0",
+          "url": "https://github.com/symfony/polyfill-php83/tree/v1.44.1",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -3486,11 +3486,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "80ccff923a8d61f73ebe9da0aa94e25232f004ce"
+          "value": "8d93f651f4021e21a5f4bf8d993062bd7665d1b0"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "80ccff923a8d61f73ebe9da0aa94e25232f004ce"
+          "value": "8d93f651f4021e21a5f4bf8d993062bd7665d1b0"
         },
         {
           "name": "cdx:composer:package:type",
@@ -3712,11 +3712,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "symfony/property-access-7.4.23.0",
+      "bom-ref": "symfony/property-access-7.4.25.0",
       "author": "Fabien Potencier, Symfony Community",
       "group": "symfony",
       "name": "property-access",
-      "version": "v7.4.23",
+      "version": "v7.4.25",
       "description": "Provides functions to read and write from/to an object or array using a simple string notation",
       "licenses": [
         {
@@ -3725,17 +3725,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/symfony/property-access@v7.4.23",
+      "purl": "pkg:composer/symfony/property-access@v7.4.25",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/symfony/property-access/zipball/4dce45112d7a31d530d2e0e69143fc88eaa1521f",
+          "url": "https://api.github.com/repos/symfony/property-access/zipball/7796c84fd3103385b0ea9f6c6c0ced64ff60c0aa",
           "type": "distribution",
-          "comment": "dist reference: 4dce45112d7a31d530d2e0e69143fc88eaa1521f"
+          "comment": "dist reference: 7796c84fd3103385b0ea9f6c6c0ced64ff60c0aa"
         },
         {
           "url": "https://github.com/symfony/property-access.git",
           "type": "vcs",
-          "comment": "source reference: 4dce45112d7a31d530d2e0e69143fc88eaa1521f"
+          "comment": "source reference: 7796c84fd3103385b0ea9f6c6c0ced64ff60c0aa"
         },
         {
           "url": "https://symfony.com",
@@ -3743,7 +3743,7 @@
           "comment": "as detected from Composer manifest \u0027homepage\u0027"
         },
         {
-          "url": "https://github.com/symfony/property-access/tree/v7.4.23",
+          "url": "https://github.com/symfony/property-access/tree/v7.4.25",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -3751,11 +3751,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "4dce45112d7a31d530d2e0e69143fc88eaa1521f"
+          "value": "7796c84fd3103385b0ea9f6c6c0ced64ff60c0aa"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "4dce45112d7a31d530d2e0e69143fc88eaa1521f"
+          "value": "7796c84fd3103385b0ea9f6c6c0ced64ff60c0aa"
         },
         {
           "name": "cdx:composer:package:type",
@@ -3765,11 +3765,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "symfony/property-info-7.4.23.0",
+      "bom-ref": "symfony/property-info-7.4.24.0",
       "author": "K\u00E9vin Dunglas, Symfony Community",
       "group": "symfony",
       "name": "property-info",
-      "version": "v7.4.23",
+      "version": "v7.4.24",
       "description": "Extracts information about PHP class\u0027 properties using metadata of popular sources",
       "licenses": [
         {
@@ -3778,17 +3778,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/symfony/property-info@v7.4.23",
+      "purl": "pkg:composer/symfony/property-info@v7.4.24",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/symfony/property-info/zipball/1eeaa666bcd1864b883b98cad9e5188064ddac26",
+          "url": "https://api.github.com/repos/symfony/property-info/zipball/c92c42e58f2c1435561f4c35fc99690378fe0c3b",
           "type": "distribution",
-          "comment": "dist reference: 1eeaa666bcd1864b883b98cad9e5188064ddac26"
+          "comment": "dist reference: c92c42e58f2c1435561f4c35fc99690378fe0c3b"
         },
         {
           "url": "https://github.com/symfony/property-info.git",
           "type": "vcs",
-          "comment": "source reference: 1eeaa666bcd1864b883b98cad9e5188064ddac26"
+          "comment": "source reference: c92c42e58f2c1435561f4c35fc99690378fe0c3b"
         },
         {
           "url": "https://symfony.com",
@@ -3796,7 +3796,7 @@
           "comment": "as detected from Composer manifest \u0027homepage\u0027"
         },
         {
-          "url": "https://github.com/symfony/property-info/tree/v7.4.23",
+          "url": "https://github.com/symfony/property-info/tree/v7.4.24",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -3804,11 +3804,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "1eeaa666bcd1864b883b98cad9e5188064ddac26"
+          "value": "c92c42e58f2c1435561f4c35fc99690378fe0c3b"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "1eeaa666bcd1864b883b98cad9e5188064ddac26"
+          "value": "c92c42e58f2c1435561f4c35fc99690378fe0c3b"
         },
         {
           "name": "cdx:composer:package:type",
@@ -3818,11 +3818,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "symfony/serializer-7.4.23.0",
+      "bom-ref": "symfony/serializer-7.4.25.0",
       "author": "Fabien Potencier, Symfony Community",
       "group": "symfony",
       "name": "serializer",
-      "version": "v7.4.23",
+      "version": "v7.4.25",
       "description": "Handles serializing and deserializing data structures, including object graphs, into array structures or other formats like XML and JSON.",
       "licenses": [
         {
@@ -3831,17 +3831,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/symfony/serializer@v7.4.23",
+      "purl": "pkg:composer/symfony/serializer@v7.4.25",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/symfony/serializer/zipball/9df8eb88c4d067d7aef1f3940075521769f34086",
+          "url": "https://api.github.com/repos/symfony/serializer/zipball/95bea3dda2008f543f12087a31ad20281d6e1689",
           "type": "distribution",
-          "comment": "dist reference: 9df8eb88c4d067d7aef1f3940075521769f34086"
+          "comment": "dist reference: 95bea3dda2008f543f12087a31ad20281d6e1689"
         },
         {
           "url": "https://github.com/symfony/serializer.git",
           "type": "vcs",
-          "comment": "source reference: 9df8eb88c4d067d7aef1f3940075521769f34086"
+          "comment": "source reference: 95bea3dda2008f543f12087a31ad20281d6e1689"
         },
         {
           "url": "https://symfony.com",
@@ -3849,7 +3849,7 @@
           "comment": "as detected from Composer manifest \u0027homepage\u0027"
         },
         {
-          "url": "https://github.com/symfony/serializer/tree/v7.4.23",
+          "url": "https://github.com/symfony/serializer/tree/v7.4.25",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -3857,11 +3857,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "9df8eb88c4d067d7aef1f3940075521769f34086"
+          "value": "95bea3dda2008f543f12087a31ad20281d6e1689"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "9df8eb88c4d067d7aef1f3940075521769f34086"
+          "value": "95bea3dda2008f543f12087a31ad20281d6e1689"
         },
         {
           "name": "cdx:composer:package:type",
@@ -3924,11 +3924,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "symfony/string-7.4.22.0",
+      "bom-ref": "symfony/string-7.4.25.0",
       "author": "Nicolas Grekas, Symfony Community",
       "group": "symfony",
       "name": "string",
-      "version": "v7.4.22",
+      "version": "v7.4.25",
       "description": "Provides an object-oriented API to strings and deals with bytes, UTF-8 code points and grapheme clusters in a unified way",
       "licenses": [
         {
@@ -3937,17 +3937,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/symfony/string@v7.4.22",
+      "purl": "pkg:composer/symfony/string@v7.4.25",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/symfony/string/zipball/8dff7da3a56638f1d189c5368183294102de4ced",
+          "url": "https://api.github.com/repos/symfony/string/zipball/93c0ef02c1548d3b9498e8c4cc92f77106ca5d46",
           "type": "distribution",
-          "comment": "dist reference: 8dff7da3a56638f1d189c5368183294102de4ced"
+          "comment": "dist reference: 93c0ef02c1548d3b9498e8c4cc92f77106ca5d46"
         },
         {
           "url": "https://github.com/symfony/string.git",
           "type": "vcs",
-          "comment": "source reference: 8dff7da3a56638f1d189c5368183294102de4ced"
+          "comment": "source reference: 93c0ef02c1548d3b9498e8c4cc92f77106ca5d46"
         },
         {
           "url": "https://symfony.com",
@@ -3955,7 +3955,7 @@
           "comment": "as detected from Composer manifest \u0027homepage\u0027"
         },
         {
-          "url": "https://github.com/symfony/string/tree/v7.4.22",
+          "url": "https://github.com/symfony/string/tree/v7.4.25",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -3963,11 +3963,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "8dff7da3a56638f1d189c5368183294102de4ced"
+          "value": "93c0ef02c1548d3b9498e8c4cc92f77106ca5d46"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "8dff7da3a56638f1d189c5368183294102de4ced"
+          "value": "93c0ef02c1548d3b9498e8c4cc92f77106ca5d46"
         },
         {
           "name": "cdx:composer:package:type",
@@ -3977,11 +3977,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "symfony/translation-7.4.23.0",
+      "bom-ref": "symfony/translation-7.4.24.0",
       "author": "Fabien Potencier, Symfony Community",
       "group": "symfony",
       "name": "translation",
-      "version": "v7.4.23",
+      "version": "v7.4.24",
       "description": "Provides tools to internationalize your application",
       "licenses": [
         {
@@ -3990,17 +3990,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/symfony/translation@v7.4.23",
+      "purl": "pkg:composer/symfony/translation@v7.4.24",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/symfony/translation/zipball/00dc42a2c904e95433825c7b58fe24c08550d1c8",
+          "url": "https://api.github.com/repos/symfony/translation/zipball/13b07cbe2823133c0b7ba76ebdf6d6aa57d1e546",
           "type": "distribution",
-          "comment": "dist reference: 00dc42a2c904e95433825c7b58fe24c08550d1c8"
+          "comment": "dist reference: 13b07cbe2823133c0b7ba76ebdf6d6aa57d1e546"
         },
         {
           "url": "https://github.com/symfony/translation.git",
           "type": "vcs",
-          "comment": "source reference: 00dc42a2c904e95433825c7b58fe24c08550d1c8"
+          "comment": "source reference: 13b07cbe2823133c0b7ba76ebdf6d6aa57d1e546"
         },
         {
           "url": "https://symfony.com",
@@ -4008,7 +4008,7 @@
           "comment": "as detected from Composer manifest \u0027homepage\u0027"
         },
         {
-          "url": "https://github.com/symfony/translation/tree/v7.4.23",
+          "url": "https://github.com/symfony/translation/tree/v7.4.24",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -4016,11 +4016,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "00dc42a2c904e95433825c7b58fe24c08550d1c8"
+          "value": "13b07cbe2823133c0b7ba76ebdf6d6aa57d1e546"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "00dc42a2c904e95433825c7b58fe24c08550d1c8"
+          "value": "13b07cbe2823133c0b7ba76ebdf6d6aa57d1e546"
         },
         {
           "name": "cdx:composer:package:type",
@@ -4083,11 +4083,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "symfony/type-info-7.4.23.0",
+      "bom-ref": "symfony/type-info-7.4.24.0",
       "author": "Mathias Arlaud, Baptiste LEDUC, Symfony Community",
       "group": "symfony",
       "name": "type-info",
-      "version": "v7.4.23",
+      "version": "v7.4.24",
       "description": "Extracts PHP types information.",
       "licenses": [
         {
@@ -4096,17 +4096,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/symfony/type-info@v7.4.23",
+      "purl": "pkg:composer/symfony/type-info@v7.4.24",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/symfony/type-info/zipball/eca5fdb294539268ad3245b2214f32f24b337e09",
+          "url": "https://api.github.com/repos/symfony/type-info/zipball/db2557abeeca72af8c80695aa0c9d4d3ebea37fb",
           "type": "distribution",
-          "comment": "dist reference: eca5fdb294539268ad3245b2214f32f24b337e09"
+          "comment": "dist reference: db2557abeeca72af8c80695aa0c9d4d3ebea37fb"
         },
         {
           "url": "https://github.com/symfony/type-info.git",
           "type": "vcs",
-          "comment": "source reference: eca5fdb294539268ad3245b2214f32f24b337e09"
+          "comment": "source reference: db2557abeeca72af8c80695aa0c9d4d3ebea37fb"
         },
         {
           "url": "https://symfony.com",
@@ -4114,7 +4114,7 @@
           "comment": "as detected from Composer manifest \u0027homepage\u0027"
         },
         {
-          "url": "https://github.com/symfony/type-info/tree/v7.4.23",
+          "url": "https://github.com/symfony/type-info/tree/v7.4.24",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -4122,11 +4122,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "eca5fdb294539268ad3245b2214f32f24b337e09"
+          "value": "db2557abeeca72af8c80695aa0c9d4d3ebea37fb"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "eca5fdb294539268ad3245b2214f32f24b337e09"
+          "value": "db2557abeeca72af8c80695aa0c9d4d3ebea37fb"
         },
         {
           "name": "cdx:composer:package:type",
@@ -4189,11 +4189,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "tecnickcom/tc-lib-barcode-2.17.6.0",
+      "bom-ref": "tecnickcom/tc-lib-barcode-2.17.8.0",
       "author": "Nicola Asuni",
       "group": "tecnickcom",
       "name": "tc-lib-barcode",
-      "version": "2.17.6",
+      "version": "2.17.8",
       "description": "PHP library to generate 73 types of linear, 2D and postal barcodes as SVG, PNG, HTML or GD images",
       "licenses": [
         {
@@ -4202,17 +4202,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/tecnickcom/tc-lib-barcode@2.17.6",
+      "purl": "pkg:composer/tecnickcom/tc-lib-barcode@2.17.8",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/tecnickcom/tc-lib-barcode/zipball/30a761b1b71f0d676483ede32afbb16626e915b0",
+          "url": "https://api.github.com/repos/tecnickcom/tc-lib-barcode/zipball/a73846a634ffab00fe5fa87e059deeb133405ad4",
           "type": "distribution",
-          "comment": "dist reference: 30a761b1b71f0d676483ede32afbb16626e915b0"
+          "comment": "dist reference: a73846a634ffab00fe5fa87e059deeb133405ad4"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-barcode.git",
           "type": "vcs",
-          "comment": "source reference: 30a761b1b71f0d676483ede32afbb16626e915b0"
+          "comment": "source reference: a73846a634ffab00fe5fa87e059deeb133405ad4"
         },
         {
           "url": "https://tcpdf.org",
@@ -4233,11 +4233,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "30a761b1b71f0d676483ede32afbb16626e915b0"
+          "value": "a73846a634ffab00fe5fa87e059deeb133405ad4"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "30a761b1b71f0d676483ede32afbb16626e915b0"
+          "value": "a73846a634ffab00fe5fa87e059deeb133405ad4"
         },
         {
           "name": "cdx:composer:package:type",
@@ -4247,11 +4247,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "tecnickcom/tc-lib-color-3.1.1.0",
+      "bom-ref": "tecnickcom/tc-lib-color-3.2.2.0",
       "author": "Nicola Asuni",
       "group": "tecnickcom",
       "name": "tc-lib-color",
-      "version": "3.1.1",
+      "version": "3.2.2",
       "description": "PHP library to manipulate various color representations",
       "licenses": [
         {
@@ -4260,17 +4260,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/tecnickcom/tc-lib-color@3.1.1",
+      "purl": "pkg:composer/tecnickcom/tc-lib-color@3.2.2",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/tecnickcom/tc-lib-color/zipball/eaab4b89011d941e27ee2c7a5cd54efadddabc59",
+          "url": "https://api.github.com/repos/tecnickcom/tc-lib-color/zipball/d93273f89e9008a9d9ec31f17fc17f0fc67dddc2",
           "type": "distribution",
-          "comment": "dist reference: eaab4b89011d941e27ee2c7a5cd54efadddabc59"
+          "comment": "dist reference: d93273f89e9008a9d9ec31f17fc17f0fc67dddc2"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-color.git",
           "type": "vcs",
-          "comment": "source reference: eaab4b89011d941e27ee2c7a5cd54efadddabc59"
+          "comment": "source reference: d93273f89e9008a9d9ec31f17fc17f0fc67dddc2"
         },
         {
           "url": "https://tcpdf.org",
@@ -4291,11 +4291,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "eaab4b89011d941e27ee2c7a5cd54efadddabc59"
+          "value": "d93273f89e9008a9d9ec31f17fc17f0fc67dddc2"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "eaab4b89011d941e27ee2c7a5cd54efadddabc59"
+          "value": "d93273f89e9008a9d9ec31f17fc17f0fc67dddc2"
         },
         {
           "name": "cdx:composer:package:type",
@@ -4305,11 +4305,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "tecnickcom/tc-lib-file-3.9.13.0",
+      "bom-ref": "tecnickcom/tc-lib-file-3.9.15.0",
       "author": "Nicola Asuni",
       "group": "tecnickcom",
       "name": "tc-lib-file",
-      "version": "3.9.13",
+      "version": "3.9.15",
       "description": "PHP library for safe low-level file access: byte-level reads, path allowlisting, file caching and directory lookup",
       "licenses": [
         {
@@ -4318,17 +4318,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/tecnickcom/tc-lib-file@3.9.13",
+      "purl": "pkg:composer/tecnickcom/tc-lib-file@3.9.15",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/tecnickcom/tc-lib-file/zipball/fea34b0038b0154e33cddfda49e9afd8549cbd1a",
+          "url": "https://api.github.com/repos/tecnickcom/tc-lib-file/zipball/0bde3c6821dfecc4895483170f41ea9882e14e54",
           "type": "distribution",
-          "comment": "dist reference: fea34b0038b0154e33cddfda49e9afd8549cbd1a"
+          "comment": "dist reference: 0bde3c6821dfecc4895483170f41ea9882e14e54"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-file.git",
           "type": "vcs",
-          "comment": "source reference: fea34b0038b0154e33cddfda49e9afd8549cbd1a"
+          "comment": "source reference: 0bde3c6821dfecc4895483170f41ea9882e14e54"
         },
         {
           "url": "https://tcpdf.org",
@@ -4349,11 +4349,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "fea34b0038b0154e33cddfda49e9afd8549cbd1a"
+          "value": "0bde3c6821dfecc4895483170f41ea9882e14e54"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "fea34b0038b0154e33cddfda49e9afd8549cbd1a"
+          "value": "0bde3c6821dfecc4895483170f41ea9882e14e54"
         },
         {
           "name": "cdx:composer:package:type",
@@ -4363,11 +4363,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "tecnickcom/tc-lib-pdf-8.85.1.0",
+      "bom-ref": "tecnickcom/tc-lib-pdf-8.90.1.0",
       "author": "Nicola Asuni",
       "group": "tecnickcom",
       "name": "tc-lib-pdf",
-      "version": "8.85.1",
+      "version": "8.90.1",
       "description": "PHP PDF Library",
       "licenses": [
         {
@@ -4376,17 +4376,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/tecnickcom/tc-lib-pdf@8.85.1",
+      "purl": "pkg:composer/tecnickcom/tc-lib-pdf@8.90.1",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf/zipball/5cd68566d746db818dad4bb83abd8b444fcd419d",
+          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf/zipball/3ed518de89b609cc58a80d43d1df148b680c51d8",
           "type": "distribution",
-          "comment": "dist reference: 5cd68566d746db818dad4bb83abd8b444fcd419d"
+          "comment": "dist reference: 3ed518de89b609cc58a80d43d1df148b680c51d8"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf.git",
           "type": "vcs",
-          "comment": "source reference: 5cd68566d746db818dad4bb83abd8b444fcd419d"
+          "comment": "source reference: 3ed518de89b609cc58a80d43d1df148b680c51d8"
         },
         {
           "url": "https://tcpdf.org",
@@ -4407,11 +4407,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "5cd68566d746db818dad4bb83abd8b444fcd419d"
+          "value": "3ed518de89b609cc58a80d43d1df148b680c51d8"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "5cd68566d746db818dad4bb83abd8b444fcd419d"
+          "value": "3ed518de89b609cc58a80d43d1df148b680c51d8"
         },
         {
           "name": "cdx:composer:package:type",
@@ -4421,11 +4421,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "tecnickcom/tc-lib-pdf-encrypt-2.12.4.0",
+      "bom-ref": "tecnickcom/tc-lib-pdf-encrypt-2.12.6.0",
       "author": "Nicola Asuni",
       "group": "tecnickcom",
       "name": "tc-lib-pdf-encrypt",
-      "version": "2.12.4",
+      "version": "2.12.6",
       "description": "PHP library to encrypt and decrypt PDF data",
       "licenses": [
         {
@@ -4434,17 +4434,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-encrypt@2.12.4",
+      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-encrypt@2.12.6",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-encrypt/zipball/d3fea61d6d14c5f162f4407ecd63e3c4629d82ce",
+          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-encrypt/zipball/91739b490e6f5c06c8021da6437825071a459755",
           "type": "distribution",
-          "comment": "dist reference: d3fea61d6d14c5f162f4407ecd63e3c4629d82ce"
+          "comment": "dist reference: 91739b490e6f5c06c8021da6437825071a459755"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-encrypt.git",
           "type": "vcs",
-          "comment": "source reference: d3fea61d6d14c5f162f4407ecd63e3c4629d82ce"
+          "comment": "source reference: 91739b490e6f5c06c8021da6437825071a459755"
         },
         {
           "url": "https://tcpdf.org",
@@ -4465,11 +4465,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "d3fea61d6d14c5f162f4407ecd63e3c4629d82ce"
+          "value": "91739b490e6f5c06c8021da6437825071a459755"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "d3fea61d6d14c5f162f4407ecd63e3c4629d82ce"
+          "value": "91739b490e6f5c06c8021da6437825071a459755"
         },
         {
           "name": "cdx:composer:package:type",
@@ -4479,11 +4479,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "tecnickcom/tc-lib-pdf-filter-2.11.12.0",
+      "bom-ref": "tecnickcom/tc-lib-pdf-filter-2.11.14.0",
       "author": "Nicola Asuni",
       "group": "tecnickcom",
       "name": "tc-lib-pdf-filter",
-      "version": "2.11.12",
+      "version": "2.11.14",
       "description": "PHP library to decode PDF compression and encryption filters",
       "licenses": [
         {
@@ -4492,17 +4492,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-filter@2.11.12",
+      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-filter@2.11.14",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-filter/zipball/90455dab65482c947523448dfcd2fa7c0cd61766",
+          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-filter/zipball/1f12d6034614c85ec2b1e2b13f280134608f88f6",
           "type": "distribution",
-          "comment": "dist reference: 90455dab65482c947523448dfcd2fa7c0cd61766"
+          "comment": "dist reference: 1f12d6034614c85ec2b1e2b13f280134608f88f6"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-filter.git",
           "type": "vcs",
-          "comment": "source reference: 90455dab65482c947523448dfcd2fa7c0cd61766"
+          "comment": "source reference: 1f12d6034614c85ec2b1e2b13f280134608f88f6"
         },
         {
           "url": "https://tcpdf.org",
@@ -4523,11 +4523,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "90455dab65482c947523448dfcd2fa7c0cd61766"
+          "value": "1f12d6034614c85ec2b1e2b13f280134608f88f6"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "90455dab65482c947523448dfcd2fa7c0cd61766"
+          "value": "1f12d6034614c85ec2b1e2b13f280134608f88f6"
         },
         {
           "name": "cdx:composer:package:type",
@@ -4537,11 +4537,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "tecnickcom/tc-lib-pdf-font-4.9.3.0",
+      "bom-ref": "tecnickcom/tc-lib-pdf-font-4.10.2.0",
       "author": "Nicola Asuni",
       "group": "tecnickcom",
       "name": "tc-lib-pdf-font",
-      "version": "4.9.3",
+      "version": "4.10.2",
       "description": "PHP library containing PDF font methods and utilities",
       "licenses": [
         {
@@ -4550,17 +4550,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-font@4.9.3",
+      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-font@4.10.2",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-font/zipball/7401f6bf6a525965060d6daf308eb350266d54c6",
+          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-font/zipball/5ff9150ff9687e6aab986b28dbd1de5b81381766",
           "type": "distribution",
-          "comment": "dist reference: 7401f6bf6a525965060d6daf308eb350266d54c6"
+          "comment": "dist reference: 5ff9150ff9687e6aab986b28dbd1de5b81381766"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-font.git",
           "type": "vcs",
-          "comment": "source reference: 7401f6bf6a525965060d6daf308eb350266d54c6"
+          "comment": "source reference: 5ff9150ff9687e6aab986b28dbd1de5b81381766"
         },
         {
           "url": "https://tcpdf.org",
@@ -4581,11 +4581,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "7401f6bf6a525965060d6daf308eb350266d54c6"
+          "value": "5ff9150ff9687e6aab986b28dbd1de5b81381766"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "7401f6bf6a525965060d6daf308eb350266d54c6"
+          "value": "5ff9150ff9687e6aab986b28dbd1de5b81381766"
         },
         {
           "name": "cdx:composer:package:type",
@@ -4595,11 +4595,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "tecnickcom/tc-lib-pdf-graph-2.18.9.0",
+      "bom-ref": "tecnickcom/tc-lib-pdf-graph-2.19.1.0",
       "author": "Nicola Asuni",
       "group": "tecnickcom",
       "name": "tc-lib-pdf-graph",
-      "version": "2.18.9",
+      "version": "2.19.1",
       "description": "PHP library containing PDF graphic and geometric methods",
       "licenses": [
         {
@@ -4608,17 +4608,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-graph@2.18.9",
+      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-graph@2.19.1",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-graph/zipball/f108beac09b337c15f82d790395a79a52b08eecd",
+          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-graph/zipball/60fb4594269d695571b7df34f9d80f392ab7bd8f",
           "type": "distribution",
-          "comment": "dist reference: f108beac09b337c15f82d790395a79a52b08eecd"
+          "comment": "dist reference: 60fb4594269d695571b7df34f9d80f392ab7bd8f"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-graph.git",
           "type": "vcs",
-          "comment": "source reference: f108beac09b337c15f82d790395a79a52b08eecd"
+          "comment": "source reference: 60fb4594269d695571b7df34f9d80f392ab7bd8f"
         },
         {
           "url": "https://tcpdf.org",
@@ -4639,11 +4639,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "f108beac09b337c15f82d790395a79a52b08eecd"
+          "value": "60fb4594269d695571b7df34f9d80f392ab7bd8f"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "f108beac09b337c15f82d790395a79a52b08eecd"
+          "value": "60fb4594269d695571b7df34f9d80f392ab7bd8f"
         },
         {
           "name": "cdx:composer:package:type",
@@ -4653,11 +4653,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "tecnickcom/tc-lib-pdf-image-3.15.5.0",
+      "bom-ref": "tecnickcom/tc-lib-pdf-image-3.15.7.0",
       "author": "Nicola Asuni",
       "group": "tecnickcom",
       "name": "tc-lib-pdf-image",
-      "version": "3.15.5",
+      "version": "3.15.7",
       "description": "PHP library containing PDF Image methods",
       "licenses": [
         {
@@ -4666,17 +4666,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-image@3.15.5",
+      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-image@3.15.7",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-image/zipball/3f230ba06612fa9696c1361702a85004e950510f",
+          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-image/zipball/79139bddb37e461ac0bb6f738ad3a590bb64249f",
           "type": "distribution",
-          "comment": "dist reference: 3f230ba06612fa9696c1361702a85004e950510f"
+          "comment": "dist reference: 79139bddb37e461ac0bb6f738ad3a590bb64249f"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-image.git",
           "type": "vcs",
-          "comment": "source reference: 3f230ba06612fa9696c1361702a85004e950510f"
+          "comment": "source reference: 79139bddb37e461ac0bb6f738ad3a590bb64249f"
         },
         {
           "url": "https://tcpdf.org",
@@ -4697,11 +4697,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "3f230ba06612fa9696c1361702a85004e950510f"
+          "value": "79139bddb37e461ac0bb6f738ad3a590bb64249f"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "3f230ba06612fa9696c1361702a85004e950510f"
+          "value": "79139bddb37e461ac0bb6f738ad3a590bb64249f"
         },
         {
           "name": "cdx:composer:package:type",
@@ -4711,11 +4711,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "tecnickcom/tc-lib-pdf-page-4.18.3.0",
+      "bom-ref": "tecnickcom/tc-lib-pdf-page-4.19.2.0",
       "author": "Nicola Asuni",
       "group": "tecnickcom",
       "name": "tc-lib-pdf-page",
-      "version": "4.18.3",
+      "version": "4.19.2",
       "description": "PHP library containing PDF page formats and definitions",
       "licenses": [
         {
@@ -4724,17 +4724,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-page@4.18.3",
+      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-page@4.19.2",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-page/zipball/87bb94f0ee6bf51aa764d384c43adf9f9300bc2e",
+          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-page/zipball/5c0a21e2fba91f79ccd8b7aacda0639f2ff2b65f",
           "type": "distribution",
-          "comment": "dist reference: 87bb94f0ee6bf51aa764d384c43adf9f9300bc2e"
+          "comment": "dist reference: 5c0a21e2fba91f79ccd8b7aacda0639f2ff2b65f"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-page.git",
           "type": "vcs",
-          "comment": "source reference: 87bb94f0ee6bf51aa764d384c43adf9f9300bc2e"
+          "comment": "source reference: 5c0a21e2fba91f79ccd8b7aacda0639f2ff2b65f"
         },
         {
           "url": "https://tcpdf.org",
@@ -4755,11 +4755,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "87bb94f0ee6bf51aa764d384c43adf9f9300bc2e"
+          "value": "5c0a21e2fba91f79ccd8b7aacda0639f2ff2b65f"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "87bb94f0ee6bf51aa764d384c43adf9f9300bc2e"
+          "value": "5c0a21e2fba91f79ccd8b7aacda0639f2ff2b65f"
         },
         {
           "name": "cdx:composer:package:type",
@@ -4769,11 +4769,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "tecnickcom/tc-lib-pdf-parser-3.16.10.0",
+      "bom-ref": "tecnickcom/tc-lib-pdf-parser-3.16.12.0",
       "author": "Nicola Asuni",
       "group": "tecnickcom",
       "name": "tc-lib-pdf-parser",
-      "version": "3.16.10",
+      "version": "3.16.12",
       "description": "PHP library to parse PDF documents",
       "licenses": [
         {
@@ -4782,17 +4782,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-parser@3.16.10",
+      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-parser@3.16.12",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-parser/zipball/f4bb999d19d1a4dbabc04e7b42eacbf45dfecb52",
+          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-parser/zipball/3cdbce0cec53f7ef1ed8c80ae961f205a4df8bc7",
           "type": "distribution",
-          "comment": "dist reference: f4bb999d19d1a4dbabc04e7b42eacbf45dfecb52"
+          "comment": "dist reference: 3cdbce0cec53f7ef1ed8c80ae961f205a4df8bc7"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-parser.git",
           "type": "vcs",
-          "comment": "source reference: f4bb999d19d1a4dbabc04e7b42eacbf45dfecb52"
+          "comment": "source reference: 3cdbce0cec53f7ef1ed8c80ae961f205a4df8bc7"
         },
         {
           "url": "https://tcpdf.org",
@@ -4813,11 +4813,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "f4bb999d19d1a4dbabc04e7b42eacbf45dfecb52"
+          "value": "3cdbce0cec53f7ef1ed8c80ae961f205a4df8bc7"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "f4bb999d19d1a4dbabc04e7b42eacbf45dfecb52"
+          "value": "3cdbce0cec53f7ef1ed8c80ae961f205a4df8bc7"
         },
         {
           "name": "cdx:composer:package:type",
@@ -4827,11 +4827,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "tecnickcom/tc-lib-pdf-sign-2.0.13.0",
+      "bom-ref": "tecnickcom/tc-lib-pdf-sign-2.0.15.0",
       "author": "Nicola Asuni",
       "group": "tecnickcom",
       "name": "tc-lib-pdf-sign",
-      "version": "2.0.13",
+      "version": "2.0.15",
       "description": "PHP library to create and embed digital signatures (PKCS#7 / CAdES / PAdES) in PDF documents",
       "licenses": [
         {
@@ -4840,17 +4840,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-sign@2.0.13",
+      "purl": "pkg:composer/tecnickcom/tc-lib-pdf-sign@2.0.15",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-sign/zipball/56bf69b90e9a370a4c7e73358040dd0494cb5f98",
+          "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-sign/zipball/c8d008d795c9c100a5f624210807d6fa69d92ab0",
           "type": "distribution",
-          "comment": "dist reference: 56bf69b90e9a370a4c7e73358040dd0494cb5f98"
+          "comment": "dist reference: c8d008d795c9c100a5f624210807d6fa69d92ab0"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-sign.git",
           "type": "vcs",
-          "comment": "source reference: 56bf69b90e9a370a4c7e73358040dd0494cb5f98"
+          "comment": "source reference: c8d008d795c9c100a5f624210807d6fa69d92ab0"
         },
         {
           "url": "https://tcpdf.org",
@@ -4871,11 +4871,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "56bf69b90e9a370a4c7e73358040dd0494cb5f98"
+          "value": "c8d008d795c9c100a5f624210807d6fa69d92ab0"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "56bf69b90e9a370a4c7e73358040dd0494cb5f98"
+          "value": "c8d008d795c9c100a5f624210807d6fa69d92ab0"
         },
         {
           "name": "cdx:composer:package:type",
@@ -4885,11 +4885,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "tecnickcom/tc-lib-unicode-3.3.1.0",
+      "bom-ref": "tecnickcom/tc-lib-unicode-3.3.3.0",
       "author": "Nicola Asuni",
       "group": "tecnickcom",
       "name": "tc-lib-unicode",
-      "version": "3.3.1",
+      "version": "3.3.3",
       "description": "PHP library to process UTF-8 and Unicode text",
       "licenses": [
         {
@@ -4898,17 +4898,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/tecnickcom/tc-lib-unicode@3.3.1",
+      "purl": "pkg:composer/tecnickcom/tc-lib-unicode@3.3.3",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/tecnickcom/tc-lib-unicode/zipball/79f3795aa80c2c2c4971961d8dfc767b2d39ab17",
+          "url": "https://api.github.com/repos/tecnickcom/tc-lib-unicode/zipball/7072f855ae7e732ddbfa6d9302b64988d3570958",
           "type": "distribution",
-          "comment": "dist reference: 79f3795aa80c2c2c4971961d8dfc767b2d39ab17"
+          "comment": "dist reference: 7072f855ae7e732ddbfa6d9302b64988d3570958"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-unicode.git",
           "type": "vcs",
-          "comment": "source reference: 79f3795aa80c2c2c4971961d8dfc767b2d39ab17"
+          "comment": "source reference: 7072f855ae7e732ddbfa6d9302b64988d3570958"
         },
         {
           "url": "https://tcpdf.org",
@@ -4929,11 +4929,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "79f3795aa80c2c2c4971961d8dfc767b2d39ab17"
+          "value": "7072f855ae7e732ddbfa6d9302b64988d3570958"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "79f3795aa80c2c2c4971961d8dfc767b2d39ab17"
+          "value": "7072f855ae7e732ddbfa6d9302b64988d3570958"
         },
         {
           "name": "cdx:composer:package:type",
@@ -4943,11 +4943,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "tecnickcom/tc-lib-unicode-data-3.1.5.0",
+      "bom-ref": "tecnickcom/tc-lib-unicode-data-3.1.7.0",
       "author": "Nicola Asuni",
       "group": "tecnickcom",
       "name": "tc-lib-unicode-data",
-      "version": "3.1.5",
+      "version": "3.1.7",
       "description": "PHP library containing Unicode definitions",
       "licenses": [
         {
@@ -4956,17 +4956,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/tecnickcom/tc-lib-unicode-data@3.1.5",
+      "purl": "pkg:composer/tecnickcom/tc-lib-unicode-data@3.1.7",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/tecnickcom/tc-lib-unicode-data/zipball/a656f2124a1a00903193218dfd5afcd5e0c7ac43",
+          "url": "https://api.github.com/repos/tecnickcom/tc-lib-unicode-data/zipball/17b80240768c92c4df3a4ee29c42738112b12a6a",
           "type": "distribution",
-          "comment": "dist reference: a656f2124a1a00903193218dfd5afcd5e0c7ac43"
+          "comment": "dist reference: 17b80240768c92c4df3a4ee29c42738112b12a6a"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-unicode-data.git",
           "type": "vcs",
-          "comment": "source reference: a656f2124a1a00903193218dfd5afcd5e0c7ac43"
+          "comment": "source reference: 17b80240768c92c4df3a4ee29c42738112b12a6a"
         },
         {
           "url": "https://tcpdf.org",
@@ -4987,11 +4987,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "a656f2124a1a00903193218dfd5afcd5e0c7ac43"
+          "value": "17b80240768c92c4df3a4ee29c42738112b12a6a"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "a656f2124a1a00903193218dfd5afcd5e0c7ac43"
+          "value": "17b80240768c92c4df3a4ee29c42738112b12a6a"
         },
         {
           "name": "cdx:composer:package:type",
@@ -5059,11 +5059,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "web-auth/cose-lib-4.8.2.0",
+      "bom-ref": "web-auth/cose-lib-4.9.0.0",
       "author": "Florent Morselli, All contributors",
       "group": "web-auth",
       "name": "cose-lib",
-      "version": "4.8.2",
+      "version": "4.9.0",
       "description": "CBOR Object Signing and Encryption (COSE) For PHP",
       "licenses": [
         {
@@ -5072,17 +5072,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/web-auth/cose-lib@4.8.2",
+      "purl": "pkg:composer/web-auth/cose-lib@4.9.0",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/web-auth/cose-lib/zipball/8849e8bf043a2d42d0bec5bda5db2469ad376148",
+          "url": "https://api.github.com/repos/web-auth/cose-lib/zipball/76d4ab4aa298ce6257a270c004cf4052813e4977",
           "type": "distribution",
-          "comment": "dist reference: 8849e8bf043a2d42d0bec5bda5db2469ad376148"
+          "comment": "dist reference: 76d4ab4aa298ce6257a270c004cf4052813e4977"
         },
         {
           "url": "https://github.com/web-auth/cose-lib.git",
           "type": "vcs",
-          "comment": "source reference: 8849e8bf043a2d42d0bec5bda5db2469ad376148"
+          "comment": "source reference: 76d4ab4aa298ce6257a270c004cf4052813e4977"
         },
         {
           "url": "https://github.com/web-auth",
@@ -5095,7 +5095,7 @@
           "comment": "as detected from Composer manifest \u0027support.issues\u0027"
         },
         {
-          "url": "https://github.com/web-auth/cose-lib/tree/4.8.2",
+          "url": "https://github.com/web-auth/cose-lib/tree/4.9.0",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -5103,11 +5103,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "8849e8bf043a2d42d0bec5bda5db2469ad376148"
+          "value": "76d4ab4aa298ce6257a270c004cf4052813e4977"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "8849e8bf043a2d42d0bec5bda5db2469ad376148"
+          "value": "76d4ab4aa298ce6257a270c004cf4052813e4977"
         },
         {
           "name": "cdx:composer:package:type",
@@ -5117,11 +5117,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "web-auth/webauthn-lib-5.3.15.0",
+      "bom-ref": "web-auth/webauthn-lib-5.3.18.0",
       "author": "Florent Morselli, All contributors",
       "group": "web-auth",
       "name": "webauthn-lib",
-      "version": "5.3.15",
+      "version": "5.3.18",
       "description": "FIDO2/Webauthn Support For PHP",
       "licenses": [
         {
@@ -5130,17 +5130,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/web-auth/webauthn-lib@5.3.15",
+      "purl": "pkg:composer/web-auth/webauthn-lib@5.3.18",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/web-auth/webauthn-lib/zipball/768fb8cf7bebaad8a08b3015e206dda95e3320fa",
+          "url": "https://api.github.com/repos/web-auth/webauthn-lib/zipball/5fb645912480c0bb4d33b4c3fe5895dc97f83237",
           "type": "distribution",
-          "comment": "dist reference: 768fb8cf7bebaad8a08b3015e206dda95e3320fa"
+          "comment": "dist reference: 5fb645912480c0bb4d33b4c3fe5895dc97f83237"
         },
         {
           "url": "https://github.com/web-auth/webauthn-lib.git",
           "type": "vcs",
-          "comment": "source reference: 768fb8cf7bebaad8a08b3015e206dda95e3320fa"
+          "comment": "source reference: 5fb645912480c0bb4d33b4c3fe5895dc97f83237"
         },
         {
           "url": "https://github.com/web-auth",
@@ -5148,7 +5148,7 @@
           "comment": "as detected from Composer manifest \u0027homepage\u0027"
         },
         {
-          "url": "https://github.com/web-auth/webauthn-lib/tree/5.3.15",
+          "url": "https://github.com/web-auth/webauthn-lib/tree/5.3.18",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -5156,11 +5156,11 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "768fb8cf7bebaad8a08b3015e206dda95e3320fa"
+          "value": "5fb645912480c0bb4d33b4c3fe5895dc97f83237"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "768fb8cf7bebaad8a08b3015e206dda95e3320fa"
+          "value": "5fb645912480c0bb4d33b4c3fe5895dc97f83237"
         },
         {
           "name": "cdx:composer:package:type",
@@ -5170,11 +5170,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "web-token/jwt-library-4.2.7.0",
+      "bom-ref": "web-token/jwt-library-4.3.1.0",
       "author": "Florent Morselli, All contributors",
       "group": "web-token",
       "name": "jwt-library",
-      "version": "4.2.7",
+      "version": "4.3.1",
       "description": "JWT library",
       "licenses": [
         {
@@ -5183,17 +5183,17 @@
           }
         }
       ],
-      "purl": "pkg:composer/web-token/jwt-library@4.2.7",
+      "purl": "pkg:composer/web-token/jwt-library@4.3.1",
       "externalReferences": [
         {
-          "url": "https://api.github.com/repos/web-token/jwt-library/zipball/62643a2f31274c546a7d158ceab6dd5c052db911",
+          "url": "https://api.github.com/repos/web-token/jwt-library/zipball/f04599474d46d782106b9656f3d4a89aa8868794",
           "type": "distribution",
-          "comment": "dist reference: 62643a2f31274c546a7d158ceab6dd5c052db911"
+          "comment": "dist reference: f04599474d46d782106b9656f3d4a89aa8868794"
         },
         {
           "url": "https://github.com/web-token/jwt-library.git",
           "type": "vcs",
-          "comment": "source reference: 62643a2f31274c546a7d158ceab6dd5c052db911"
+          "comment": "source reference: f04599474d46d782106b9656f3d4a89aa8868794"
         },
         {
           "url": "https://github.com/web-token",
@@ -5201,7 +5201,7 @@
           "comment": "as detected from Composer manifest \u0027homepage\u0027"
         },
         {
-          "url": "https://github.com/web-token/jwt-library/tree/4.2.7",
+          "url": "https://github.com/web-token/jwt-library/tree/4.3.1",
           "type": "vcs",
           "comment": "as detected from Composer manifest \u0027support.source\u0027"
         }
@@ -5209,11 +5209,117 @@
       "properties": [
         {
           "name": "cdx:composer:package:distReference",
-          "value": "62643a2f31274c546a7d158ceab6dd5c052db911"
+          "value": "f04599474d46d782106b9656f3d4a89aa8868794"
         },
         {
           "name": "cdx:composer:package:sourceReference",
-          "value": "62643a2f31274c546a7d158ceab6dd5c052db911"
+          "value": "f04599474d46d782106b9656f3d4a89aa8868794"
+        },
+        {
+          "name": "cdx:composer:package:type",
+          "value": "library"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "web-token/jwt-rsa15-4.3.1.0",
+      "author": "Florent Morselli, All contributors",
+      "group": "web-token",
+      "name": "jwt-rsa15",
+      "version": "4.3.1",
+      "description": "The RSA1_5 key encryption algorithm for the JWT Framework.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:composer/web-token/jwt-rsa15@4.3.1",
+      "externalReferences": [
+        {
+          "url": "https://api.github.com/repos/web-token/jwt-rsa15/zipball/a5b6ab912f9d9d775a09612e504a9d97c98bb644",
+          "type": "distribution",
+          "comment": "dist reference: a5b6ab912f9d9d775a09612e504a9d97c98bb644"
+        },
+        {
+          "url": "https://github.com/web-token/jwt-rsa15.git",
+          "type": "vcs",
+          "comment": "source reference: a5b6ab912f9d9d775a09612e504a9d97c98bb644"
+        },
+        {
+          "url": "https://github.com/web-token",
+          "type": "website",
+          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+        },
+        {
+          "url": "https://github.com/web-token/jwt-rsa15/tree/4.3.1",
+          "type": "vcs",
+          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:composer:package:distReference",
+          "value": "a5b6ab912f9d9d775a09612e504a9d97c98bb644"
+        },
+        {
+          "name": "cdx:composer:package:sourceReference",
+          "value": "a5b6ab912f9d9d775a09612e504a9d97c98bb644"
+        },
+        {
+          "name": "cdx:composer:package:type",
+          "value": "library"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "web-token/jwt-unsecured-4.3.1.0",
+      "author": "Florent Morselli, All contributors",
+      "group": "web-token",
+      "name": "jwt-unsecured",
+      "version": "4.3.1",
+      "description": "Unsecured JWS (the \u0022none\u0022 algorithm) for the JWT Framework.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:composer/web-token/jwt-unsecured@4.3.1",
+      "externalReferences": [
+        {
+          "url": "https://api.github.com/repos/web-token/jwt-unsecured/zipball/0e092afc284993f80d57f7645385c212bb04f929",
+          "type": "distribution",
+          "comment": "dist reference: 0e092afc284993f80d57f7645385c212bb04f929"
+        },
+        {
+          "url": "https://github.com/web-token/jwt-unsecured.git",
+          "type": "vcs",
+          "comment": "source reference: 0e092afc284993f80d57f7645385c212bb04f929"
+        },
+        {
+          "url": "https://github.com/web-token",
+          "type": "website",
+          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+        },
+        {
+          "url": "https://github.com/web-token/jwt-unsecured/tree/4.3.1",
+          "type": "vcs",
+          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:composer:package:distReference",
+          "value": "0e092afc284993f80d57f7645385c212bb04f929"
+        },
+        {
+          "name": "cdx:composer:package:sourceReference",
+          "value": "0e092afc284993f80d57f7645385c212bb04f929"
         },
         {
           "name": "cdx:composer:package:type",
@@ -5509,15 +5615,15 @@
       "ref": "aws/aws-crt-php-1.2.7.0"
     },
     {
-      "ref": "aws/aws-sdk-php-3.407.1.0",
+      "ref": "aws/aws-sdk-php-3.413.0.0",
       "dependsOn": [
         "aws/aws-crt-php-1.2.7.0",
-        "guzzlehttp/guzzle-8.6.0.0",
+        "guzzlehttp/guzzle-8.6.4.0",
         "guzzlehttp/promises-3.2.0.0",
-        "guzzlehttp/psr7-3.6.0.0",
-        "mtdowling/jmespath.php-2.10.0.0",
+        "guzzlehttp/psr7-3.6.1.0",
+        "mtdowling/jmespath.php-2.11.0.0",
         "psr/http-message-2.0.0.0",
-        "symfony/filesystem-7.4.23.0"
+        "symfony/filesystem-7.4.25.0"
       ]
     },
     {
@@ -5538,46 +5644,46 @@
     {
       "ref": "duosecurity/duo_universal_php-1.2.0.0",
       "dependsOn": [
-        "firebase/php-jwt-7.2.2.0"
+        "firebase/php-jwt-7.3.0.0"
       ]
     },
     {
-      "ref": "facile-it/php-jose-verifier-1.0.0.0",
+      "ref": "facile-it/php-jose-verifier-1.0.2.0",
       "dependsOn": [
-        "nyholm/psr7-1.8.2.0",
+        "nyholm/psr7-1.8.3.0",
         "psr/clock-1.0.0.0",
         "psr/http-client-1.0.3.0",
         "psr/http-message-2.0.0.0",
         "psr/simple-cache-3.0.0.0",
         "spomky-labs/base64url-2.0.4.0",
-        "symfony/http-client-7.4.23.0",
-        "symfony/polyfill-mbstring-1.43.3.0",
-        "symfony/polyfill-php83-1.43.0.0",
-        "web-token/jwt-library-4.2.7.0"
+        "symfony/http-client-7.4.25.0",
+        "symfony/polyfill-mbstring-1.44.1.0",
+        "symfony/polyfill-php83-1.44.1.0",
+        "web-token/jwt-library-4.3.1.0"
       ]
     },
     {
-      "ref": "facile-it/php-openid-client-1.0.0.0",
+      "ref": "facile-it/php-openid-client-1.1.1.0",
       "dependsOn": [
-        "facile-it/php-jose-verifier-1.0.0.0",
-        "php-http/discovery-1.20.0.0",
+        "facile-it/php-jose-verifier-1.0.2.0",
+        "php-http/discovery-1.21.0.0",
         "psr/http-client-1.0.3.0",
         "psr/http-factory-1.1.0.0",
         "psr/http-message-2.0.0.0",
         "psr/http-server-middleware-1.0.2.0",
-        "spomky-labs/aes-key-wrap-7.0.0.0",
-        "symfony/polyfill-php83-1.43.0.0",
-        "web-token/jwt-library-4.2.7.0"
+        "spomky-labs/aes-key-wrap-7.0.1.0",
+        "symfony/polyfill-php83-1.44.1.0",
+        "web-token/jwt-library-4.3.1.0"
       ]
     },
     {
-      "ref": "firebase/php-jwt-7.2.2.0"
+      "ref": "firebase/php-jwt-7.3.0.0"
     },
     {
-      "ref": "guzzlehttp/guzzle-8.6.0.0",
+      "ref": "guzzlehttp/guzzle-8.6.4.0",
       "dependsOn": [
         "guzzlehttp/promises-3.2.0.0",
-        "guzzlehttp/psr7-3.6.0.0",
+        "guzzlehttp/psr7-3.6.1.0",
         "psr/http-client-1.0.3.0",
         "psr/http-factory-1.1.0.0",
         "symfony/deprecation-contracts-3.8.1.0",
@@ -5592,7 +5698,7 @@
       ]
     },
     {
-      "ref": "guzzlehttp/psr7-3.6.0.0",
+      "ref": "guzzlehttp/psr7-3.6.1.0",
       "dependsOn": [
         "psr/http-factory-1.1.0.0",
         "psr/http-message-2.0.0.0",
@@ -5602,55 +5708,55 @@
       ]
     },
     {
-      "ref": "illuminate/collections-12.73.0.0",
+      "ref": "illuminate/collections-12.76.0.0",
       "dependsOn": [
-        "illuminate/conditionable-12.73.0.0",
-        "illuminate/contracts-12.73.0.0",
-        "illuminate/macroable-12.73.0.0",
-        "symfony/polyfill-php83-1.43.0.0",
+        "illuminate/conditionable-12.76.0.0",
+        "illuminate/contracts-12.76.0.0",
+        "illuminate/macroable-12.76.0.0",
+        "symfony/polyfill-php83-1.44.1.0",
         "symfony/polyfill-php84-1.43.0.0",
         "symfony/polyfill-php85-1.44.0.0"
       ]
     },
     {
-      "ref": "illuminate/conditionable-12.73.0.0"
+      "ref": "illuminate/conditionable-12.76.0.0"
     },
     {
-      "ref": "illuminate/contracts-12.73.0.0",
+      "ref": "illuminate/contracts-12.76.0.0",
       "dependsOn": [
         "psr/container-2.0.2.0",
         "psr/simple-cache-3.0.0.0"
       ]
     },
     {
-      "ref": "illuminate/macroable-12.73.0.0"
+      "ref": "illuminate/macroable-12.76.0.0"
     },
     {
-      "ref": "illuminate/pagination-12.73.0.0",
+      "ref": "illuminate/pagination-12.76.0.0",
       "dependsOn": [
-        "illuminate/collections-12.73.0.0",
-        "illuminate/contracts-12.73.0.0",
-        "illuminate/support-12.73.0.0"
+        "illuminate/collections-12.76.0.0",
+        "illuminate/contracts-12.76.0.0",
+        "illuminate/support-12.76.0.0"
       ]
     },
     {
-      "ref": "illuminate/reflection-12.73.0.0",
+      "ref": "illuminate/reflection-12.76.0.0",
       "dependsOn": [
-        "illuminate/collections-12.73.0.0",
-        "illuminate/contracts-12.73.0.0"
+        "illuminate/collections-12.76.0.0",
+        "illuminate/contracts-12.76.0.0"
       ]
     },
     {
-      "ref": "illuminate/support-12.73.0.0",
+      "ref": "illuminate/support-12.76.0.0",
       "dependsOn": [
         "doctrine/inflector-2.1.1.0",
-        "illuminate/collections-12.73.0.0",
-        "illuminate/conditionable-12.73.0.0",
-        "illuminate/contracts-12.73.0.0",
-        "illuminate/macroable-12.73.0.0",
-        "illuminate/reflection-12.73.0.0",
-        "nesbot/carbon-3.15.1.0",
-        "symfony/polyfill-php83-1.43.0.0",
+        "illuminate/collections-12.76.0.0",
+        "illuminate/conditionable-12.76.0.0",
+        "illuminate/contracts-12.76.0.0",
+        "illuminate/macroable-12.76.0.0",
+        "illuminate/reflection-12.76.0.0",
+        "nesbot/carbon-3.15.2.0",
+        "symfony/polyfill-php83-1.44.1.0",
         "symfony/polyfill-php85-1.44.0.0",
         "voku/portable-ascii-2.1.1.0"
       ]
@@ -5662,24 +5768,24 @@
       ]
     },
     {
-      "ref": "mtdowling/jmespath.php-2.10.0.0",
+      "ref": "mtdowling/jmespath.php-2.11.0.0",
       "dependsOn": [
-        "symfony/polyfill-mbstring-1.43.3.0"
+        "symfony/polyfill-mbstring-1.44.1.0"
       ]
     },
     {
-      "ref": "nesbot/carbon-3.15.1.0",
+      "ref": "nesbot/carbon-3.15.2.0",
       "dependsOn": [
         "carbonphp/carbon-doctrine-types-3.2.1.0",
         "psr/clock-1.0.0.0",
         "symfony/clock-7.4.21.0",
-        "symfony/polyfill-mbstring-1.43.3.0",
+        "symfony/polyfill-mbstring-1.44.1.0",
         "symfony/polyfill-time-1.42.0.0",
-        "symfony/translation-7.4.23.0"
+        "symfony/translation-7.4.24.0"
       ]
     },
     {
-      "ref": "nyholm/psr7-1.8.2.0",
+      "ref": "nyholm/psr7-1.8.3.0",
       "dependsOn": [
         "psr/http-factory-1.1.0.0",
         "psr/http-message-2.0.0.0"
@@ -5692,7 +5798,7 @@
       "ref": "paragonie/random_compat-2.0.21.0"
     },
     {
-      "ref": "php-http/discovery-1.20.0.0"
+      "ref": "php-http/discovery-1.21.0.0"
     },
     {
       "ref": "phpdocumentor/reflection-common-2.2.1.0"
@@ -5703,7 +5809,7 @@
         "doctrine/deprecations-1.2.0.0",
         "phpdocumentor/reflection-common-2.2.1.0",
         "phpdocumentor/type-resolver-2.1.0.0",
-        "phpstan/phpdoc-parser-2.4.1.0",
+        "phpstan/phpdoc-parser-2.6.1.0",
         "webmozart/assert-2.5.1.0"
       ]
     },
@@ -5712,11 +5818,11 @@
       "dependsOn": [
         "doctrine/deprecations-1.2.0.0",
         "phpdocumentor/reflection-common-2.2.1.0",
-        "phpstan/phpdoc-parser-2.4.1.0"
+        "phpstan/phpdoc-parser-2.6.1.0"
       ]
     },
     {
-      "ref": "phpmailer/phpmailer-7.2.0.0"
+      "ref": "phpmailer/phpmailer-7.5.0.0"
     },
     {
       "ref": "phpseclib/phpseclib-4.0.4.0",
@@ -5726,7 +5832,7 @@
       ]
     },
     {
-      "ref": "phpstan/phpdoc-parser-2.4.1.0"
+      "ref": "phpstan/phpdoc-parser-2.6.1.0"
     },
     {
       "ref": "psr/clock-1.0.0.0"
@@ -5772,20 +5878,20 @@
       "ref": "psr/simple-cache-3.0.0.0"
     },
     {
-      "ref": "spomky-labs/aes-key-wrap-7.0.0.0"
+      "ref": "spomky-labs/aes-key-wrap-7.0.1.0"
     },
     {
       "ref": "spomky-labs/base64url-2.0.4.0"
     },
     {
-      "ref": "spomky-labs/cbor-php-3.4.2.0",
+      "ref": "spomky-labs/cbor-php-3.5.0.0",
       "dependsOn": [
         "brick/math-1.0.0.0",
         "symfony/polyfill-php81-1.38.1.0"
       ]
     },
     {
-      "ref": "spomky-labs/pki-framework-1.6.3.0",
+      "ref": "spomky-labs/pki-framework-1.6.4.0",
       "dependsOn": [
         "brick/math-1.0.0.0"
       ]
@@ -5794,26 +5900,26 @@
       "ref": "symfony/clock-7.4.21.0",
       "dependsOn": [
         "psr/clock-1.0.0.0",
-        "symfony/polyfill-php83-1.43.0.0"
+        "symfony/polyfill-php83-1.44.1.0"
       ]
     },
     {
       "ref": "symfony/deprecation-contracts-3.8.1.0"
     },
     {
-      "ref": "symfony/filesystem-7.4.23.0",
+      "ref": "symfony/filesystem-7.4.25.0",
       "dependsOn": [
         "symfony/polyfill-ctype-1.37.0.0",
-        "symfony/polyfill-mbstring-1.43.3.0"
+        "symfony/polyfill-mbstring-1.44.1.0"
       ]
     },
     {
-      "ref": "symfony/http-client-7.4.23.0",
+      "ref": "symfony/http-client-7.4.25.0",
       "dependsOn": [
         "psr/log-3.0.2.0",
         "symfony/deprecation-contracts-3.8.1.0",
         "symfony/http-client-contracts-3.8.1.0",
-        "symfony/polyfill-php83-1.43.0.0",
+        "symfony/polyfill-php83-1.44.1.0",
         "symfony/service-contracts-3.8.1.0"
       ]
     },
@@ -5821,23 +5927,23 @@
       "ref": "symfony/http-client-contracts-3.8.1.0"
     },
     {
-      "ref": "symfony/http-foundation-7.4.23.0",
+      "ref": "symfony/http-foundation-7.4.25.0",
       "dependsOn": [
         "symfony/deprecation-contracts-3.8.1.0",
-        "symfony/polyfill-mbstring-1.43.3.0"
+        "symfony/polyfill-mbstring-1.44.1.0"
       ]
     },
     {
       "ref": "symfony/polyfill-ctype-1.37.0.0"
     },
     {
-      "ref": "symfony/polyfill-intl-grapheme-1.43.3.0"
+      "ref": "symfony/polyfill-intl-grapheme-1.44.1.0"
     },
     {
       "ref": "symfony/polyfill-intl-normalizer-1.43.0.0"
     },
     {
-      "ref": "symfony/polyfill-mbstring-1.43.3.0"
+      "ref": "symfony/polyfill-mbstring-1.44.1.0"
     },
     {
       "ref": "symfony/polyfill-php80-1.43.0.0"
@@ -5849,7 +5955,7 @@
       "ref": "symfony/polyfill-php82-1.43.0.0"
     },
     {
-      "ref": "symfony/polyfill-php83-1.43.0.0"
+      "ref": "symfony/polyfill-php83-1.44.1.0"
     },
     {
       "ref": "symfony/polyfill-php84-1.43.0.0"
@@ -5864,21 +5970,21 @@
       "ref": "symfony/polyfill-uuid-1.43.0.0"
     },
     {
-      "ref": "symfony/property-access-7.4.23.0",
+      "ref": "symfony/property-access-7.4.25.0",
       "dependsOn": [
-        "symfony/property-info-7.4.23.0"
+        "symfony/property-info-7.4.24.0"
       ]
     },
     {
-      "ref": "symfony/property-info-7.4.23.0",
+      "ref": "symfony/property-info-7.4.24.0",
       "dependsOn": [
         "symfony/deprecation-contracts-3.8.1.0",
-        "symfony/string-7.4.22.0",
-        "symfony/type-info-7.4.23.0"
+        "symfony/string-7.4.25.0",
+        "symfony/type-info-7.4.24.0"
       ]
     },
     {
-      "ref": "symfony/serializer-7.4.23.0",
+      "ref": "symfony/serializer-7.4.25.0",
       "dependsOn": [
         "symfony/deprecation-contracts-3.8.1.0",
         "symfony/polyfill-ctype-1.37.0.0",
@@ -5893,20 +5999,20 @@
       ]
     },
     {
-      "ref": "symfony/string-7.4.22.0",
+      "ref": "symfony/string-7.4.25.0",
       "dependsOn": [
         "symfony/deprecation-contracts-3.8.1.0",
         "symfony/polyfill-ctype-1.37.0.0",
-        "symfony/polyfill-intl-grapheme-1.43.3.0",
+        "symfony/polyfill-intl-grapheme-1.44.1.0",
         "symfony/polyfill-intl-normalizer-1.43.0.0",
-        "symfony/polyfill-mbstring-1.43.3.0"
+        "symfony/polyfill-mbstring-1.44.1.0"
       ]
     },
     {
-      "ref": "symfony/translation-7.4.23.0",
+      "ref": "symfony/translation-7.4.24.0",
       "dependsOn": [
         "symfony/deprecation-contracts-3.8.1.0",
-        "symfony/polyfill-mbstring-1.43.3.0",
+        "symfony/polyfill-mbstring-1.44.1.0",
         "symfony/translation-contracts-3.8.1.0"
       ]
     },
@@ -5914,7 +6020,7 @@
       "ref": "symfony/translation-contracts-3.8.1.0"
     },
     {
-      "ref": "symfony/type-info-7.4.23.0",
+      "ref": "symfony/type-info-7.4.24.0",
       "dependsOn": [
         "psr/container-2.0.2.0",
         "symfony/deprecation-contracts-3.8.1.0"
@@ -5927,131 +6033,146 @@
       ]
     },
     {
-      "ref": "tecnickcom/tc-lib-barcode-2.17.6.0",
+      "ref": "tecnickcom/tc-lib-barcode-2.17.8.0",
       "dependsOn": [
-        "tecnickcom/tc-lib-color-3.1.1.0"
+        "tecnickcom/tc-lib-color-3.2.2.0"
       ]
     },
     {
-      "ref": "tecnickcom/tc-lib-color-3.1.1.0"
+      "ref": "tecnickcom/tc-lib-color-3.2.2.0"
     },
     {
-      "ref": "tecnickcom/tc-lib-file-3.9.13.0"
+      "ref": "tecnickcom/tc-lib-file-3.9.15.0"
     },
     {
-      "ref": "tecnickcom/tc-lib-pdf-8.85.1.0",
+      "ref": "tecnickcom/tc-lib-pdf-8.90.1.0",
       "dependsOn": [
-        "tecnickcom/tc-lib-barcode-2.17.6.0",
-        "tecnickcom/tc-lib-color-3.1.1.0",
-        "tecnickcom/tc-lib-file-3.9.13.0",
-        "tecnickcom/tc-lib-pdf-encrypt-2.12.4.0",
-        "tecnickcom/tc-lib-pdf-font-4.9.3.0",
-        "tecnickcom/tc-lib-pdf-graph-2.18.9.0",
-        "tecnickcom/tc-lib-pdf-image-3.15.5.0",
-        "tecnickcom/tc-lib-pdf-page-4.18.3.0",
-        "tecnickcom/tc-lib-pdf-parser-3.16.10.0",
-        "tecnickcom/tc-lib-pdf-sign-2.0.13.0",
-        "tecnickcom/tc-lib-unicode-3.3.1.0",
-        "tecnickcom/tc-lib-unicode-data-3.1.5.0"
+        "tecnickcom/tc-lib-barcode-2.17.8.0",
+        "tecnickcom/tc-lib-color-3.2.2.0",
+        "tecnickcom/tc-lib-file-3.9.15.0",
+        "tecnickcom/tc-lib-pdf-encrypt-2.12.6.0",
+        "tecnickcom/tc-lib-pdf-font-4.10.2.0",
+        "tecnickcom/tc-lib-pdf-graph-2.19.1.0",
+        "tecnickcom/tc-lib-pdf-image-3.15.7.0",
+        "tecnickcom/tc-lib-pdf-page-4.19.2.0",
+        "tecnickcom/tc-lib-pdf-parser-3.16.12.0",
+        "tecnickcom/tc-lib-pdf-sign-2.0.15.0",
+        "tecnickcom/tc-lib-unicode-3.3.3.0",
+        "tecnickcom/tc-lib-unicode-data-3.1.7.0"
       ]
     },
     {
-      "ref": "tecnickcom/tc-lib-pdf-encrypt-2.12.4.0"
+      "ref": "tecnickcom/tc-lib-pdf-encrypt-2.12.6.0"
     },
     {
-      "ref": "tecnickcom/tc-lib-pdf-filter-2.11.12.0"
+      "ref": "tecnickcom/tc-lib-pdf-filter-2.11.14.0"
     },
     {
-      "ref": "tecnickcom/tc-lib-pdf-font-4.9.3.0",
+      "ref": "tecnickcom/tc-lib-pdf-font-4.10.2.0",
       "dependsOn": [
-        "tecnickcom/tc-lib-file-3.9.13.0",
-        "tecnickcom/tc-lib-pdf-encrypt-2.12.4.0",
-        "tecnickcom/tc-lib-unicode-data-3.1.5.0"
+        "tecnickcom/tc-lib-file-3.9.15.0",
+        "tecnickcom/tc-lib-pdf-encrypt-2.12.6.0",
+        "tecnickcom/tc-lib-unicode-data-3.1.7.0"
       ]
     },
     {
-      "ref": "tecnickcom/tc-lib-pdf-graph-2.18.9.0",
+      "ref": "tecnickcom/tc-lib-pdf-graph-2.19.1.0",
       "dependsOn": [
-        "tecnickcom/tc-lib-color-3.1.1.0",
-        "tecnickcom/tc-lib-pdf-encrypt-2.12.4.0"
+        "tecnickcom/tc-lib-color-3.2.2.0",
+        "tecnickcom/tc-lib-pdf-encrypt-2.12.6.0"
       ]
     },
     {
-      "ref": "tecnickcom/tc-lib-pdf-image-3.15.5.0",
+      "ref": "tecnickcom/tc-lib-pdf-image-3.15.7.0",
       "dependsOn": [
-        "tecnickcom/tc-lib-file-3.9.13.0",
-        "tecnickcom/tc-lib-pdf-encrypt-2.12.4.0"
+        "tecnickcom/tc-lib-file-3.9.15.0",
+        "tecnickcom/tc-lib-pdf-encrypt-2.12.6.0"
       ]
     },
     {
-      "ref": "tecnickcom/tc-lib-pdf-page-4.18.3.0",
+      "ref": "tecnickcom/tc-lib-pdf-page-4.19.2.0",
       "dependsOn": [
-        "tecnickcom/tc-lib-color-3.1.1.0",
-        "tecnickcom/tc-lib-pdf-encrypt-2.12.4.0"
+        "tecnickcom/tc-lib-color-3.2.2.0",
+        "tecnickcom/tc-lib-pdf-encrypt-2.12.6.0"
       ]
     },
     {
-      "ref": "tecnickcom/tc-lib-pdf-parser-3.16.10.0",
+      "ref": "tecnickcom/tc-lib-pdf-parser-3.16.12.0",
       "dependsOn": [
-        "tecnickcom/tc-lib-pdf-filter-2.11.12.0"
+        "tecnickcom/tc-lib-pdf-filter-2.11.14.0"
       ]
     },
     {
-      "ref": "tecnickcom/tc-lib-pdf-sign-2.0.13.0"
+      "ref": "tecnickcom/tc-lib-pdf-sign-2.0.15.0"
     },
     {
-      "ref": "tecnickcom/tc-lib-unicode-3.3.1.0",
+      "ref": "tecnickcom/tc-lib-unicode-3.3.3.0",
       "dependsOn": [
-        "tecnickcom/tc-lib-unicode-data-3.1.5.0"
+        "tecnickcom/tc-lib-unicode-data-3.1.7.0"
       ]
     },
     {
-      "ref": "tecnickcom/tc-lib-unicode-data-3.1.5.0"
+      "ref": "tecnickcom/tc-lib-unicode-data-3.1.7.0"
     },
     {
       "ref": "voku/portable-ascii-2.1.1.0"
     },
     {
-      "ref": "web-auth/cose-lib-4.8.2.0",
+      "ref": "web-auth/cose-lib-4.9.0.0",
       "dependsOn": [
         "brick/math-1.0.0.0",
-        "spomky-labs/pki-framework-1.6.3.0"
+        "spomky-labs/aes-key-wrap-7.0.1.0",
+        "spomky-labs/pki-framework-1.6.4.0"
       ]
     },
     {
-      "ref": "web-auth/webauthn-lib-5.3.15.0",
+      "ref": "web-auth/webauthn-lib-5.3.18.0",
       "dependsOn": [
         "paragonie/constant_time_encoding-3.1.5.0",
         "phpdocumentor/reflection-docblock-6.0.3.0",
         "psr/clock-1.0.0.0",
         "psr/event-dispatcher-1.0.0.0",
         "psr/log-3.0.2.0",
-        "spomky-labs/cbor-php-3.4.2.0",
-        "spomky-labs/pki-framework-1.6.3.0",
+        "spomky-labs/cbor-php-3.5.0.0",
+        "spomky-labs/pki-framework-1.6.4.0",
         "symfony/clock-7.4.21.0",
         "symfony/deprecation-contracts-3.8.1.0",
-        "symfony/property-access-7.4.23.0",
-        "symfony/property-info-7.4.23.0",
-        "symfony/serializer-7.4.23.0",
+        "symfony/property-access-7.4.25.0",
+        "symfony/property-info-7.4.24.0",
+        "symfony/serializer-7.4.25.0",
         "symfony/uid-7.4.21.0",
-        "web-auth/cose-lib-4.8.2.0"
+        "web-auth/cose-lib-4.9.0.0"
       ]
     },
     {
-      "ref": "web-token/jwt-library-4.2.7.0",
+      "ref": "web-token/jwt-library-4.3.1.0",
       "dependsOn": [
         "brick/math-1.0.0.0",
         "psr/clock-1.0.0.0",
-        "spomky-labs/pki-framework-1.6.3.0",
-        "symfony/deprecation-contracts-3.8.1.0"
+        "spomky-labs/pki-framework-1.6.4.0",
+        "symfony/deprecation-contracts-3.8.1.0",
+        "web-token/jwt-rsa15-4.3.1.0",
+        "web-token/jwt-unsecured-4.3.1.0"
+      ]
+    },
+    {
+      "ref": "web-token/jwt-rsa15-4.3.1.0",
+      "dependsOn": [
+        "web-token/jwt-library-4.3.1.0"
+      ]
+    },
+    {
+      "ref": "web-token/jwt-unsecured-4.3.1.0",
+      "dependsOn": [
+        "web-token/jwt-library-4.3.1.0"
       ]
     },
     {
       "ref": "webklex/php-imap-6.2.0.0",
       "dependsOn": [
-        "illuminate/pagination-12.73.0.0",
-        "nesbot/carbon-3.15.1.0",
-        "symfony/http-foundation-7.4.23.0"
+        "illuminate/pagination-12.76.0.0",
+        "nesbot/carbon-3.15.2.0",
+        "symfony/http-foundation-7.4.25.0"
       ]
     },
     {
@@ -6060,17 +6181,17 @@
     {
       "ref": "ldap-account-manager/ldap-account-manager-9.8.0.0",
       "dependsOn": [
-        "web-auth/webauthn-lib-5.3.15.0",
+        "web-auth/webauthn-lib-5.3.18.0",
         "webklex/php-imap-6.2.0.0",
-        "phpmailer/phpmailer-7.2.0.0",
+        "phpmailer/phpmailer-7.5.0.0",
         "phpseclib/phpseclib-4.0.4.0",
         "paragonie/random_compat-2.0.21.0",
         "christian-riesen/base32-2.0.1.0",
-        "facile-it/php-openid-client-1.0.0.0",
+        "facile-it/php-openid-client-1.1.1.0",
         "monolog/monolog-3.13.0.0",
         "duosecurity/duo_universal_php-1.2.0.0",
-        "aws/aws-sdk-php-3.407.1.0",
-        "tecnickcom/tc-lib-pdf-8.85.1.0"
+        "aws/aws-sdk-php-3.413.0.0",
+        "tecnickcom/tc-lib-pdf-8.90.1.0"
       ]
     },
     {
