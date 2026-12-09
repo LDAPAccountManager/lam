@@ -112,13 +112,16 @@ class FnDispatcher
     private function fn_keys(array $args)
     {
         $this->validate('keys', $args, [['object']]);
-        return array_keys((array) $args[0]);
+        return array_keys($args[0]);
     }
 
     private function fn_length(array $args)
     {
-        $this->validate('length', $args, [['string', 'array', 'object']]);
-        return is_string($args[0]) ? mb_strlen($args[0], 'UTF-8') : count((array) $args[0]);
+        $this->validateArity('length', count($args), 1);
+        $this->validateType('length:0', $args[0], ['string', 'array', 'object']);
+        return Utils::type($args[0]) === 'string'
+            ? mb_strlen((string) $args[0], 'UTF-8')
+            : count($args[0] instanceof \Countable ? $args[0] : (array) $args[0]);
     }
 
     private function fn_max(array $args)
@@ -182,11 +185,9 @@ class FnDispatcher
         $this->validate('reverse', $args, [['array', 'string']]);
         if (is_array($args[0])) {
             return array_reverse($args[0]);
-        } elseif (is_string($args[0])) {
-            return implode('', array_reverse(mb_str_split($args[0], 1, 'UTF-8')));
-        } else {
-            throw new \RuntimeException('Cannot reverse provided argument');
         }
+
+        return implode('', array_reverse(mb_str_split((string) $args[0], 1, 'UTF-8')));
     }
 
     private function fn_sum(array $args)
@@ -252,12 +253,61 @@ class FnDispatcher
             return $v;
         } elseif (is_object($v)
             && !($v instanceof \JsonSerializable)
+            && !($v instanceof \ArrayAccess && $v instanceof \Countable)
             && method_exists($v, '__toString')
         ) {
             return (string) $v;
         }
 
-        return json_encode($v);
+        return json_encode(self::listed($v));
+    }
+
+    /**
+     * json_encode() would write an array-like object's properties. Values
+     * that hold no such object are returned as they are, not copied.
+     */
+    private static function listed($value, &$changed = false)
+    {
+        $changed = false;
+
+        if ($value instanceof \JsonSerializable) {
+            return $value;
+        } elseif (is_array($value)) {
+            $elements = $value;
+        } elseif ($value instanceof \stdClass) {
+            $elements = get_object_vars($value);
+        } elseif ($value instanceof \ArrayAccess && $value instanceof \Countable) {
+            $elements = Utils::toArray($value);
+            $changed = true;
+        } else {
+            return $value;
+        }
+
+        $listed = [];
+        foreach ($elements as $key => $element) {
+            if (is_array($element) || is_object($element)) {
+                $result = self::listed($element, $elementChanged);
+                if ($elementChanged) {
+                    $listed[$key] = $result;
+                }
+            }
+        }
+
+        if ($listed !== []) {
+            // Assigning to a referenced element would change the caller's value.
+            $copy = [];
+            foreach ($elements as $key => $element) {
+                $copy[$key] = array_key_exists($key, $listed) ? $listed[$key] : $element;
+            }
+            $elements = $copy;
+            $changed = true;
+        }
+
+        if (!$changed) {
+            return $value;
+        }
+
+        return $value instanceof \stdClass ? (object) $elements : $elements;
     }
 
     private function fn_to_number(array $args)
@@ -316,7 +366,7 @@ class FnDispatcher
     private function fn_values(array $args)
     {
         $this->validate('values', $args, [['array', 'object']]);
-        return array_values((array) $args[0]);
+        return array_values($args[0]);
     }
 
     private function fn_merge(array $args)
@@ -330,7 +380,7 @@ class FnDispatcher
         $arrays = [];
         foreach ($args as $index => $arg) {
             $this->validateType("merge:{$index}", $arg, ['array', 'object']);
-            $arrays[] = (array) $arg;
+            $arrays[] = Utils::toArray($arg);
         }
 
         return call_user_func_array('array_replace', $arrays);
@@ -375,7 +425,7 @@ class FnDispatcher
         }
     }
 
-    private function validate($from, $args, $types = [])
+    private function validate($from, array &$args, $types = [])
     {
         $this->validateArity($from, count($args), count($types));
         foreach ($args as $index => $value) {
@@ -383,6 +433,12 @@ class FnDispatcher
                 continue;
             }
             $this->validateType("{$from}:{$index}", $value, $types[$index]);
+            if (is_object($value)
+                && $types[$index][0] != 'any'
+                && (Utils::isArray($value) || Utils::isObject($value))
+            ) {
+                $args[$index] = Utils::toArray($value);
+            }
         }
     }
 
@@ -390,7 +446,7 @@ class FnDispatcher
     {
         if ($types[0] == 'any'
             || in_array(Utils::type($value), $types)
-            || ($value === [] && in_array('object', $types))
+            || (in_array('object', $types) && Utils::isObject($value))
         ) {
             return;
         }

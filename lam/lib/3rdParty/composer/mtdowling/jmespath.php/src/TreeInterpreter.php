@@ -106,8 +106,12 @@ class TreeInterpreter
                         }
                 }
 
+                if (!is_array($left)) {
+                    $left = Utils::toArray($left);
+                }
+
                 $collected = [];
-                foreach ((array) $left as $val) {
+                foreach ($left as $val) {
                     $result = $this->dispatch($node['children'][1], $val);
                     if ($result !== null) {
                         $collected[] = $result;
@@ -124,17 +128,40 @@ class TreeInterpreter
                     return null;
                 }
 
-                $merged = [];
-                foreach ($value as $values) {
-                    // Only merge up arrays lists and not hashes
-                    if (is_array($values) && array_key_exists(0, $values)) {
-                        $merged = array_merge($merged, $values);
-                    } elseif ($values !== $skipElement) {
-                        $merged[] = $values;
-                    }
+                if (!is_array($value)) {
+                    $value = Utils::toArray($value);
                 }
 
-                return $merged;
+                $lists = [];
+                $run = [];
+                foreach ($value as $values) {
+                    // Only merge up arrays lists and not hashes
+                    if (is_array($values)) {
+                        if (!array_key_exists(0, $values)) {
+                            if ($values !== $skipElement) {
+                                $run[] = $values;
+                            }
+                            continue;
+                        }
+                    } elseif ($values instanceof \ArrayAccess && Utils::isArray($values)) {
+                        $values = Utils::toArray($values);
+                    } else {
+                        $run[] = $values;
+                        continue;
+                    }
+
+                    if ($run !== []) {
+                        $lists[] = $run;
+                        $run = [];
+                    }
+                    $lists[] = $values;
+                }
+                if ($lists === []) {
+                    return $run;
+                }
+                $lists[] = $run;
+
+                return array_merge(...$lists);
 
             case 'literal':
                 return $node['value'];
