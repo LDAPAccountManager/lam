@@ -10,26 +10,25 @@ fi
 db_version 2.0 || [ $? -lt 30 ]
 
 cd /usr/share/ldap-account-manager/config-samples/profiles
-files=`ls -a default.*`
+files=`ls default.*`
 for file in $files; do
-	if [ ! -f /var/lib/ldap-account-manager/config/templates/profiles/$file ]; then
-		cp $file /var/lib/ldap-account-manager/config/templates/profiles/$file
-		chown www-data /var/lib/ldap-account-manager/config/templates/profiles/$file
+	if [ ! -e /var/lib/ldap-account-manager/config/templates/profiles/$file ]; then
+		runuser -u www-data -- install -m 600 -g www-data $file /var/lib/ldap-account-manager/config/templates/profiles/$file
 	fi
 done
 cd /usr/share/ldap-account-manager/config-samples/pdf
-files=`ls -a default.*`
+files=`ls default.*`
 for file in $files; do
-	if [ ! -f /var/lib/ldap-account-manager/config/templates/pdf/$file ]; then
-		cp $file /var/lib/ldap-account-manager/config/templates/pdf/$file
-		chown www-data /var/lib/ldap-account-manager/config/templates/pdf/$file
+	if [ ! -e /var/lib/ldap-account-manager/config/templates/pdf/$file ]; then
+		runuser -u www-data -- install -m 600 -g www-data $file /var/lib/ldap-account-manager/config/templates/pdf/$file
 	fi
 done
 cd /usr/share/ldap-account-manager/config-samples/pdf/logos
-files=`ls -a *.jpg`
+files=`ls *.jpg`
 for file in $files; do
-	cp $file /var/lib/ldap-account-manager/config/templates/pdf/logos/$file
-	chown www-data /var/lib/ldap-account-manager/config/templates/pdf/logos/$file
+	if [ ! -e /var/lib/ldap-account-manager/config/templates/pdf/logos/$file ]; then
+    runuser -u www-data -- install -m 600 -g www-data $file /var/lib/ldap-account-manager/config/templates/pdf/logos/$file
+	fi
 done
 
 chmod 700 /var/lib/ldap-account-manager/config
@@ -40,11 +39,11 @@ if [ -h /var/lib/ldap-account-manager/config/config.cfg ]; then
 fi
 if [ ! -f /var/lib/ldap-account-manager/config/config.cfg ]; then
   if [ -e /etc/ldap-account-manager/config.cfg ]; then
-    mv /etc/ldap-account-manager/config.cfg /var/lib/ldap-account-manager/config/
+    runuser -u www-data -- install -m 600 -g www-data /etc/ldap-account-manager/config.cfg /var/lib/ldap-account-manager/config/config.cfg
+    rm /etc/ldap-account-manager/config.cfg
   else
-    cp /var/lib/ldap-account-manager/config/config.cfg.sample /var/lib/ldap-account-manager/config/config.cfg
+    runuser -u www-data -- install -m 600 -g www-data /var/lib/ldap-account-manager/config/config.cfg.sample /var/lib/ldap-account-manager/config/config.cfg
   fi
-  chown www-data:root /var/lib/ldap-account-manager/config/config.cfg
 fi
 chmod 600 /var/lib/ldap-account-manager/config/config.cfg
 
@@ -53,8 +52,7 @@ ls -l /var/lib/ldap-account-manager/config/*.conf | grep -v ".sample." &> /dev/n
 cfgFilesExist=$?
 set -e
 if [ $cfgFilesExist -ne 0 ]; then
-  cp /var/lib/ldap-account-manager/config/unix.sample.conf /var/lib/ldap-account-manager/config/lam.conf
-	chown www-data /var/lib/ldap-account-manager/config/lam.conf
+  runuser -u www-data -- install -m 600 -g www-data /var/lib/ldap-account-manager/config/unix.sample.conf /var/lib/ldap-account-manager/config/lam.conf
 fi
 chmod 600 /var/lib/ldap-account-manager/config/*.conf
 if [ "$1" = "configure" ]; then
