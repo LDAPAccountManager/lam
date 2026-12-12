@@ -5694,7 +5694,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:06:47+00:00"
+            "time": "2026-12-05T11:06:47+00:00",
+            "published-time": "2026-12-05T11:06:53+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-color",
@@ -5770,7 +5771,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T10:58:44+00:00"
+            "time": "2026-12-05T10:58:44+00:00",
+            "published-time": "2026-12-05T11:02:37+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-file",
@@ -5838,20 +5840,21 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:03:48+00:00"
+            "time": "2026-12-05T11:03:48+00:00",
+            "published-time": "2026-12-05T11:05:22+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf",
-            "version": "8.90.1",
+            "version": "8.92.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-pdf.git",
-                "reference": "3ed518de89b609cc58a80d43d1df148b680c51d8"
+                "reference": "0ea2128476149086755d16ab396d53e1e86e7323"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf/zipball/3ed518de89b609cc58a80d43d1df148b680c51d8",
-                "reference": "3ed518de89b609cc58a80d43d1df148b680c51d8",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf/zipball/0ea2128476149086755d16ab396d53e1e86e7323",
+                "reference": "0ea2128476149086755d16ab396d53e1e86e7323",
                 "shasum": ""
             },
             "require": {
@@ -5869,7 +5872,7 @@
                 "tecnickcom/tc-lib-color": "^3.2",
                 "tecnickcom/tc-lib-file": "^3.9",
                 "tecnickcom/tc-lib-pdf-encrypt": "^2.12",
-                "tecnickcom/tc-lib-pdf-font": "^4.10",
+                "tecnickcom/tc-lib-pdf-font": "^4.12",
                 "tecnickcom/tc-lib-pdf-graph": "^2.19",
                 "tecnickcom/tc-lib-pdf-image": "^3.15",
                 "tecnickcom/tc-lib-pdf-page": "^4.19",
@@ -5879,7 +5882,7 @@
                 "tecnickcom/tc-lib-unicode-data": "^3.1"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
+                "carthage-software/mago": "1.65.1",
                 "ext-gd": "*",
                 "pdepend/pdepend": "^3.1",
                 "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
@@ -5924,7 +5927,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:16:08+00:00"
+            "time": "2026-12-12T11:09:19+00:00",
+            "published-time": "2026-12-12T11:13:12+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-encrypt",
@@ -5989,7 +5993,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:04:07+00:00"
+            "time": "2026-12-05T11:04:07+00:00",
+            "published-time": "2026-12-05T11:04:12+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-filter",
@@ -6055,20 +6060,21 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:04:24+00:00"
+            "time": "2026-12-05T11:04:24+00:00",
+            "published-time": "2026-12-05T11:04:30+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-font",
-            "version": "4.10.2",
+            "version": "4.12.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-pdf-font.git",
-                "reference": "5ff9150ff9687e6aab986b28dbd1de5b81381766"
+                "reference": "e63d2dc55970b475ccd4db833ff40c4f6ee9efc0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-font/zipball/5ff9150ff9687e6aab986b28dbd1de5b81381766",
-                "reference": "5ff9150ff9687e6aab986b28dbd1de5b81381766",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-font/zipball/e63d2dc55970b475ccd4db833ff40c4f6ee9efc0",
+                "reference": "e63d2dc55970b475ccd4db833ff40c4f6ee9efc0",
                 "shasum": ""
             },
             "require": {
@@ -6082,7 +6088,7 @@
                 "tecnickcom/tc-lib-unicode-data": "^3.1"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
+                "carthage-software/mago": "1.65.1",
                 "pdepend/pdepend": "^3.1",
                 "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
             },
@@ -6128,7 +6134,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:10:37+00:00"
+            "time": "2026-12-12T11:01:29+00:00",
+            "published-time": "2026-12-12T11:01:36+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-graph",
@@ -6191,7 +6198,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:09:24+00:00"
+            "time": "2026-12-05T11:09:24+00:00",
+            "published-time": "2026-12-05T11:10:54+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-image",
@@ -6259,7 +6267,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:09:44+00:00"
+            "time": "2026-12-05T11:09:44+00:00",
+            "published-time": "2026-12-05T11:09:49+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-page",
@@ -6321,7 +6330,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:09:06+00:00"
+            "time": "2026-12-05T11:09:06+00:00",
+            "published-time": "2026-12-05T11:10:54+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-parser",
@@ -6382,7 +6392,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:08:48+00:00"
+            "time": "2026-12-05T11:08:48+00:00",
+            "published-time": "2026-12-05T11:08:54+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-sign",
@@ -6450,7 +6461,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:04:44+00:00"
+            "time": "2026-12-05T11:04:44+00:00",
+            "published-time": "2026-12-05T11:04:50+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-unicode",
@@ -6514,7 +6526,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:08:28+00:00"
+            "time": "2026-12-05T11:08:28+00:00",
+            "published-time": "2026-12-05T11:08:37+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-unicode-data",
@@ -6574,7 +6587,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:05:02+00:00"
+            "time": "2026-12-05T11:05:02+00:00",
+            "published-time": "2026-12-05T11:05:34+00:00"
         },
         {
             "name": "voku/portable-ascii",
@@ -7204,5 +7218,5 @@
     "platform-overrides": {
         "php": "8.2"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }
