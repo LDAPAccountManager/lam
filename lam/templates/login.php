@@ -617,6 +617,15 @@ if (isset($_POST['checklogin'])) {
 			exit();
 		}
 	}
+    elseif ($_SESSION['config']->getLoginMethod() == LAMConfig::LOGIN_LIST) {
+        // check if the user is in the list
+        $validUsers = $_SESSION['config']->get_Admins();
+        if (!in_array($username, $validUsers)) {
+            logNewMessage(LOG_ERR, 'Login user is not allowed for this server profile: ' . $_SESSION['config']->getName() . ' - ' . $username);
+            http_response_code(403);
+            die();
+        }
+    }
 	// try to connect to LDAP
 	try {
 		$_SESSION['ldap']->connect($username, $password); // Connect to LDAP server for verifying username/password
