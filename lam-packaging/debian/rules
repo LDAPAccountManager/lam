@@ -81,7 +81,8 @@ binary-indep: build install
 	install -D --mode=644 debian/lam.apache.conf debian/ldap-account-manager/etc/ldap-account-manager/apache.conf
 	install -D --mode=644 debian/lam.nginx.conf debian/ldap-account-manager/etc/ldap-account-manager/nginx.conf
 	dh_link
-	chmod 700 debian/ldap-account-manager/var/lib/ldap-account-manager
+	chmod 750 debian/ldap-account-manager/var/lib/ldap-account-manager
+	chgrp www-data debian/ldap-account-manager/var/lib/ldap-account-manager
 	chown -R www-data debian/ldap-account-manager/var/lib/ldap-account-manager/config
 	chmod 700 debian/ldap-account-manager/var/lib/ldap-account-manager/config
 	chown www-data debian/ldap-account-manager/var/lib/ldap-account-manager/tmp
