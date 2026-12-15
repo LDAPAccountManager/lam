@@ -108,11 +108,6 @@ cp $RPM_SOURCE_DIR/lam.nginx.conf $RPM_BUILD_ROOT/etc/%{lam_dir}/
 [ "$RPM_BUILD_ROOT" != "/" ] && [ -d $RPM_BUILD_ROOT ] && rm -rf $RPM_BUILD_ROOT
 
 %post
-if [ ! -f /var/lib/%{lam_dir}/config/config.cfg ]; then
-	cp /var/lib/%{lam_dir}/config/config.cfg.sample /var/lib/%{lam_dir}/config/config.cfg
-	chmod 600 /var/lib/%{lam_dir}/config/config.cfg
-	chown %{lam_uid}:%{lam_gid} /var/lib/%{lam_dir}/config/config.cfg
-fi
 for server in apache2 httpd nginx; do
     if [ `which systemctl 2< /dev/null` ]; then
        if [ "`systemctl is-active ${server}.service`" = "active" ]; then
