@@ -31,9 +31,6 @@ for file in $files; do
 	fi
 done
 
-chmod 700 /var/lib/ldap-account-manager/config
-chmod 700 /var/lib/ldap-account-manager/tmp
-chmod 700 /var/lib/ldap-account-manager/sess
 if [ -h /var/lib/ldap-account-manager/config/config.cfg ]; then
   rm /var/lib/ldap-account-manager/config/config.cfg
 fi
@@ -45,7 +42,6 @@ if [ ! -f /var/lib/ldap-account-manager/config/config.cfg ]; then
     runuser -u www-data -- install -m 600 -g www-data /var/lib/ldap-account-manager/config/config.cfg.sample /var/lib/ldap-account-manager/config/config.cfg
   fi
 fi
-chmod 600 /var/lib/ldap-account-manager/config/config.cfg
 
 set +e
 ls -l /var/lib/ldap-account-manager/config/*.conf | grep -v ".sample." &> /dev/null
@@ -54,7 +50,7 @@ set -e
 if [ $cfgFilesExist -ne 0 ]; then
   runuser -u www-data -- install -m 600 -g www-data /var/lib/ldap-account-manager/config/unix.sample.conf /var/lib/ldap-account-manager/config/lam.conf
 fi
-chmod 600 /var/lib/ldap-account-manager/config/*.conf
+
 if [ "$1" = "configure" ]; then
    db_get "ldap-account-manager/alias"
    alias="$RET"
