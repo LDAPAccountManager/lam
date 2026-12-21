@@ -5562,29 +5562,29 @@
         },
         {
             "name": "tecnickcom/tc-lib-barcode",
-            "version": "2.17.8",
+            "version": "2.17.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-barcode.git",
-                "reference": "a73846a634ffab00fe5fa87e059deeb133405ad4"
+                "reference": "77cc977be81fa17ba5946a362a389279bce0dd34"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-barcode/zipball/a73846a634ffab00fe5fa87e059deeb133405ad4",
-                "reference": "a73846a634ffab00fe5fa87e059deeb133405ad4",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-barcode/zipball/77cc977be81fa17ba5946a362a389279bce0dd34",
+                "reference": "77cc977be81fa17ba5946a362a389279bce0dd34",
                 "shasum": ""
             },
             "require": {
                 "ext-ctype": "*",
                 "ext-pcre": "*",
                 "php": "^8.2",
-                "tecnickcom/tc-lib-color": "^3.2"
+                "tecnickcom/tc-lib-color": "~3.2.5"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
+                "carthage-software/mago": "1.67.0",
                 "ext-gd": "*",
-                "pdepend/pdepend": "^3.1",
-                "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
+                "pdepend/pdepend": "~3.1.0",
+                "phpunit/phpunit": "~11.5.58 || ~12.5.50 || ~13.5.4"
             },
             "suggest": {
                 "ext-bcmath": "Speeds up the arbitrary precision arithmetic used by the IMB and PDF417 barcode types (a pure-PHP implementation is used when missing)",
@@ -5694,20 +5694,20 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:06:47+00:00"
+            "time": "2026-12-19T10:21:49+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-color",
-            "version": "3.2.2",
+            "version": "3.2.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-color.git",
-                "reference": "d93273f89e9008a9d9ec31f17fc17f0fc67dddc2"
+                "reference": "d1ae0c30541ca461c400a96f1431f782da21b46b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-color/zipball/d93273f89e9008a9d9ec31f17fc17f0fc67dddc2",
-                "reference": "d93273f89e9008a9d9ec31f17fc17f0fc67dddc2",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-color/zipball/d1ae0c30541ca461c400a96f1431f782da21b46b",
+                "reference": "d1ae0c30541ca461c400a96f1431f782da21b46b",
                 "shasum": ""
             },
             "require": {
@@ -5715,9 +5715,9 @@
                 "php": "^8.2"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
-                "pdepend/pdepend": "^3.1",
-                "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
+                "carthage-software/mago": "1.67.0",
+                "pdepend/pdepend": "~3.1.0",
+                "phpunit/phpunit": "~11.5.58 || ~12.5.50 || ~13.5.4"
             },
             "type": "library",
             "autoload": {
@@ -5770,20 +5770,20 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T10:58:44+00:00"
+            "time": "2026-12-19T10:18:30+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-file",
-            "version": "3.9.15",
+            "version": "3.9.18",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-file.git",
-                "reference": "0bde3c6821dfecc4895483170f41ea9882e14e54"
+                "reference": "3e72bd062994c899795d830b39e01849650cf9cd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-file/zipball/0bde3c6821dfecc4895483170f41ea9882e14e54",
-                "reference": "0bde3c6821dfecc4895483170f41ea9882e14e54",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-file/zipball/3e72bd062994c899795d830b39e01849650cf9cd",
+                "reference": "3e72bd062994c899795d830b39e01849650cf9cd",
                 "shasum": ""
             },
             "require": {
@@ -5792,9 +5792,9 @@
                 "php": "^8.2"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
-                "pdepend/pdepend": "^3.1",
-                "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
+                "carthage-software/mago": "1.67.0",
+                "pdepend/pdepend": "~3.1.0",
+                "phpunit/phpunit": "~11.5.58 || ~12.5.50 || ~13.5.4"
             },
             "suggest": {
                 "ext-intl": "Enables Unicode NFC normalization when matching paths against the allowlist"
@@ -5838,20 +5838,20 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:03:48+00:00"
+            "time": "2026-12-19T10:18:49+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf",
-            "version": "8.90.1",
+            "version": "8.93.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-pdf.git",
-                "reference": "3ed518de89b609cc58a80d43d1df148b680c51d8"
+                "reference": "48dff6febb7e23a09a0bae5714a4722b37da4a2d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf/zipball/3ed518de89b609cc58a80d43d1df148b680c51d8",
-                "reference": "3ed518de89b609cc58a80d43d1df148b680c51d8",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf/zipball/48dff6febb7e23a09a0bae5714a4722b37da4a2d",
+                "reference": "48dff6febb7e23a09a0bae5714a4722b37da4a2d",
                 "shasum": ""
             },
             "require": {
@@ -5869,17 +5869,17 @@
                 "tecnickcom/tc-lib-color": "^3.2",
                 "tecnickcom/tc-lib-file": "^3.9",
                 "tecnickcom/tc-lib-pdf-encrypt": "^2.12",
-                "tecnickcom/tc-lib-pdf-font": "^4.10",
+                "tecnickcom/tc-lib-pdf-font": "^4.13",
                 "tecnickcom/tc-lib-pdf-graph": "^2.19",
-                "tecnickcom/tc-lib-pdf-image": "^3.15",
+                "tecnickcom/tc-lib-pdf-image": "^3.16",
                 "tecnickcom/tc-lib-pdf-page": "^4.19",
                 "tecnickcom/tc-lib-pdf-parser": "^3.16",
                 "tecnickcom/tc-lib-pdf-sign": "^2.0",
-                "tecnickcom/tc-lib-unicode": "^3.3",
+                "tecnickcom/tc-lib-unicode": "^3.4",
                 "tecnickcom/tc-lib-unicode-data": "^3.1"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
+                "carthage-software/mago": "1.65.1",
                 "ext-gd": "*",
                 "pdepend/pdepend": "^3.1",
                 "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
@@ -5924,20 +5924,20 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:16:08+00:00"
+            "time": "2026-12-13T16:21:54+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-encrypt",
-            "version": "2.12.6",
+            "version": "2.12.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-pdf-encrypt.git",
-                "reference": "91739b490e6f5c06c8021da6437825071a459755"
+                "reference": "77e6120e65959217330d7b12fc1a3944cb1e203b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-encrypt/zipball/91739b490e6f5c06c8021da6437825071a459755",
-                "reference": "91739b490e6f5c06c8021da6437825071a459755",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-encrypt/zipball/77e6120e65959217330d7b12fc1a3944cb1e203b",
+                "reference": "77e6120e65959217330d7b12fc1a3944cb1e203b",
                 "shasum": ""
             },
             "require": {
@@ -5948,9 +5948,9 @@
                 "php": "^8.2"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
-                "pdepend/pdepend": "^3.1",
-                "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
+                "carthage-software/mago": "1.67.0",
+                "pdepend/pdepend": "~3.1.0",
+                "phpunit/phpunit": "~11.5.58 || ~12.5.50 || ~13.5.4"
             },
             "type": "library",
             "autoload": {
@@ -5989,20 +5989,20 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:04:07+00:00"
+            "time": "2026-12-19T10:19:08+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-filter",
-            "version": "2.11.14",
+            "version": "2.11.17",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-pdf-filter.git",
-                "reference": "1f12d6034614c85ec2b1e2b13f280134608f88f6"
+                "reference": "f3b808f68fb692c4ef3bc6a54b37d64c73fd6c87"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-filter/zipball/1f12d6034614c85ec2b1e2b13f280134608f88f6",
-                "reference": "1f12d6034614c85ec2b1e2b13f280134608f88f6",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-filter/zipball/f3b808f68fb692c4ef3bc6a54b37d64c73fd6c87",
+                "reference": "f3b808f68fb692c4ef3bc6a54b37d64c73fd6c87",
                 "shasum": ""
             },
             "require": {
@@ -6011,9 +6011,9 @@
                 "php": "^8.2"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
-                "pdepend/pdepend": "^3.1",
-                "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
+                "carthage-software/mago": "1.67.0",
+                "pdepend/pdepend": "~3.1.0",
+                "phpunit/phpunit": "~11.5.58 || ~12.5.50 || ~13.5.4"
             },
             "suggest": {
                 "ext-imagick": "Required for the JPXDecode (JPEG 2000) and CCITTFaxDecode filters",
@@ -6055,20 +6055,20 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:04:24+00:00"
+            "time": "2026-12-19T10:19:27+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-font",
-            "version": "4.10.2",
+            "version": "4.14.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-pdf-font.git",
-                "reference": "5ff9150ff9687e6aab986b28dbd1de5b81381766"
+                "reference": "17d72d4b22b7a85d7d390c6e6d3af8c00204cc68"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-font/zipball/5ff9150ff9687e6aab986b28dbd1de5b81381766",
-                "reference": "5ff9150ff9687e6aab986b28dbd1de5b81381766",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-font/zipball/17d72d4b22b7a85d7d390c6e6d3af8c00204cc68",
+                "reference": "17d72d4b22b7a85d7d390c6e6d3af8c00204cc68",
                 "shasum": ""
             },
             "require": {
@@ -6077,14 +6077,14 @@
                 "ext-pcre": "*",
                 "ext-zlib": "*",
                 "php": "^8.2",
-                "tecnickcom/tc-lib-file": "^3.9",
-                "tecnickcom/tc-lib-pdf-encrypt": "^2.12",
-                "tecnickcom/tc-lib-unicode-data": "^3.1"
+                "tecnickcom/tc-lib-file": "~3.9.18",
+                "tecnickcom/tc-lib-pdf-encrypt": "~2.12.9",
+                "tecnickcom/tc-lib-unicode-data": "~3.1.10"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
-                "pdepend/pdepend": "^3.1",
-                "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
+                "carthage-software/mago": "1.67.0",
+                "pdepend/pdepend": "~3.1.0",
+                "phpunit/phpunit": "~11.5.58 || ~12.5.50 || ~13.5.4"
             },
             "suggest": {
                 "ext-iconv": "Decodes legacy Macintosh (MacRoman) TrueType name strings",
@@ -6128,32 +6128,32 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:10:37+00:00"
+            "time": "2026-12-19T10:42:44+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-graph",
-            "version": "2.19.1",
+            "version": "2.20.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-pdf-graph.git",
-                "reference": "60fb4594269d695571b7df34f9d80f392ab7bd8f"
+                "reference": "9d86f691bfb7c14a667e9882a9e48276977098c5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-graph/zipball/60fb4594269d695571b7df34f9d80f392ab7bd8f",
-                "reference": "60fb4594269d695571b7df34f9d80f392ab7bd8f",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-graph/zipball/9d86f691bfb7c14a667e9882a9e48276977098c5",
+                "reference": "9d86f691bfb7c14a667e9882a9e48276977098c5",
                 "shasum": ""
             },
             "require": {
                 "ext-zlib": "*",
                 "php": "^8.2",
-                "tecnickcom/tc-lib-color": "^3.2",
-                "tecnickcom/tc-lib-pdf-encrypt": "^2.12"
+                "tecnickcom/tc-lib-color": "~3.2.5",
+                "tecnickcom/tc-lib-pdf-encrypt": "~2.12.9"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
-                "pdepend/pdepend": "^3.1",
-                "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
+                "carthage-software/mago": "1.67.0",
+                "pdepend/pdepend": "~3.1.0",
+                "phpunit/phpunit": "~11.5.58 || ~12.5.50 || ~13.5.4"
             },
             "type": "library",
             "autoload": {
@@ -6191,36 +6191,37 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:09:24+00:00"
+            "time": "2026-12-19T10:24:38+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-image",
-            "version": "3.15.7",
+            "version": "3.16.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-pdf-image.git",
-                "reference": "79139bddb37e461ac0bb6f738ad3a590bb64249f"
+                "reference": "721905f3a30abd2d8030712f76cd97a6e4cb1691"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-image/zipball/79139bddb37e461ac0bb6f738ad3a590bb64249f",
-                "reference": "79139bddb37e461ac0bb6f738ad3a590bb64249f",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-image/zipball/721905f3a30abd2d8030712f76cd97a6e4cb1691",
+                "reference": "721905f3a30abd2d8030712f76cd97a6e4cb1691",
                 "shasum": ""
             },
             "require": {
                 "ext-zlib": "*",
                 "php": "^8.2",
-                "tecnickcom/tc-lib-file": "^3.9",
-                "tecnickcom/tc-lib-pdf-encrypt": "^2.12"
+                "tecnickcom/tc-lib-file": "~3.9.18",
+                "tecnickcom/tc-lib-pdf-encrypt": "~2.12.9"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
+                "carthage-software/mago": "1.67.0",
                 "ext-gd": "*",
-                "pdepend/pdepend": "^3.1",
-                "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
+                "pdepend/pdepend": "~3.1.0",
+                "phpunit/phpunit": "~11.5.58 || ~12.5.50 || ~13.5.4"
             },
             "suggest": {
-                "ext-gd": "Required to import the images that need a conversion: resizing, alpha channel extraction, and the formats other than JPEG and PNG"
+                "ext-gd": "Required to import the images that need a conversion: resizing, interlaced PNG images, and the formats other than JPEG and PNG; also splits the alpha channel",
+                "ext-imagick": "Splits the alpha channel when gd is not loaded"
             },
             "type": "library",
             "autoload": {
@@ -6259,32 +6260,32 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:09:44+00:00"
+            "time": "2026-12-19T10:24:58+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-page",
-            "version": "4.19.2",
+            "version": "4.20.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-pdf-page.git",
-                "reference": "5c0a21e2fba91f79ccd8b7aacda0639f2ff2b65f"
+                "reference": "d64fca53a877aaa4375ddc35a9786d221cf247b5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-page/zipball/5c0a21e2fba91f79ccd8b7aacda0639f2ff2b65f",
-                "reference": "5c0a21e2fba91f79ccd8b7aacda0639f2ff2b65f",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-page/zipball/d64fca53a877aaa4375ddc35a9786d221cf247b5",
+                "reference": "d64fca53a877aaa4375ddc35a9786d221cf247b5",
                 "shasum": ""
             },
             "require": {
                 "ext-zlib": "*",
                 "php": "^8.2",
-                "tecnickcom/tc-lib-color": "^3.2",
-                "tecnickcom/tc-lib-pdf-encrypt": "^2.12"
+                "tecnickcom/tc-lib-color": "~3.2.5",
+                "tecnickcom/tc-lib-pdf-encrypt": "~2.12.9"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
-                "pdepend/pdepend": "^3.1",
-                "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
+                "carthage-software/mago": "1.67.0",
+                "pdepend/pdepend": "~3.1.0",
+                "phpunit/phpunit": "~11.5.58 || ~12.5.50 || ~13.5.4"
             },
             "type": "library",
             "autoload": {
@@ -6321,31 +6322,31 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:09:06+00:00"
+            "time": "2026-12-19T10:24:19+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-parser",
-            "version": "3.16.12",
+            "version": "3.16.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-pdf-parser.git",
-                "reference": "3cdbce0cec53f7ef1ed8c80ae961f205a4df8bc7"
+                "reference": "ccd7aea190ea22c9e52e6dc75dfdc0b3861c1ddf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-parser/zipball/3cdbce0cec53f7ef1ed8c80ae961f205a4df8bc7",
-                "reference": "3cdbce0cec53f7ef1ed8c80ae961f205a4df8bc7",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-parser/zipball/ccd7aea190ea22c9e52e6dc75dfdc0b3861c1ddf",
+                "reference": "ccd7aea190ea22c9e52e6dc75dfdc0b3861c1ddf",
                 "shasum": ""
             },
             "require": {
                 "ext-pcre": "*",
                 "php": "^8.2",
-                "tecnickcom/tc-lib-pdf-filter": "^2.11"
+                "tecnickcom/tc-lib-pdf-filter": "~2.11.17"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
-                "pdepend/pdepend": "^3.1",
-                "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
+                "carthage-software/mago": "1.67.0",
+                "pdepend/pdepend": "~3.1.0",
+                "phpunit/phpunit": "~11.5.58 || ~12.5.50 || ~13.5.4"
             },
             "type": "library",
             "autoload": {
@@ -6382,20 +6383,20 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:08:48+00:00"
+            "time": "2026-12-19T10:24:01+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-pdf-sign",
-            "version": "2.0.15",
+            "version": "2.0.18",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-pdf-sign.git",
-                "reference": "c8d008d795c9c100a5f624210807d6fa69d92ab0"
+                "reference": "74d445d4413116a58670c90b8fea0a6dad532a8d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-sign/zipball/c8d008d795c9c100a5f624210807d6fa69d92ab0",
-                "reference": "c8d008d795c9c100a5f624210807d6fa69d92ab0",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-pdf-sign/zipball/74d445d4413116a58670c90b8fea0a6dad532a8d",
+                "reference": "74d445d4413116a58670c90b8fea0a6dad532a8d",
                 "shasum": ""
             },
             "require": {
@@ -6406,9 +6407,9 @@
                 "php": "^8.2"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
-                "pdepend/pdepend": "^3.1",
-                "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
+                "carthage-software/mago": "1.67.0",
+                "pdepend/pdepend": "~3.1.0",
+                "phpunit/phpunit": "~11.5.58 || ~12.5.50 || ~13.5.4"
             },
             "type": "library",
             "autoload": {
@@ -6450,20 +6451,20 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:04:44+00:00"
+            "time": "2026-12-19T10:19:47+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-unicode",
-            "version": "3.3.3",
+            "version": "3.4.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-unicode.git",
-                "reference": "7072f855ae7e732ddbfa6d9302b64988d3570958"
+                "reference": "680b85b37d831873d8d054dcec777759151b3e1f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-unicode/zipball/7072f855ae7e732ddbfa6d9302b64988d3570958",
-                "reference": "7072f855ae7e732ddbfa6d9302b64988d3570958",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-unicode/zipball/680b85b37d831873d8d054dcec777759151b3e1f",
+                "reference": "680b85b37d831873d8d054dcec777759151b3e1f",
                 "shasum": ""
             },
             "require": {
@@ -6471,12 +6472,12 @@
                 "ext-mbstring": "*",
                 "ext-pcre": "*",
                 "php": "^8.2",
-                "tecnickcom/tc-lib-unicode-data": "^3.1"
+                "tecnickcom/tc-lib-unicode-data": "~3.1.10"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
-                "pdepend/pdepend": "^3.1",
-                "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
+                "carthage-software/mago": "1.67.0",
+                "pdepend/pdepend": "~3.1.0",
+                "phpunit/phpunit": "~11.5.58 || ~12.5.50 || ~13.5.4"
             },
             "type": "library",
             "autoload": {
@@ -6514,29 +6515,29 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:08:28+00:00"
+            "time": "2026-12-19T10:23:41+00:00"
         },
         {
             "name": "tecnickcom/tc-lib-unicode-data",
-            "version": "3.1.7",
+            "version": "3.1.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/tc-lib-unicode-data.git",
-                "reference": "17b80240768c92c4df3a4ee29c42738112b12a6a"
+                "reference": "9a660dde70475a8e3999d4dc30faf05084c2290e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/tc-lib-unicode-data/zipball/17b80240768c92c4df3a4ee29c42738112b12a6a",
-                "reference": "17b80240768c92c4df3a4ee29c42738112b12a6a",
+                "url": "https://api.github.com/repos/tecnickcom/tc-lib-unicode-data/zipball/9a660dde70475a8e3999d4dc30faf05084c2290e",
+                "reference": "9a660dde70475a8e3999d4dc30faf05084c2290e",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.2"
             },
             "require-dev": {
-                "carthage-software/mago": "1.64.0",
-                "pdepend/pdepend": "^3.1",
-                "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
+                "carthage-software/mago": "1.67.0",
+                "pdepend/pdepend": "~3.1.0",
+                "phpunit/phpunit": "~11.5.58 || ~12.5.50 || ~13.5.4"
             },
             "type": "library",
             "autoload": {
@@ -6574,7 +6575,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-05T11:05:02+00:00"
+            "time": "2026-12-19T10:20:04+00:00"
         },
         {
             "name": "voku/portable-ascii",
@@ -7204,5 +7205,5 @@
     "platform-overrides": {
         "php": "8.2"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }
