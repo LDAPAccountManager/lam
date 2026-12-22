@@ -1,9 +1,10 @@
 {
   "bomFormat": "CycloneDX",
-  "specVersion": "1.5",
-  "serialNumber": "urn:uuid:e114331b-0512-42da-8147-ea199ae10f4e",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:d5c3e5e7-167f-4371-99c5-c80abd7b8348",
   "version": 1,
   "metadata": {
+    "timestamp": "2026-12-17T08:20:31Z",
     "tools": [
       {
         "name": "composer",
@@ -27,17 +28,17 @@
           {
             "url": "https://github.com/CycloneDX/cyclonedx-php-composer/#readme",
             "type": "website",
-            "comment": "as detected from Composer manifest \u0027homepage\u0027"
+            "comment": "as detected from Composer manifest 'homepage'"
           },
           {
             "url": "https://github.com/CycloneDX/cyclonedx-php-composer/issues",
             "type": "issue-tracker",
-            "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+            "comment": "as detected from Composer manifest 'support.issues'"
           },
           {
             "url": "https://github.com/CycloneDX/cyclonedx-php-composer/",
             "type": "vcs",
-            "comment": "as detected from Composer manifest \u0027support.source\u0027"
+            "comment": "as detected from Composer manifest 'support.source'"
           }
         ]
       },
@@ -59,22 +60,22 @@
           {
             "url": "https://github.com/CycloneDX/cyclonedx-php-library/#readme",
             "type": "website",
-            "comment": "as detected from Composer manifest \u0027homepage\u0027"
+            "comment": "as detected from Composer manifest 'homepage'"
           },
           {
             "url": "https://cyclonedx-php-library.readthedocs.io",
             "type": "documentation",
-            "comment": "as detected from Composer manifest \u0027support.docs\u0027"
+            "comment": "as detected from Composer manifest 'support.docs'"
           },
           {
             "url": "https://github.com/CycloneDX/cyclonedx-php-library/issues",
             "type": "issue-tracker",
-            "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+            "comment": "as detected from Composer manifest 'support.issues'"
           },
           {
             "url": "https://github.com/CycloneDX/cyclonedx-php-library/",
             "type": "vcs",
-            "comment": "as detected from Composer manifest \u0027support.source\u0027"
+            "comment": "as detected from Composer manifest 'support.source'"
           }
         ]
       },
@@ -87,7 +88,54 @@
     "component": {
       "type": "application",
       "name": "ldap-account-manager",
-      "version": "9.8"
+      "version": "9.8",
+      "manufacturer": {
+        "name": "Roland Gruber Softwareentwicklung",
+        "url": [
+          "https://www.ldap-account-manager.org"
+        ],
+        "contact": [
+          {
+            "name": "Roland Gruber",
+            "email": "security@ldap-account-manager.org"
+          }
+        ]
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0+"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/LDAPAccountManager/lam"
+        },
+        {
+          "type": "distribution",
+          "url": "https://www.ldap-account-manager.org/lamcms/releases"
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "Roland Gruber",
+        "email": "security@ldap-account-manager.org"
+      }
+    ],
+    "manufacturer": {
+      "name": "Roland Gruber Softwareentwicklung",
+      "url": [
+        "https://www.ldap-account-manager.org"
+      ],
+      "contact": [
+        {
+          "name": "Roland Gruber",
+          "email": "security@ldap-account-manager.org"
+        }
+      ]
     }
   },
   "components": [
@@ -121,17 +169,17 @@
         {
           "url": "https://github.com/awslabs/aws-crt-php",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/awslabs/aws-crt-php/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/awslabs/aws-crt-php/tree/v1.2.7",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -179,22 +227,22 @@
         {
           "url": "https://aws.amazon.com/sdk-for-php",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/aws/aws-sdk-php/discussions",
           "type": "other",
-          "comment": "as detected from Composer manifest \u0027support.forum\u0027"
+          "comment": "as detected from Composer manifest 'support.forum'"
         },
         {
           "url": "https://github.com/aws/aws-sdk-php/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/aws/aws-sdk-php/tree/3.413.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -241,12 +289,12 @@
         {
           "url": "https://github.com/brick/math/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/brick/math/tree/1.0.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -294,12 +342,12 @@
         {
           "url": "https://github.com/CarbonPHP/carbon-doctrine-types/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/CarbonPHP/carbon-doctrine-types/tree/3.2.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -347,17 +395,17 @@
         {
           "url": "https://github.com/ChristianRiesen/base32",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/ChristianRiesen/base32/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/ChristianRiesen/base32/tree/2.0.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -404,17 +452,17 @@
         {
           "url": "https://www.doctrine-project.org/",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/doctrine/deprecations/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/doctrine/deprecations/tree/1.2.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -462,17 +510,17 @@
         {
           "url": "https://www.doctrine-project.org/projects/inflector.html",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/doctrine/inflector/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/doctrine/inflector/tree/2.1.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -519,22 +567,22 @@
         {
           "url": "https://duo.com/",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "support@duosecurity.com",
           "type": "other",
-          "comment": "as detected from Composer manifest \u0027support.email\u0027"
+          "comment": "as detected from Composer manifest 'support.email'"
         },
         {
           "url": "https://github.com/duosecurity/duo_universal_php/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/duosecurity/duo_universal_php/tree/1.2.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -582,12 +630,12 @@
         {
           "url": "https://github.com/facile-it/php-jose-verifier/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/facile-it/php-jose-verifier/tree/1.0.2",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -635,12 +683,12 @@
         {
           "url": "https://github.com/facile-it/php-openid-client/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/facile-it/php-openid-client/tree/1.1.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -688,17 +736,17 @@
         {
           "url": "https://github.com/googleapis/php-jwt",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/googleapis/php-jwt/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/googleapis/php-jwt/tree/v7.3.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -719,7 +767,7 @@
     {
       "type": "library",
       "bom-ref": "guzzlehttp/guzzle-8.6.4.0",
-      "author": "Graham Campbell, Michael Dowling, Jeremy Lindblom, George Mponos, Tobias Nyholm, M\u00E1rk S\u00E1gi-Kaz\u00E1r, Tobias Schultze",
+      "author": "Graham Campbell, Michael Dowling, Jeremy Lindblom, George Mponos, Tobias Nyholm, Márk Sági-Kazár, Tobias Schultze",
       "group": "guzzlehttp",
       "name": "guzzle",
       "version": "8.6.4",
@@ -746,12 +794,12 @@
         {
           "url": "https://github.com/guzzle/guzzle/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/guzzle/guzzle/tree/8.6.4",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -799,12 +847,12 @@
         {
           "url": "https://github.com/guzzle/promises/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/guzzle/promises/tree/3.2.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -825,7 +873,7 @@
     {
       "type": "library",
       "bom-ref": "guzzlehttp/psr7-3.6.1.0",
-      "author": "Graham Campbell, Michael Dowling, George Mponos, Tobias Nyholm, M\u00E1rk S\u00E1gi-Kaz\u00E1r, Tobias Schultze, M\u00E1rk S\u00E1gi-Kaz\u00E1r",
+      "author": "Graham Campbell, Michael Dowling, George Mponos, Tobias Nyholm, Márk Sági-Kazár, Tobias Schultze, Márk Sági-Kazár",
       "group": "guzzlehttp",
       "name": "psr7",
       "version": "3.6.1",
@@ -852,12 +900,12 @@
         {
           "url": "https://github.com/guzzle/psr7/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/guzzle/psr7/tree/3.6.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -905,17 +953,17 @@
         {
           "url": "https://laravel.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/laravel/framework/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/laravel/framework",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -963,17 +1011,17 @@
         {
           "url": "https://laravel.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/laravel/framework/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/laravel/framework",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1021,17 +1069,17 @@
         {
           "url": "https://laravel.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/laravel/framework/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/laravel/framework",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1079,17 +1127,17 @@
         {
           "url": "https://laravel.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/laravel/framework/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/laravel/framework",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1137,17 +1185,17 @@
         {
           "url": "https://laravel.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/laravel/framework/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/laravel/framework",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1195,17 +1243,17 @@
         {
           "url": "https://laravel.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/laravel/framework/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/laravel/framework",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1253,17 +1301,17 @@
         {
           "url": "https://laravel.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/laravel/framework/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/laravel/framework",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1311,17 +1359,17 @@
         {
           "url": "https://github.com/Seldaek/monolog",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/Seldaek/monolog/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/Seldaek/monolog/tree/3.13.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1369,12 +1417,12 @@
         {
           "url": "https://github.com/jmespath/jmespath.php/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/jmespath/jmespath.php/tree/2.11.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1422,22 +1470,22 @@
         {
           "url": "https://carbonphp.github.io/carbon/",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://carbonphp.github.io/carbon/guide/getting-started/introduction.html",
           "type": "documentation",
-          "comment": "as detected from Composer manifest \u0027support.docs\u0027"
+          "comment": "as detected from Composer manifest 'support.docs'"
         },
         {
           "url": "https://github.com/CarbonPHP/carbon/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/CarbonPHP/carbon",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1485,17 +1533,17 @@
         {
           "url": "https://tnyholm.se",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/Nyholm/psr7/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/Nyholm/psr7/tree/1.8.3",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1516,7 +1564,7 @@
     {
       "type": "library",
       "bom-ref": "paragonie/constant_time_encoding-3.1.5.0",
-      "author": "Paragon Initiative Enterprises, Steve \u0027Sc00bz\u0027 Thomas",
+      "author": "Paragon Initiative Enterprises, Steve 'Sc00bz' Thomas",
       "group": "paragonie",
       "name": "constant_time_encoding",
       "version": "v3.1.5",
@@ -1543,17 +1591,17 @@
         {
           "url": "info@paragonie.com",
           "type": "other",
-          "comment": "as detected from Composer manifest \u0027support.email\u0027"
+          "comment": "as detected from Composer manifest 'support.email'"
         },
         {
           "url": "https://github.com/paragonie/constant_time_encoding/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/paragonie/constant_time_encoding",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1601,17 +1649,17 @@
         {
           "url": "info@paragonie.com",
           "type": "other",
-          "comment": "as detected from Composer manifest \u0027support.email\u0027"
+          "comment": "as detected from Composer manifest 'support.email'"
         },
         {
           "url": "https://github.com/paragonie/random_compat/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/paragonie/random_compat",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1632,7 +1680,7 @@
     {
       "type": "library",
       "bom-ref": "php-http/discovery-1.21.0.0",
-      "author": "M\u00E1rk S\u00E1gi-Kaz\u00E1r",
+      "author": "Márk Sági-Kazár",
       "group": "php-http",
       "name": "discovery",
       "version": "1.21.0",
@@ -1659,17 +1707,17 @@
         {
           "url": "http://php-http.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/php-http/discovery/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/php-http/discovery/tree/1.21.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1717,17 +1765,17 @@
         {
           "url": "https://www.phpdoc.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/phpDocumentor/ReflectionCommon/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/phpDocumentor/ReflectionCommon/tree/2.2.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1775,12 +1823,12 @@
         {
           "url": "https://github.com/phpDocumentor/ReflectionDocBlock/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/phpDocumentor/ReflectionDocBlock/tree/6.0.3",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1828,12 +1876,12 @@
         {
           "url": "https://github.com/phpDocumentor/TypeResolver/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/phpDocumentor/TypeResolver/tree/2.1.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1881,12 +1929,12 @@
         {
           "url": "https://github.com/PHPMailer/PHPMailer/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/PHPMailer/PHPMailer/tree/v7.5.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1907,7 +1955,7 @@
     {
       "type": "library",
       "bom-ref": "phpseclib/phpseclib-4.0.4.0",
-      "author": "Jim Wigginton, Patrick Monnerat, Andreas Fischer, Hans-J\u00FCrgen Petrich, Graham Campbell, Jack Worman",
+      "author": "Jim Wigginton, Patrick Monnerat, Andreas Fischer, Hans-Jürgen Petrich, Graham Campbell, Jack Worman",
       "group": "phpseclib",
       "name": "phpseclib",
       "version": "4.0.4",
@@ -1934,17 +1982,17 @@
         {
           "url": "https://phpseclib.com/",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/phpseclib/phpseclib/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/phpseclib/phpseclib/tree/4.0.4",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -1991,12 +2039,12 @@
         {
           "url": "https://github.com/phpstan/phpdoc-parser/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/phpstan/phpdoc-parser/tree/2.6.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2044,17 +2092,17 @@
         {
           "url": "https://github.com/php-fig/clock",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/php-fig/clock/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/php-fig/clock/tree/1.0.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2102,17 +2150,17 @@
         {
           "url": "https://github.com/php-fig/container",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/php-fig/container/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/php-fig/container/tree/2.0.2",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2160,12 +2208,12 @@
         {
           "url": "https://github.com/php-fig/event-dispatcher/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/php-fig/event-dispatcher/tree/1.0.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2213,12 +2261,12 @@
         {
           "url": "https://github.com/php-fig/http-client",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/php-fig/http-client",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2266,7 +2314,7 @@
         {
           "url": "https://github.com/php-fig/http-factory",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2314,12 +2362,12 @@
         {
           "url": "https://github.com/php-fig/http-message",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/php-fig/http-message/tree/2.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2367,7 +2415,7 @@
         {
           "url": "https://github.com/php-fig/http-server-handler/tree/1.0.2",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2415,12 +2463,12 @@
         {
           "url": "https://github.com/php-fig/http-server-middleware/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/php-fig/http-server-middleware/tree/1.0.2",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2468,12 +2516,12 @@
         {
           "url": "https://github.com/php-fig/log",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/php-fig/log/tree/3.0.2",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2521,7 +2569,7 @@
         {
           "url": "https://github.com/php-fig/simple-cache/tree/3.0.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2569,17 +2617,17 @@
         {
           "url": "https://github.com/Spomky-Labs/aes-key-wrap",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/Spomky-Labs/aes-key-wrap/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/Spomky-Labs/aes-key-wrap/tree/v7.0.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2627,7 +2675,7 @@
         {
           "url": "https://github.com/Spomky-Labs/base64url",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         }
       ],
       "properties": [
@@ -2675,12 +2723,12 @@
         {
           "url": "https://github.com/Spomky-Labs/cbor-php/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/Spomky-Labs/cbor-php/tree/3.5.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2728,17 +2776,17 @@
         {
           "url": "https://github.com/spomky-labs/pki-framework",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/Spomky-Labs/pki-framework/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/Spomky-Labs/pki-framework/tree/1.6.4",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2786,12 +2834,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/clock/tree/v7.4.21",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2839,12 +2887,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/deprecation-contracts/tree/v3.8.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2892,12 +2940,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/filesystem/tree/v7.4.25",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2945,12 +2993,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/http-client/tree/v7.4.25",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -2998,12 +3046,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/http-client-contracts/tree/v3.8.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3051,12 +3099,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/http-foundation/tree/v7.4.25",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3104,12 +3152,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/polyfill-ctype/tree/v1.37.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3134,7 +3182,7 @@
       "group": "symfony",
       "name": "polyfill-intl-grapheme",
       "version": "v1.44.1",
-      "description": "Symfony polyfill for intl\u0027s grapheme_* functions",
+      "description": "Symfony polyfill for intl's grapheme_* functions",
       "licenses": [
         {
           "license": {
@@ -3157,12 +3205,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/polyfill-intl-grapheme/tree/v1.44.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3187,7 +3235,7 @@
       "group": "symfony",
       "name": "polyfill-intl-normalizer",
       "version": "v1.43.0",
-      "description": "Symfony polyfill for intl\u0027s Normalizer class and related functions",
+      "description": "Symfony polyfill for intl's Normalizer class and related functions",
       "licenses": [
         {
           "license": {
@@ -3210,12 +3258,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/polyfill-intl-normalizer/tree/v1.43.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3263,12 +3311,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/polyfill-mbstring/tree/v1.44.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3293,7 +3341,7 @@
       "group": "symfony",
       "name": "polyfill-php80",
       "version": "v1.43.0",
-      "description": "Symfony polyfill backporting some PHP 8.0\u002B features to lower PHP versions",
+      "description": "Symfony polyfill backporting some PHP 8.0+ features to lower PHP versions",
       "licenses": [
         {
           "license": {
@@ -3316,12 +3364,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/polyfill-php80/tree/v1.43.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3346,7 +3394,7 @@
       "group": "symfony",
       "name": "polyfill-php81",
       "version": "v1.38.1",
-      "description": "Symfony polyfill backporting some PHP 8.1\u002B features to lower PHP versions",
+      "description": "Symfony polyfill backporting some PHP 8.1+ features to lower PHP versions",
       "licenses": [
         {
           "license": {
@@ -3369,12 +3417,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/polyfill-php81/tree/v1.38.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3399,7 +3447,7 @@
       "group": "symfony",
       "name": "polyfill-php82",
       "version": "v1.43.0",
-      "description": "Symfony polyfill backporting some PHP 8.2\u002B features to lower PHP versions",
+      "description": "Symfony polyfill backporting some PHP 8.2+ features to lower PHP versions",
       "licenses": [
         {
           "license": {
@@ -3422,12 +3470,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/polyfill-php82/tree/v1.43.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3452,7 +3500,7 @@
       "group": "symfony",
       "name": "polyfill-php83",
       "version": "v1.44.1",
-      "description": "Symfony polyfill backporting some PHP 8.3\u002B features to lower PHP versions",
+      "description": "Symfony polyfill backporting some PHP 8.3+ features to lower PHP versions",
       "licenses": [
         {
           "license": {
@@ -3475,12 +3523,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/polyfill-php83/tree/v1.44.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3505,7 +3553,7 @@
       "group": "symfony",
       "name": "polyfill-php84",
       "version": "v1.43.0",
-      "description": "Symfony polyfill backporting some PHP 8.4\u002B features to lower PHP versions",
+      "description": "Symfony polyfill backporting some PHP 8.4+ features to lower PHP versions",
       "licenses": [
         {
           "license": {
@@ -3528,12 +3576,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/polyfill-php84/tree/v1.43.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3558,7 +3606,7 @@
       "group": "symfony",
       "name": "polyfill-php85",
       "version": "v1.44.0",
-      "description": "Symfony polyfill backporting some PHP 8.5\u002B features to lower PHP versions",
+      "description": "Symfony polyfill backporting some PHP 8.5+ features to lower PHP versions",
       "licenses": [
         {
           "license": {
@@ -3581,12 +3629,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/polyfill-php85/tree/v1.44.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3607,7 +3655,7 @@
     {
       "type": "library",
       "bom-ref": "symfony/polyfill-time-1.42.0.0",
-      "author": "Ignace Philippe Nyamagana Butera, Tim D\u00FCsterhus, Symfony Community",
+      "author": "Ignace Philippe Nyamagana Butera, Tim Düsterhus, Symfony Community",
       "group": "symfony",
       "name": "polyfill-time",
       "version": "v1.42.0",
@@ -3634,12 +3682,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/polyfill-time/tree/v1.42.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3660,7 +3708,7 @@
     {
       "type": "library",
       "bom-ref": "symfony/polyfill-uuid-1.43.0.0",
-      "author": "Gr\u00E9goire Pineau, Symfony Community",
+      "author": "Grégoire Pineau, Symfony Community",
       "group": "symfony",
       "name": "polyfill-uuid",
       "version": "v1.43.0",
@@ -3687,12 +3735,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/polyfill-uuid/tree/v1.43.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3740,12 +3788,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/property-access/tree/v7.4.25",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3766,11 +3814,11 @@
     {
       "type": "library",
       "bom-ref": "symfony/property-info-7.4.24.0",
-      "author": "K\u00E9vin Dunglas, Symfony Community",
+      "author": "Kévin Dunglas, Symfony Community",
       "group": "symfony",
       "name": "property-info",
       "version": "v7.4.24",
-      "description": "Extracts information about PHP class\u0027 properties using metadata of popular sources",
+      "description": "Extracts information about PHP class' properties using metadata of popular sources",
       "licenses": [
         {
           "license": {
@@ -3793,12 +3841,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/property-info/tree/v7.4.24",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3846,12 +3894,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/serializer/tree/v7.4.25",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3899,12 +3947,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/service-contracts/tree/v3.8.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -3952,12 +4000,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/string/tree/v7.4.25",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4005,12 +4053,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/translation/tree/v7.4.24",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4058,12 +4106,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/translation-contracts/tree/v3.8.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4111,12 +4159,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/type-info/tree/v7.4.24",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4137,7 +4185,7 @@
     {
       "type": "library",
       "bom-ref": "symfony/uid-7.4.21.0",
-      "author": "Gr\u00E9goire Pineau, Nicolas Grekas, Symfony Community",
+      "author": "Grégoire Pineau, Nicolas Grekas, Symfony Community",
       "group": "symfony",
       "name": "uid",
       "version": "v7.4.21",
@@ -4164,12 +4212,12 @@
         {
           "url": "https://symfony.com",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/symfony/uid/tree/v7.4.21",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4217,17 +4265,17 @@
         {
           "url": "https://tcpdf.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-barcode/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-barcode",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4275,17 +4323,17 @@
         {
           "url": "https://tcpdf.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-color/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-color",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4333,17 +4381,17 @@
         {
           "url": "https://tcpdf.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-file/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-file",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4391,17 +4439,17 @@
         {
           "url": "https://tcpdf.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4449,17 +4497,17 @@
         {
           "url": "https://tcpdf.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-encrypt/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-encrypt",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4507,17 +4555,17 @@
         {
           "url": "https://tcpdf.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-filter/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-filter",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4565,17 +4613,17 @@
         {
           "url": "https://tcpdf.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-font/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-font",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4623,17 +4671,17 @@
         {
           "url": "https://tcpdf.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-graph/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-graph",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4681,17 +4729,17 @@
         {
           "url": "https://tcpdf.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-image/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-image",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4739,17 +4787,17 @@
         {
           "url": "https://tcpdf.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-page/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-page",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4797,17 +4845,17 @@
         {
           "url": "https://tcpdf.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-parser/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-parser",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4855,17 +4903,17 @@
         {
           "url": "https://tcpdf.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-sign/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-pdf-sign",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4913,17 +4961,17 @@
         {
           "url": "https://tcpdf.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-unicode/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-unicode",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -4971,17 +5019,17 @@
         {
           "url": "https://tcpdf.org",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-unicode-data/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/tecnickcom/tc-lib-unicode-data",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -5029,17 +5077,17 @@
         {
           "url": "https://github.com/voku/portable-ascii",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/voku/portable-ascii/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/voku/portable-ascii/tree/2.1.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -5087,17 +5135,17 @@
         {
           "url": "https://github.com/web-auth",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/web-auth/cose-lib/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/web-auth/cose-lib/tree/4.9.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -5145,12 +5193,12 @@
         {
           "url": "https://github.com/web-auth",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/web-auth/webauthn-lib/tree/5.3.18",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -5198,12 +5246,12 @@
         {
           "url": "https://github.com/web-token",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/web-token/jwt-library/tree/4.3.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -5251,12 +5299,12 @@
         {
           "url": "https://github.com/web-token",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/web-token/jwt-rsa15/tree/4.3.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -5281,7 +5329,7 @@
       "group": "web-token",
       "name": "jwt-unsecured",
       "version": "4.3.1",
-      "description": "Unsecured JWS (the \u0022none\u0022 algorithm) for the JWT Framework.",
+      "description": "Unsecured JWS (the \"none\" algorithm) for the JWT Framework.",
       "licenses": [
         {
           "license": {
@@ -5304,12 +5352,12 @@
         {
           "url": "https://github.com/web-token",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/web-token/jwt-unsecured/tree/4.3.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -5357,17 +5405,17 @@
         {
           "url": "https://github.com/webklex/php-imap",
           "type": "website",
-          "comment": "as detected from Composer manifest \u0027homepage\u0027"
+          "comment": "as detected from Composer manifest 'homepage'"
         },
         {
           "url": "https://github.com/Webklex/php-imap/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/Webklex/php-imap/tree/6.2.0",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
@@ -5415,12 +5463,12 @@
         {
           "url": "https://github.com/webmozarts/assert/issues",
           "type": "issue-tracker",
-          "comment": "as detected from Composer manifest \u0027support.issues\u0027"
+          "comment": "as detected from Composer manifest 'support.issues'"
         },
         {
           "url": "https://github.com/webmozarts/assert/tree/2.5.1",
           "type": "vcs",
-          "comment": "as detected from Composer manifest \u0027support.source\u0027"
+          "comment": "as detected from Composer manifest 'support.source'"
         }
       ],
       "properties": [
