@@ -117,6 +117,22 @@ abstract class Buffer
     protected array $ctgtable = [];
 
     /**
+     * Alias codes of each font key indexed by glyph index and text (see getAliasCode()).
+     *
+     * @var array<string, array<string, int>>
+     */
+    protected array $aliasIndex = [];
+
+    /**
+     * Glyph counts read from the font programs, indexed by font directory and file name.
+     *
+     * A program that gives no glyph count is stored as 0.
+     *
+     * @var array<string, int>
+     */
+    protected array $glyphCounts = [];
+
+    /**
      * Initialize fonts buffer
      *
      * @param float   $kunit   Unit of measure conversion ratio.
@@ -328,12 +344,12 @@ abstract class Buffer
      * Record a glyph used by the document and the text it was selected for, and return the
      * character code that shows it.
      *
-     * The code is the glyph index, and the first text recorded for a glyph is kept for it.
-     * When a glyph is used for two texts and one of them is a sequence of codepoints (a
-     * variation sequence), the other text gets an alias code that shows the same glyph,
-     * so each code extracts its own text. Alias codes start at the glyph count of the
-     * font; with no glyph count, or when the codes are exhausted, the glyph index is
-     * returned.
+     * The glyph index is the code of the first text recorded for a glyph. Every other text
+     * shown with the same glyph gets an alias code that shows that glyph, so each code
+     * extracts its own text. Alias codes start at the glyph count of the font; with no
+     * glyph count, or when the 16-bit codes are exhausted, the glyph index is returned.
+     *
+     * A glyph that extracts as no character is recorded with Stack::addCurrentGlyph().
      *
      * @param string          $key  The font key
      * @param int             $gid  The glyph index, in the 0..65535 range
@@ -359,31 +375,159 @@ abstract class Buffer
             throw new FontException('The text of the glyph ' . $gid . ' is empty');
         }
 
+        return $this->recordUsedGlyph($key, $gid, $text);
+    }
+
+    /**
+     * Record a glyph used by the document with the text it extracts as, possibly empty,
+     * and return the character code that shows it (see addUsedGlyph()).
+     *
+     * @param string    $key  Key of a loaded font
+     * @param int       $gid  The glyph index, in the 0..65535 range
+     * @param list<int> $text The Unicode codepoints the glyph extracts as, or none
+     *
+     * @return int The character code.
+     */
+    protected function recordUsedGlyph(string $key, int $gid, array $text): int
+    {
         if (!isset($this->font[$key]['usedgid'][$gid])) {
             $this->setUsedCodeText($key, $gid, $text);
             return $gid;
         }
 
-        $first = $this->getUsedCodeText($key, $gid);
-        if ($first === $text || \count($first) < 2 && \count($text) < 2) {
+        // a glyph index already taken as an alias code of another glyph is shown with an alias
+        if (!isset($this->font[$key]['usedalias'][$gid]) && $this->getUsedCodeText($key, $gid) === $text) {
             return $gid;
         }
 
-        foreach ($this->font[$key]['usedalias'] as $code => $aliasgid) {
-            if ($aliasgid === $gid && $this->getUsedCodeText($key, $code) === $text) {
-                return $code;
-            }
+        $textkey = $gid . ':' . \implode(',', $text);
+        $code = $this->getAliasCode($key, $gid, $text, $textkey);
+        if ($code > 0) {
+            return $code;
         }
 
-        $aliases = $this->font[$key]['usedalias'];
-        $code = $aliases === [] ? $this->font[$key]['numGlyphs'] : \max(\array_keys($aliases)) + 1;
-        if ($this->font[$key]['numGlyphs'] < 1 || $code > self::MAX_GID) {
+        $code = $this->getNextAliasCode($key);
+        if ($code < 1) {
             return $gid;
         }
 
         $this->font[$key]['usedalias'][$code] = $gid;
         $this->setUsedCodeText($key, $code, $text);
+        $this->aliasIndex[$key][$textkey] = $code;
         return $code;
+    }
+
+    /**
+     * Returns the alias code recorded for a glyph and a text, or 0 when there is none.
+     *
+     * The index is rebuilt from 'usedalias' when it does not hold one entry per alias code,
+     * or when the code it holds no longer shows that glyph and text.
+     *
+     * @param string          $key     The font key
+     * @param int             $gid     The glyph index
+     * @param array<int, int> $text    The Unicode codepoints
+     * @param string          $textkey Index key: "gid:codepoint,codepoint,...".
+     */
+    protected function getAliasCode(string $key, int $gid, array $text, string $textkey): int
+    {
+        $index = $this->aliasIndex[$key] ?? [];
+        $code = \count($index) === \count($this->font[$key]['usedalias']) ? $index[$textkey] ?? 0 : -1;
+        if ($code === 0 || $code > 0 && $this->isAliasOf($key, $code, $gid, $text)) {
+            return $code;
+        }
+
+        $index = [];
+        foreach ($this->font[$key]['usedalias'] as $alias => $aliasgid) {
+            $index[$aliasgid . ':' . \implode(',', $this->getUsedCodeText($key, $alias))] = $alias;
+        }
+
+        $this->aliasIndex[$key] = $index;
+        return $index[$textkey] ?? 0;
+    }
+
+    /**
+     * Returns true when the code is an alias code of the glyph with the given text.
+     *
+     * @param string          $key  The font key
+     * @param int             $code Character code
+     * @param int             $gid  The glyph index
+     * @param array<int, int> $text The Unicode codepoints
+     */
+    protected function isAliasOf(string $key, int $code, int $gid, array $text): bool
+    {
+        return ($this->font[$key]['usedalias'][$code] ?? -1) === $gid && $this->getUsedCodeText($key, $code) === $text;
+    }
+
+    /**
+     * Returns the next free alias code of a font, or 0 when there is none.
+     *
+     * Alias codes are given in order from the glyph count of the font, and skip the codes
+     * already recorded.
+     *
+     * @param string $key The font key
+     */
+    protected function getNextAliasCode(string $key): int
+    {
+        $base = $this->getAliasBase($key);
+        if ($base < 1) {
+            return 0;
+        }
+
+        $code = $base + \count($this->font[$key]['usedalias']);
+        while ($code <= self::MAX_GID && isset($this->font[$key]['usedgid'][$code])) {
+            ++$code;
+        }
+
+        return $code <= self::MAX_GID ? $code : 0;
+    }
+
+    /**
+     * Returns the first alias code of a font: its glyph count, or 0 when it is not known.
+     *
+     * A glyph count outside the 1..65535 range is read from the font program.
+     *
+     * @param string $key The font key
+     */
+    protected function getAliasBase(string $key): int
+    {
+        $num = $this->font[$key]['numGlyphs'];
+        if ($num >= 1 && $num <= self::MAX_GID) {
+            return $num;
+        }
+
+        $num = $this->readGlyphCount($this->font[$key]);
+        $this->font[$key]['numGlyphs'] = $num;
+        return $num;
+    }
+
+    /**
+     * Returns the glyph count read from the program of a font, or 0 when it cannot be read.
+     *
+     * Each program file is read once, also when it gives no glyph count.
+     *
+     * @param TFontData $font Font data.
+     */
+    protected function readGlyphCount(array $font): int
+    {
+        $cachekey = $font['dir'] . '|' . $font['file'];
+        if (isset($this->glyphCounts[$cachekey])) {
+            return $this->glyphCounts[$cachekey];
+        }
+
+        $num = 0;
+        $file = FontPaths::findFontFile($font['dir'], $font['file']);
+        if ($file !== '') {
+            $fileHelper = $this->fileHelper ?? new ObjFile(allowedPaths: FontPaths::buildAllowedPaths());
+            $num = GlyphCount::readFile(
+                FontPaths::getFileHelper($fileHelper, $file) ?? $fileHelper,
+                $file,
+                \str_ends_with($font['file'], '.z'),
+                $font['length1'] + $font['length2'],
+            );
+        }
+
+        $this->glyphCounts[$cachekey] = $num;
+        return $num;
     }
 
     /**
@@ -402,17 +546,17 @@ abstract class Buffer
     /**
      * Record the codepoints of a character code of a GID encoded font.
      *
-     * 'usedgid' holds the first codepoint of every code, 'usedseq' the full text of the
-     * codes shown for more than one codepoint.
+     * 'usedgid' holds the first codepoint of every code (0 for an empty text), 'usedseq'
+     * the full text of the codes shown for no codepoint or for more than one.
      *
      * @param string          $key  The font key
      * @param int             $code Character code
-     * @param array<int, int> $text Codepoints, at least one
+     * @param array<int, int> $text Codepoints
      */
     protected function setUsedCodeText(string $key, int $code, array $text): void
     {
         $this->font[$key]['usedgid'][$code] = $text[0] ?? 0;
-        if (\count($text) > 1) {
+        if (\count($text) !== 1) {
             $this->font[$key]['usedseq'][$code] = $text;
         }
     }

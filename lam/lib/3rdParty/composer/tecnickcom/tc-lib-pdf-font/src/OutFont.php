@@ -465,7 +465,8 @@ abstract class OutFont extends \Com\Tecnick\Pdf\Font\OutUtil
      *
      * Only the codes used by the document are listed, as no other code can
      * appear in a content stream. A code shown for a variation sequence maps to
-     * all the codepoints of the sequence.
+     * all the codepoints of the sequence, and a code recorded with no text maps to
+     * an empty string.
      *
      * @param TFontData $font Font to process
      */

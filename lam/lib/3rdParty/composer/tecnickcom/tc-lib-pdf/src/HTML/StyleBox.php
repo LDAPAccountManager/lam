@@ -559,9 +559,17 @@ trait StyleBox
      */
     protected function parseHTMLStyleBorderProperties(array &$dom, int $key, int $parentkey): void
     {
+        if (!isset($dom[$key]['border']['LTRB'])) {
+            // The border attribute is the base the CSS border properties apply to.
+            $attrBorder = $this->getHTMLBorderAttributeStyle($dom, $key);
+            if ($attrBorder !== null) {
+                $dom[$key]['border']['LTRB'] = $attrBorder;
+            }
+        }
+
         $this->parseHTMLStyleBorderShorthandProperty($dom, $key, $parentkey);
         $ctx = $this->getHTMLBorderParentContext($dom, $parentkey);
-        $brdr = $this->getHTMLDefaultBorderSides();
+        $brdr = $this->getHTMLDefaultBorderSides($this->getHTMLBorderCurrentColor($dom, $key));
         $activeColor = $this->isActiveHTMLStyleBorderLonghand($dom, $key, 'border-color');
         $activeWidth = $this->isActiveHTMLStyleBorderLonghand($dom, $key, 'border-width');
         $activeStyle = $this->isActiveHTMLStyleBorderLonghand($dom, $key, 'border-style');
@@ -641,19 +649,13 @@ trait StyleBox
         }
 
         foreach (\array_keys($brdr) as $bsk) {
-            if (isset($keyBorderLTRB['lineWidth'])) {
-                $brdr[$bsk]['lineWidth'] = $keyBorderLTRB['lineWidth'];
-            }
+            $brdr[$bsk]['lineWidth'] = $keyBorderLTRB['lineWidth'];
 
             if (isset($keyBorderLTRB['cssBorderStyle'])) {
-                $sideBorder = $brdr[$bsk] ?? null;
-                $sideStyle = \is_array($sideBorder) ? $sideBorder : [];
-                $brdr[$bsk] = $this->applyCSSBorderStyleKeyword($sideStyle, $keyBorderLTRB['cssBorderStyle']);
+                $brdr[$bsk] = $this->applyCSSBorderStyleKeyword($brdr[$bsk], $keyBorderLTRB['cssBorderStyle']);
             }
 
-            if (isset($keyBorderLTRB['lineColor'])) {
-                $brdr[$bsk]['lineColor'] = $keyBorderLTRB['lineColor'];
-            }
+            $brdr[$bsk]['lineColor'] = $keyBorderLTRB['lineColor'];
         }
     }
 
@@ -676,12 +678,34 @@ trait StyleBox
             if (\is_array($parentNode)) {
                 $dom[$key]['border'] = $parentNode['border'];
             }
-        } elseif ($this->htmlDOMBorderStyles !== null) {
-            $this->htmlDOMBorderStyles[$border] ??= $this->getCSSBorderStyle($border);
-            $dom[$key]['border']['LTRB'] = $this->htmlDOMBorderStyles[$border];
         } else {
-            $dom[$key]['border']['LTRB'] = $this->getCSSBorderStyle($border);
+            $dom[$key]['border']['LTRB'] = $this->getHTMLBorderStyle($border, $this->getHTMLBorderCurrentColor(
+                $dom,
+                $key,
+            ));
         }
+    }
+
+    /**
+     * Return the border style of a CSS border shorthand value, cached per DOM build.
+     *
+     * @param string $border Trimmed border shorthand value.
+     * @param string $color Current text color.
+     *
+     * @return BorderStyle
+     *
+     * @throws PdfException
+     */
+    protected function getHTMLBorderStyle(string $border, string $color): array
+    {
+        if ($this->htmlDOMBorderStyles === null) {
+            return $this->getCSSBorderStyle($border, $color);
+        }
+
+        $ckey = $color . "\n" . $border;
+        $this->htmlDOMBorderStyles[$ckey] ??= $this->getCSSBorderStyle($border, $color);
+
+        return $this->htmlDOMBorderStyles[$ckey];
     }
 
     /**
@@ -704,18 +728,49 @@ trait StyleBox
     }
 
     /**
-     * Get default border style map for all sides.
+     * Get the border style map of all sides with the CSS initial values: style none,
+     * medium width and the current color.
+     *
+     * @param string $currentColor Current text color.
      *
      * @return array<string, BorderStyle>
+     *
+     * @throws PdfException
      */
-    protected function getHTMLDefaultBorderSides(): array
+    protected function getHTMLDefaultBorderSides(string $currentColor): array
     {
+        $side = $this->getCSSDefaultBorderStyle();
+        $side['lineWidth'] = $this->getCSSBorderWidth('medium');
+        $side['lineColor'] = $currentColor;
+        $side['cssBorderStyle'] = 'none';
+
         return [
-            'L' => $this->getCSSDefaultBorderStyle(),
-            'R' => $this->getCSSDefaultBorderStyle(),
-            'T' => $this->getCSSDefaultBorderStyle(),
-            'B' => $this->getCSSDefaultBorderStyle(),
+            'L' => $side,
+            'R' => $side,
+            'T' => $side,
+            'B' => $side,
         ];
+    }
+
+    /**
+     * Returns the current color of an element for its borders: the color attribute,
+     * else the computed text color, else black.
+     *
+     * @param array<int, THTMLDOMNode> $dom
+     */
+    protected function getHTMLBorderCurrentColor(array &$dom, int $key): string
+    {
+        $attr = $dom[$key]['attribute']['color'] ?? '';
+        if (\is_string($attr) && $attr !== '') {
+            $color = $this->getCSSColor($attr);
+            if ($color !== '') {
+                return $color;
+            }
+        }
+
+        $fgcolor = $dom[$key]['fgcolor'] ?? '';
+
+        return $fgcolor !== '' ? $fgcolor : 'black';
     }
 
     /**
@@ -726,7 +781,7 @@ trait StyleBox
     protected function expandHTMLBorderQuadValues(string $value): array
     {
         $tokens = \preg_split('/[\t\n\x0B\f\r ]+/', \trim($value));
-        if ($tokens === false || $tokens === []) {
+        if ($tokens === false) {
             return [];
         }
 
@@ -808,11 +863,13 @@ trait StyleBox
             }
         } else {
             $colors = $this->expandHTMLBorderQuadValues($borderColor);
-            if ($colors !== []) {
-                $brdr['L']['lineColor'] = $this->getCSSColor($colors['L']);
-                $brdr['R']['lineColor'] = $this->getCSSColor($colors['R']);
-                $brdr['T']['lineColor'] = $this->getCSSColor($colors['T']);
-                $brdr['B']['lineColor'] = $this->getCSSColor($colors['B']);
+            $current = $this->getHTMLBorderCurrentColor($dom, $key);
+            foreach ($colors as $bkey => $color) {
+                $brdr[$bkey]['lineColor'] = $this->getCSSBorderColor(
+                    $color,
+                    $current,
+                    $brdr[$bkey]['lineColor'] ?? $current,
+                );
             }
         }
     }
@@ -1027,7 +1084,7 @@ trait StyleBox
                 $brdr[$bsk] = $parentSideBorder;
             }
         } else {
-            $brdr[$bsk] = $this->getCSSBorderStyle($sideBorder);
+            $brdr[$bsk] = $this->getHTMLBorderStyle($sideBorder, $this->getHTMLBorderCurrentColor($dom, $key));
         }
     }
 
@@ -1085,7 +1142,12 @@ trait StyleBox
                 $brdr[$bsk]['lineColor'] = $parentLTRB['lineColor'];
             }
         } else {
-            $brdr[$bsk]['lineColor'] = $this->getCSSColor($sideColor);
+            $current = $this->getHTMLBorderCurrentColor($dom, $key);
+            $brdr[$bsk]['lineColor'] = $this->getCSSBorderColor(
+                $sideColor,
+                $current,
+                $brdr[$bsk]['lineColor'] ?? $current,
+            );
         }
     }
 
@@ -1167,11 +1229,12 @@ trait StyleBox
     }
 
     /**
-     * Commit a border side when renderable.
+     * Commit a border side when renderable or hidden.
      *
-     * A side explicitly declared non-renderable (e.g. border-width:0 or
-     * border-left:none) is also committed when a border shorthand exists, so it
-     * shadows the renderable LTRB fallback.
+     * A hidden side is kept for the collapsed-border resolution. A side explicitly
+     * declared non-renderable (e.g. border-width:0 or border-left:none) is also
+     * committed when a border shorthand exists, so it shadows the renderable LTRB
+     * fallback.
      *
      * @param array<int, THTMLDOMNode> $dom
      * @param array<string, BorderStyleOpt> $brdr
@@ -1188,7 +1251,11 @@ trait StyleBox
         }
 
         $borderStyle = $brdr[$bsk] ?? $this->getCSSDefaultBorderStyle();
-        if (!$this->isHTMLRenderableBorderStyle($borderStyle) && (!$declared || !isset($dom[$key]['border']['LTRB']))) {
+        if (
+            !$this->isHTMLRenderableBorderStyle($borderStyle)
+            && ($borderStyle['cssBorderStyle'] ?? '') !== 'hidden'
+            && (!$declared || !isset($dom[$key]['border']['LTRB']))
+        ) {
             return;
         }
 
@@ -1815,17 +1882,53 @@ trait StyleBox
      *
      * This parser keeps semicolons and colons inside quoted strings and
      * parenthesized expressions (for example `url(data:image/...;base64,...)`).
+     * Maps are cached by list (see storeHTMLStyleDeclarationMap()).
      *
      * @return array<string, string>
      */
     protected function parseHTMLStyleDeclarationMap(string $style): array
     {
+        $cached = $this->htmlStyleDeclarationCache[$style] ?? null;
+        if ($cached !== null) {
+            return $cached;
+        }
+
         $out = [];
         foreach ($this->splitCSSDeclarations($style) as $decl) {
             $this->addHTMLStyleDeclaration($out, $decl);
         }
 
+        $this->storeHTMLStyleDeclarationMap($style, $out);
+
         return $out;
+    }
+
+    /**
+     * Store the property map of a declaration list. Lists longer than
+     * HTML_STYLE_DECLARATION_CACHE_MAX_LENGTH are not stored; the cache is emptied before
+     * it exceeds HTML_STYLE_DECLARATION_CACHE_SIZE entries or
+     * HTML_STYLE_DECLARATION_CACHE_BYTES list bytes.
+     *
+     * @param string $style CSS declaration list.
+     * @param array<string, string> $map Property map.
+     */
+    protected function storeHTMLStyleDeclarationMap(string $style, array $map): void
+    {
+        $size = \strlen($style);
+        if ($size > self::HTML_STYLE_DECLARATION_CACHE_MAX_LENGTH) {
+            return;
+        }
+
+        if (
+            \count($this->htmlStyleDeclarationCache) >= self::HTML_STYLE_DECLARATION_CACHE_SIZE
+            || ($this->htmlStyleDeclarationBytes + $size) > self::HTML_STYLE_DECLARATION_CACHE_BYTES
+        ) {
+            $this->htmlStyleDeclarationCache = [];
+            $this->htmlStyleDeclarationBytes = 0;
+        }
+
+        $this->htmlStyleDeclarationCache[$style] = $map;
+        $this->htmlStyleDeclarationBytes += $size;
     }
 
     /**

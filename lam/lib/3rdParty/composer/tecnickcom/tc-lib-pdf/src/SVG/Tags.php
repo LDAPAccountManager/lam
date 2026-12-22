@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace Com\Tecnick\Pdf\SVG;
 
 use Com\Tecnick\Pdf\AsciiPattern;
+use Com\Tecnick\Pdf\Exception as PdfException;
 
 /**
  * Com\Tecnick\Pdf\SVG\Tags
@@ -45,6 +46,7 @@ trait Tags
      *
      * @param \XMLParser $_parser The XML parser calling the handler.
      * @param string $name Name of the element for which this handler is called.
+     * @param int $soid ID of the current SVG object.
      *
      * @return void
      *
@@ -56,16 +58,14 @@ trait Tags
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
-    protected function handleSVGTagEnd(\XMLParser $_parser, string $name): void
+    protected function handleSVGTagEnd(\XMLParser $_parser, string $name, int $soid): void
     {
         $name = $this->removeTagNamespace($name);
 
         $svgobjs = &$this->svgobjs;
-        $soidkey = \array_key_last($svgobjs);
-        if ($soidkey === null || !isset($svgobjs[(int) $soidkey])) {
+        if (!isset($svgobjs[$soid])) {
             return;
         }
-        $soid = (int) $soidkey;
 
         $svgobj = &$this->getSVGObjRef($soid);
 
@@ -413,14 +413,11 @@ trait Tags
         \XMLParser $parser,
         string $name,
         array $attr,
-        int $soid = -1,
+        int $soid,
         bool $clipmode = false,
         array $ctm = self::TMXID, // identity matrix
     ): void {
         $svgobjs = &$this->svgobjs;
-        if ($soid < 0) {
-            $soid = (int) \array_key_last($svgobjs);
-        }
         if (!isset($svgobjs[$soid])) {
             return;
         }
@@ -542,6 +539,12 @@ trait Tags
             return;
         }
 
+        // The children inherit the clipping rule of the clipPath element, not the
+        // one of the element that references it.
+        if (!isset($attr['clip-rule']) || $attr['clip-rule'] === '' || $attr['clip-rule'] === 'inherit') {
+            $attr['clip-rule'] = $svgobj['cliprule'];
+        }
+
         $clipid = (string) $svgobj['clipid'];
         $clipKey = 'CP_' . (string) (\count($svgobj['clippaths'][$clipid] ?? []) + 1);
         $svgobj['clippaths'][$clipid][$clipKey] = [
@@ -569,19 +572,19 @@ trait Tags
      */
     protected function resolveSVGTagStyle(int $soid, array &$attr, int $xmldepth, array $ctm): array
     {
-        // default style
-        $svgstyle = self::DEFSVGSTYLE;
-        if (isset($this->svgobjs[$soid]['styles'][0])) {
-            $svgstyle = \array_merge(self::DEFSVGSTYLE, $this->svgobjs[$soid]['styles'][0]);
+        if (!isset($this->svgobjs[$soid])) {
+            throw new PdfException('Unknown SVG ID: ' . $soid);
         }
+
+        // default style
+        $styles = $this->svgobjs[$soid]['styles'];
+        $svgstyle = \array_merge(self::DEFSVGSTYLE, $styles[0] ?? []);
 
         // Style of the enclosing element: the top of the stack, since only the
         // container tags ('svg', 'g' and the text tags) push their own style.
-        $psid = (int) (\array_key_last($this->svgobjs[$soid]['styles']) ?? 0);
-        $prev_svgstyle = self::DEFSVGSTYLE;
-        if (isset($this->svgobjs[$soid]['styles'][$psid])) {
-            $prev_svgstyle = \array_merge(self::DEFSVGSTYLE, $this->svgobjs[$soid]['styles'][$psid]);
-        }
+        // Every entry of the stack is a normalized style.
+        $psid = (int) (\array_key_last($styles) ?? 0);
+        $prev_svgstyle = $styles[$psid] ?? self::DEFSVGSTYLE;
         $attrval = [];
 
         if (
@@ -613,9 +616,14 @@ trait Tags
         }
 
         // Class constants are read once: in a trait each read is a runtime lookup.
-        $inhProps = self::SVGINHPROP;
+        $inhProps = \array_flip(self::SVGINHPROP);
+        $declmaps = [];
+        foreach ($declblocks as $block) {
+            $declmaps[] = $this->getSVGDeclarationMap($block);
+        }
+
         foreach ($prev_svgstyle as $key => $val) {
-            if (\in_array($key, $inhProps, true)) {
+            if (isset($inhProps[$key])) {
                 // inherit previous value
                 $svgstyle[$key] = $val;
             }
@@ -630,20 +638,10 @@ trait Tags
             // A declaration outranks the presentation attribute for the same
             // property (SVG 1.1 section 6.4).
             $locked = false;
-            foreach ($declblocks as $block) {
-                $attrval = [];
-                $found = AsciiPattern::matchAllFolded(
-                    '/[;\"\t\n\x0B\f\r ]{1}' . \strtolower($key) . '[\t\n\x0B\f\r ]*:[\t\n\x0B\f\r ]*([^;\"]*)/s',
-                    $block,
-                    $attrval,
-                );
-                if ($found === false || $found < 1) {
-                    continue;
-                }
-
+            foreach ($declmaps as $declmap) {
                 // A property declared more than once in one block keeps the last
                 // of its values, unless an earlier one is important.
-                foreach ($attrval[1] ?? [] as $raw) {
+                foreach ($declmap[$key] ?? [] as $raw) {
                     $decl = \trim($raw);
                     $important = AsciiPattern::matchFolded('/![\t\n\x0B\f\r ]*important$/', $decl) === 1;
                     if ($important) {
@@ -671,9 +669,7 @@ trait Tags
 
         $svgstyle['transfmatrix'] = $tmx;
         $this->normalizeSVGStyleArray($svgstyle);
-        $this->normalizeSVGStyleArray($prev_svgstyle);
         /** @var TSVGStyle $svgstyle */
-        /** @var TSVGStyle $prev_svgstyle */
 
         if ($prev_svgstyle['display'] === 'none') {
             // Nothing inside an element that is not rendered is rendered either,
@@ -688,12 +684,51 @@ trait Tags
             $svgstyle['display'] = 'none';
         }
 
-        $visibility = $svgstyle['visibility'];
-        $display = $svgstyle['display'];
-        $this->svgobjs[$soid]['textmode']['invisible'] =
-            $visibility === 'hidden' || $visibility === 'collapse' || $display === 'none';
+        $this->svgobjs[$soid]['textmode']['invisible'] = $this->isSVGStyleInvisible($svgstyle);
 
         return [$svgstyle, $prev_svgstyle, $tmx];
+    }
+
+    /**
+     * Returns true when an element with the given computed style paints nothing.
+     *
+     * @param TSVGStyle $svgstyle Computed SVG style.
+     */
+    protected function isSVGStyleInvisible(array $svgstyle): bool
+    {
+        $visibility = $svgstyle['visibility'];
+        return $visibility === 'hidden' || $visibility === 'collapse' || $svgstyle['display'] === 'none';
+    }
+
+    /**
+     * Returns the values of each property declared in a declaration block, in the order
+     * they are declared, indexed by the property name in lower case. A declaration starts
+     * after a semicolon, a quote or a whitespace and ends at the next semicolon or quote.
+     *
+     * @param string $block Declaration block, prefixed with ';'.
+     *
+     * @return array<string, list<string>>
+     */
+    protected function getSVGDeclarationMap(string $block): array
+    {
+        $matches = [];
+        if (
+            \preg_match_all(
+                '/[;\"\t\n\x0B\f\r ]([A-Za-z-]+)[\t\n\x0B\f\r ]*:[\t\n\x0B\f\r ]*([^;\"]*)/',
+                $block,
+                $matches,
+                \PREG_SET_ORDER,
+            ) < 1
+        ) {
+            return [];
+        }
+
+        $map = [];
+        foreach ($matches as $match) {
+            $map[\strtolower($match[1] ?? '')][] = $match[2] ?? '';
+        }
+
+        return $map;
     }
 
     /**
@@ -726,7 +761,7 @@ trait Tags
     ): string {
         return match ($name) {
             'defs' => $this->setSVGDefsMode($soid, true),
-            'clipPath' => $this->parseSVGTagSTARTclipPath($soid, $tmx, $attr),
+            'clipPath' => $this->parseSVGTagSTARTclipPath($soid, $tmx, $attr, $svgstyle['clip-rule']),
             'svg' => $this->parseSVGTagSTARTsvg($parser, $soid, $attr, $svgstyle, $prev_svgstyle),
             'g' => $this->parseSVGTagSTARTg($parser, $soid, $attr, $svgstyle, $prev_svgstyle),
             'linearGradient' => $this->parseSVGTagSTARTlinearGradient($soid, $attr),
@@ -838,14 +873,14 @@ trait Tags
         // parse viewbox, calculate extra transformation matrix
         if (!isset($attr['viewBox']) || $attr['viewBox'] === '') {
             return $out
-            . $this->parseSVGStyle($parser, $soid, $svgstyle, $prev_svgstyle, $posx, $posy, $width, $height);
+            . $this->parseSVGContainerStyle($parser, $soid, $svgstyle, $prev_svgstyle, $posx, $posy, $width, $height);
         }
         // Parse "min-x min-y width height" on whitespace and commas, keeping
         // decimals and negative origins intact.
         $vbvals = \preg_split('/[\t\n\x0B\f\r ,]+/', \trim($attr['viewBox']), -1, \PREG_SPLIT_NO_EMPTY);
         if (!\is_array($vbvals) || !isset($vbvals[0], $vbvals[1], $vbvals[2], $vbvals[3])) {
             return $out
-            . $this->parseSVGStyle($parser, $soid, $svgstyle, $prev_svgstyle, $posx, $posy, $width, $height);
+            . $this->parseSVGContainerStyle($parser, $soid, $svgstyle, $prev_svgstyle, $posx, $posy, $width, $height);
         }
         $vbx = \floatval($vbvals[0]);
         $vby = \floatval($vbvals[1]);
@@ -855,7 +890,7 @@ trait Tags
             // Degenerate viewBox (zero or non-positive extent): render without
             // the viewBox transform.
             return $out
-            . $this->parseSVGStyle($parser, $soid, $svgstyle, $prev_svgstyle, $posx, $posy, $width, $height);
+            . $this->parseSVGContainerStyle($parser, $soid, $svgstyle, $prev_svgstyle, $posx, $posy, $width, $height);
         }
         // get aspect ratio
         $tmp = [];
@@ -912,7 +947,7 @@ trait Tags
         // is emitted relative to it.
         $newtmx = [$wsr, 0.0, 0.0, $hsr, $wsr * ($asx - $vbx), $hsr * ($asy - $vby)];
         $out .= $this->getOutSVGTransformation($newtmx, $soid);
-        $out .= $this->parseSVGStyle($parser, $soid, $svgstyle, $prev_svgstyle, $posx, $posy, $width, $height);
+        $out .= $this->parseSVGContainerStyle($parser, $soid, $svgstyle, $prev_svgstyle, $posx, $posy, $width, $height);
 
         return $out;
     }
@@ -978,7 +1013,56 @@ trait Tags
         $height = 1.0; // isset($attr['height']) ? $this->svgUnitToUnit($attr['height'], $soid) : 1.0;
         $tmx = $this->graph->getCtmProduct($svgstyle['transfmatrix'], [$width, 0.0, 0.0, $height, $posx, $posy]);
         $out .= $this->getOutSVGTransformation($tmx, $soid);
-        $out .= $this->parseSVGStyle($parser, $soid, $svgstyle, $prev_svgstyle, $posx, $posy, $width, $height);
+        $out .= $this->parseSVGContainerStyle($parser, $soid, $svgstyle, $prev_svgstyle, $posx, $posy, $width, $height);
+
+        return $out;
+    }
+
+    /**
+     * Parse the style of an element that pushed its style on the style stack.
+     * When its clipping region is empty, the element and its subtree are not
+     * rendered.
+     *
+     * @param \XMLParser $parser The XML parser.
+     * @param int $soid ID of the current SVG object.
+     * @param TSVGStyle $svgstyle Current SVG style.
+     * @param TSVGStyle $prev_svgstyle Previous SVG style.
+     * @param float $posx X position.
+     * @param float $posy Y position.
+     * @param float $width Width.
+     * @param float $height Height.
+     *
+     * @return string
+     *
+     * @throws \Com\Tecnick\File\Exception
+     * @throws \Com\Tecnick\Pdf\Exception
+     * @throws \Com\Tecnick\Pdf\Font\Exception
+     * @throws \Com\Tecnick\Pdf\Graph\Exception
+     * @throws \Com\Tecnick\Pdf\Image\Exception
+     */
+    protected function parseSVGContainerStyle(
+        \XMLParser $parser,
+        int $soid,
+        array $svgstyle,
+        array $prev_svgstyle,
+        float $posx,
+        float $posy,
+        float $width,
+        float $height,
+    ): string {
+        $emptyclips = $this->svgemptyclips;
+        $out = $this->parseSVGStyle($parser, $soid, $svgstyle, $prev_svgstyle, $posx, $posy, $width, $height);
+        if ($this->svgemptyclips === $emptyclips || !isset($this->svgobjs[$soid])) {
+            return $out;
+        }
+
+        $svgobj = &$this->getSVGObjRef($soid);
+        $last = \array_key_last($svgobj['styles']);
+        if ($last !== null) {
+            $svgobj['styles'][$last]['display'] = 'none';
+        }
+
+        $svgobj['textmode']['invisible'] = true;
 
         return $out;
     }

@@ -41,8 +41,14 @@ use Com\Tecnick\Unicode\Substitution\Thai as ThaiHandler;
 final class Substitution
 {
     /**
+     * Lowest codepoint of the scripts handled by replaceChars(): the start of the
+     * Devanagari block.
+     */
+    public const MIN_HANDLED = 0x0900;
+
+    /**
      * Applies script-specific character substitutions to the codepoint array.
-     * Empty input is returned unchanged.
+     * Input without a codepoint at or above MIN_HANDLED is returned unchanged.
      *
      * @param array<int, int> $ordarr Array of Unicode codepoints.
      *
@@ -50,8 +56,8 @@ final class Substitution
      */
     public function replaceChars(array $ordarr): array
     {
-        if ($ordarr === []) {
-            return [];
+        if ($ordarr === [] || \max($ordarr) < self::MIN_HANDLED) {
+            return $ordarr;
         }
 
         $scripts = $this->detectScripts($ordarr);
@@ -83,44 +89,28 @@ final class Substitution
      */
     private function detectScripts(array $ordarr): array
     {
-        $scripts = ['thai' => false, 'devanagari' => false, 'hangul' => false];
+        [$thaimin, $thaimax] = ScriptRanges::THAI;
+        [$devamin, $devamax] = ScriptRanges::DEVANAGARI;
+        [$jamomin, $jamomax] = ScriptRanges::HANGUL_JAMO;
+        [$extamin, $extamax] = ScriptRanges::HANGUL_JAMO_EXT_A;
+        [$extbmin, $extbmax] = ScriptRanges::HANGUL_JAMO_EXT_B;
+        $thai = false;
+        $devanagari = false;
+        $hangul = false;
         foreach ($ordarr as $codepoint) {
-            if (!$scripts['thai'] && $this->isInRange($codepoint, ScriptRanges::THAI)) {
-                $scripts['thai'] = true;
+            if ($codepoint < self::MIN_HANDLED) {
+                continue;
             }
 
-            if (!$scripts['devanagari'] && $this->isInRange($codepoint, ScriptRanges::DEVANAGARI)) {
-                $scripts['devanagari'] = true;
-            }
-
-            if (!$scripts['hangul'] && $this->isHangulJamo($codepoint)) {
-                $scripts['hangul'] = true;
-            }
+            $thai = $thai || $codepoint >= $thaimin && $codepoint <= $thaimax;
+            $devanagari = $devanagari || $codepoint >= $devamin && $codepoint <= $devamax;
+            $hangul =
+                $hangul
+                || $codepoint >= $jamomin && $codepoint <= $jamomax
+                || $codepoint >= $extamin && $codepoint <= $extamax
+                || $codepoint >= $extbmin && $codepoint <= $extbmax;
         }
 
-        return $scripts;
-    }
-
-    /**
-     * Returns true when $codepoint is in any of the three Hangul Jamo ranges.
-     */
-    private function isHangulJamo(int $codepoint): bool
-    {
-        return (
-            $this->isInRange($codepoint, ScriptRanges::HANGUL_JAMO)
-            || $this->isInRange($codepoint, ScriptRanges::HANGUL_JAMO_EXT_A)
-            || $this->isInRange($codepoint, ScriptRanges::HANGUL_JAMO_EXT_B)
-        );
-    }
-
-    /**
-     * Returns true when $codepoint falls within $range[0]..$range[1] inclusive.
-     *
-     * @param int             $codepoint
-     * @param array{int, int} $range
-     */
-    private function isInRange(int $codepoint, array $range): bool
-    {
-        return $codepoint >= $range[0] && $codepoint <= $range[1];
+        return ['thai' => $thai, 'devanagari' => $devanagari, 'hangul' => $hangul];
     }
 }

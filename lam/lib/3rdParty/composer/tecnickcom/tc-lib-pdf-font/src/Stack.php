@@ -17,8 +17,8 @@ declare(strict_types=1);
 
 namespace Com\Tecnick\Pdf\Font;
 
+use Com\Tecnick\File\File as ObjFile;
 use Com\Tecnick\Pdf\Font\Exception as FontException;
-use Com\Tecnick\Unicode\Data\BidiClass;
 use Com\Tecnick\Unicode\Data\Type as UnicodeType;
 
 /**
@@ -68,6 +68,8 @@ use Com\Tecnick\Unicode\Data\Type as UnicodeType;
  *
  * The 'ascent', 'descent' and 'height' members measure the line box of the text and are not
  * the '/Ascent' and '/Descent' of the font descriptor. See getFontMetric().
+ * The 'cbbox', 'cbboxu' and 'gw' members are empty: getCharBBox() and the width methods
+ * scale the glyph they read.
  *
  * @phpstan-type TFontMetric array{
  *     'ascent': float,
@@ -157,6 +159,42 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
     protected array $metric = [];
 
     /**
+     * Glyph metrics read from the font programs, indexed by font directory and file name.
+     *
+     * A program whose metrics cannot be read is stored as null.
+     *
+     * @var array<string, GlyphMetrics|null>
+     */
+    protected array $glyphMetrics = [];
+
+    /**
+     * Metric of the current stack item, or null when it has to be read again.
+     *
+     * @var ?TFontMetric
+     */
+    protected ?array $curmetric = null;
+
+    /**
+     * Two-byte character code of each codepoint shown alone, indexed by font key and
+     * codepoint (see ordArrToGidStr()).
+     *
+     * @var array<string, array<int, string>>
+     */
+    protected array $gidcode = [];
+
+    /**
+     * Font keys of each font family string (see getNormalizedFontKeys()).
+     *
+     * @var array<string, array<string>>
+     */
+    protected array $fontkeys = [];
+
+    /**
+     * Number of entries of $fontkeys.
+     */
+    protected const FONT_KEYS_CACHE_SIZE = 64;
+
+    /**
      * Insert a font into the stack
      *
      * The definition file (and the font file itself when embedding) must be present either in the current directory
@@ -232,7 +270,8 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
             'stretching' => $stretching,
         ];
 
-        return $this->getFontMetric($this->index);
+        $this->curmetric = $this->getFontMetric($this->index);
+        return $this->curmetric;
     }
 
     /**
@@ -244,7 +283,7 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
      */
     public function getCurrentFont(): array
     {
-        return $this->getFontMetric($this->index);
+        return $this->curmetric ??= $this->getFontMetric($this->index);
     }
 
     /**
@@ -298,7 +337,8 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
                 'stretching' => $stretching,
             ];
 
-            return $this->getFontMetric($this->index);
+            $this->curmetric = $this->getFontMetric($this->index);
+            return $this->curmetric;
         }
 
         $data = $this->getFont($curfont['key']);
@@ -391,7 +431,7 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
      */
     public function getOutCurrentFont(): string
     {
-        return $this->getFontMetric($this->index)['out'];
+        return $this->getCurrentFont()['out'];
     }
 
     /**
@@ -424,6 +464,148 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
     public function isCurrentGidEncoded(): bool
     {
         return $this->getFont($this->getCurrentStackItem()['key'])['gidenc'];
+    }
+
+    /**
+     * Returns the glyph metrics read from the program of a font.
+     *
+     * Each program file is read once, also when its metrics cannot be read.
+     *
+     * @param string $key The font key
+     *
+     * @throws FontException if the font is not loaded, has no program file, or the metrics
+     *                       of its program cannot be read
+     */
+    protected function getGlyphMetrics(string $key): GlyphMetrics
+    {
+        $font = $this->getFont($key);
+        if ($font['file'] === '') {
+            throw new FontException('The font ' . $key . ' has no font program to read the glyph metrics from');
+        }
+
+        $cachekey = $font['dir'] . '|' . $font['file'];
+        if (!\array_key_exists($cachekey, $this->glyphMetrics)) {
+            $metrics = null;
+            $file = FontPaths::findFontFile($font['dir'], $font['file']);
+            if ($file !== '') {
+                $fileHelper = $this->fileHelper ?? new ObjFile(allowedPaths: FontPaths::buildAllowedPaths());
+                $metrics = GlyphMetrics::readFile(
+                    FontPaths::getFileHelper($fileHelper, $file) ?? $fileHelper,
+                    $file,
+                    \str_ends_with($font['file'], '.z'),
+                    $font['length1'] + $font['length2'],
+                );
+            }
+
+            $this->glyphMetrics[$cachekey] = $metrics;
+        }
+
+        $metrics = $this->glyphMetrics[$cachekey];
+        if ($metrics === null) {
+            throw new FontException('Unable to read the glyph metrics of the font program ' . $font['file']);
+        }
+
+        // a definition without a glyph count takes it from the program read here
+        $this->glyphCounts[$cachekey] ??= $metrics->getNumGlyphs();
+        return $metrics;
+    }
+
+    /**
+     * Record a glyph of the current font by glyph index, with the text it extracts as, and
+     * return the character code that shows it.
+     *
+     * The glyph width written in the font dictionary is read from the font program. Each
+     * text of a glyph gets its own code (see Buffer::addUsedGlyph()). Glyph 0 (.notdef) is
+     * not recorded and is shown with code 0, as ordArrToGidStr() does.
+     *
+     * @param int             $gid  Glyph index, in the 0..getCurrentGlyphCount()-1 range.
+     * @param array<int, int> $text Unicode codepoints the glyph extracts as, or none.
+     *
+     * @return int The character code.
+     *
+     * @throws FontException if the current font is not GID encoded, its program cannot be
+     *                       read, or the glyph index is out of range
+     */
+    public function addCurrentGlyph(int $gid, array $text): int
+    {
+        $key = $this->getCurrentStackItem()['key'];
+        if (!$this->getFont($key)['gidenc']) {
+            throw new FontException('The font ' . $key . ' does not encode its text as glyph indices');
+        }
+
+        $width = $this->getCurrentGlyphWidth($gid);
+        if ($gid === 0) {
+            return 0;
+        }
+
+        $this->font[$key]['gw'][$gid] = $width;
+        return $this->recordUsedGlyph($key, $gid, \array_values($text));
+    }
+
+    /**
+     * Returns the codepoints a recorded character code of the current font extracts as.
+     *
+     * @param int $code Character code returned by addCurrentGlyph() or ordArrToGidStr(); code 0
+     *                  (.notdef) is never recorded.
+     *
+     * @return array<int, int>
+     *
+     * @throws FontException if the code has not been recorded
+     */
+    public function getCurrentCodeText(int $code): array
+    {
+        $key = $this->getCurrentStackItem()['key'];
+        if (!isset($this->getFont($key)['usedgid'][$code])) {
+            throw new FontException('The character code ' . $code . ' has not been recorded in the font ' . $key);
+        }
+
+        return $this->getUsedCodeText($key, $code);
+    }
+
+    /**
+     * Returns the number of glyphs of the current font, read from its program.
+     *
+     * @throws FontException if the program of the current font cannot be read
+     */
+    public function getCurrentGlyphCount(): int
+    {
+        $key = $this->getCurrentStackItem()['key'];
+        $num = $this->getGlyphMetrics($key)->getNumGlyphs();
+        $base = $this->getAliasBase($key);
+
+        // a glyph index cannot reach the alias codes, which start at the recorded glyph count
+        return $base > 0 ? \min($base, $num) : $num;
+    }
+
+    /**
+     * Returns the units per em of the program of the current font.
+     *
+     * @throws FontException if the program of the current font cannot be read
+     */
+    public function getCurrentUnitsPerEm(): int
+    {
+        return $this->getGlyphMetrics($this->getCurrentStackItem()['key'])->getUnitsPerEm();
+    }
+
+    /**
+     * Returns the advance width of a glyph of the current font, in 1000 units per em, as
+     * written in the font dictionary.
+     *
+     * @param int $gid Glyph index, in the 0..getCurrentGlyphCount()-1 range.
+     *
+     * @throws FontException if the program of the current font cannot be read or the glyph
+     *                       index is out of range
+     */
+    public function getCurrentGlyphWidth(int $gid): int
+    {
+        $num = $this->getCurrentGlyphCount();
+        if ($gid < 0 || $gid >= $num) {
+            throw new FontException(
+                'The glyph index ' . $gid . ' is outside the 0..' . ($num - 1) . ' range of the current font',
+            );
+        }
+
+        return $this->getGlyphMetrics($this->getCurrentStackItem()['key'])->getAdvance($gid);
     }
 
     /**
@@ -527,7 +709,8 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
      * text (see Buffer::addUsedGlyph()). A base character followed by a variation selector
      * the font maps is shown with the glyph of the sequence; a variation selector shows no
      * glyph of its own. Every glyph is recorded on the font, and its base codepoint is
-     * added to the subset.
+     * added to the subset. The code of a codepoint shown alone is kept per font after the
+     * first record, as later records return the same code.
      *
      * @param array<int, int> $uniarr Array of character codepoints.
      *
@@ -536,21 +719,31 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
     public function ordArrToGidStr(array $uniarr): string
     {
         $fkey = $this->getCurrentStackItem()['key'];
-        $font = $this->getFont($fkey);
-        $subset = $font['subset'];
+        // the entry is taken out while it is filled, so it is not copied on the first write
+        $codes = $this->gidcode[$fkey] ?? [];
+        unset($this->gidcode[$fkey]);
+        $font = null;
         $uniarr = \array_values($uniarr);
         $num = \count($uniarr);
         $str = '';
         for ($idx = 0; $idx < $num; ++$idx) {
             $ord = $uniarr[$idx];
-            if (self::isVariationSelector($ord)) {
+            $next = $uniarr[$idx + 1] ?? -1;
+            // U+180B is the lowest variation selector
+            $nextsel = $next >= 0x180B && self::isVariationSelector($next);
+            if (!$nextsel && isset($codes[$ord])) {
+                $str .= $codes[$ord];
                 continue;
             }
 
+            if ($ord >= 0x180B && self::isVariationSelector($ord)) {
+                continue;
+            }
+
+            $font ??= $this->getFont($fkey);
             $gid = $this->getFontGidForOrd($font, $ord);
             $text = [$ord];
-            $next = $uniarr[$idx + 1] ?? -1;
-            $vgid = self::isVariationSelector($next) ? $this->getFontVariationGid($font, $ord, $next) : 0;
+            $vgid = $nextsel ? $this->getFontVariationGid($font, $ord, $next) : 0;
             if ($vgid > 0) {
                 $gid = $vgid;
                 $text[] = $next;
@@ -559,14 +752,20 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
             $code = $gid;
             if ($gid !== 0) {
                 $code = $this->addUsedGlyph($fkey, $gid, $text);
-                if ($subset) {
+                if ($font['subset']) {
                     $this->addSubsetChar($fkey, $ord);
                 }
             }
 
-            $str .= \chr($code >> 8) . \chr($code & 0xFF);
+            $chr = \chr($code >> 8) . \chr($code & 0xFF);
+            if ($vgid === 0) {
+                $codes[$ord] = $chr;
+            }
+
+            $str .= $chr;
         }
 
+        $this->gidcode[$fkey] = $codes;
         return $str;
     }
 
@@ -583,9 +782,10 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
             throw new FontException('The font stack is empty');
         }
 
-        $font = $this->getFontMetric($this->index);
+        $font = $this->getCurrentFont();
         \array_pop($this->stack);
         --$this->index;
+        $this->curmetric = null;
         return $font;
     }
 
@@ -605,7 +805,7 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
      */
     public function replaceMissingChars(array $uniarr, array $subs = []): array
     {
-        $font = $this->getFontMetric($this->index);
+        $font = $this->getCurrentFont();
         foreach ($uniarr as $pos => $uni) {
             if (isset($font['cwu'][$uni]) || isset($font['cw'][$uni])) {
                 continue;
@@ -640,7 +840,7 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
      */
     public function isCharDefined(int $ord): bool
     {
-        $font = $this->getFontMetric($this->index);
+        $font = $this->getCurrentFont();
         // on a byte encoded font a glyph outside Latin-1 is only listed in the
         // codepoint-keyed map
         return isset($font['cwu'][$ord]) || isset($font['cw'][$ord]) || self::isVariationSelector($ord);
@@ -661,7 +861,7 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
             return 0;
         }
 
-        $font = $this->getFontMetric($this->index);
+        $font = $this->getCurrentFont();
         if (isset($font['cwu'][$ord])) {
             return $font['cwu'][$ord];
         }
@@ -696,7 +896,7 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
     public function getOrdArrCharWidths(array $uniarr): array
     {
         $uniarr = \array_values($uniarr);
-        $metric = $this->getFontMetric($this->index);
+        $metric = $this->getCurrentFont();
         $font = $this->getFont($metric['key']);
         $widths = [];
         foreach ($uniarr as $idx => $ord) {
@@ -726,8 +926,8 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
 
         if (self::isVariationSelector($next)) {
             $gid = $this->getFontVariationGid($font, $ord, $next);
-            if (isset($metric['gw'][$gid])) {
-                return $metric['gw'][$gid];
+            if (isset($font['gw'][$gid])) {
+                return (float) $font['gw'][$gid] * ($metric['cratio'] * $metric['stretching']);
             }
         }
 
@@ -752,11 +952,13 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
         $totwidth = 0; // total string width
         $totspacewidth = 0; // total space width
         $words = 0; // total number of words
-        $curfont = $this->getFontMetric($this->index);
+        $curfont = $this->getCurrentFont();
         $fact = $curfont['spacing'] * $curfont['stretching'];
         $fkey = $curfont['key'];
         $font = $this->getFont($fkey);
         $subset = $font['subset'];
+        $subsetchars = $font['subsetchars'];
+        $newchars = [];
         $hasSequences = $font['uvs'] !== [];
         $sentinel = \count($uniarr); // position of the appended terminator
         $uniarr[] = 8203; // append a ZWSP to ensure that the last word is processed
@@ -768,11 +970,12 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
             // U+180B is the lowest variation selector
             $isSelector = $ord >= 0x180B && self::isVariationSelector($ord);
             // the terminator is internal and must not enter the subset of the font
-            if ($subset && $idx !== $sentinel && !$isSelector) {
-                $this->addSubsetChar($fkey, $ord);
+            if ($subset && $idx !== $sentinel && !$isSelector && !isset($subsetchars[$ord])) {
+                $newchars[$ord] = true;
             }
 
-            $bidiClass = UnicodeType::getBidiClass($ord);
+            // every codepoint of class B, S, WS or BN is listed in UNI
+            $septype = UnicodeType::UNI[$ord] ?? '';
             if ($hasSequences || $isSelector) {
                 $chrwidth = $this->getSequenceCharWidth($curfont, $font, $ord, $uniarr[$idx + 1] ?? -1);
             } elseif (isset(self::ZERO_WIDTH[$ord])) {
@@ -781,18 +984,13 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
                 $chrwidth = $curfont['cwu'][$ord] ?? $curfont['cw'][$ord] ?? $curfont['dw'];
             }
             // Split on paragraph/segment separators (B, S), whitespace (WS) and boundary neutrals (BN).
-            if (
-                $bidiClass === BidiClass::B
-                || $bidiClass === BidiClass::S
-                || $bidiClass === BidiClass::WS
-                || $bidiClass === BidiClass::BN
-            ) {
+            if ($septype === 'WS' || $septype === 'B' || $septype === 'S' || $septype === 'BN') {
                 $currenttotwidth = $totwidth + ($fact * \max(0, $idx - $selectors - 1));
                 $split[$words] = [
                     'pos' => $idx,
                     'ord' => $ord,
                     'spaces' => $spaces,
-                    'septype' => $bidiClass->value,
+                    'septype' => $septype,
                     // width accumulated since the previous split point
                     'wordwidth' => $currenttotwidth - $prevtotwidth,
                     'totwidth' => $currenttotwidth,
@@ -800,7 +998,7 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
                 ];
                 $prevtotwidth = $currenttotwidth;
                 $words++;
-                if ($bidiClass === BidiClass::WS) {
+                if ($septype === 'WS') {
                     ++$spaces;
                     $totspacewidth += $chrwidth;
                 }
@@ -812,6 +1010,12 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
         }
         $totwidth += $fact * \max(0, $chars - $selectors - 1);
         $totspacewidth += $fact * \max(0, $spaces - 1);
+        if ($newchars !== []) {
+            // the local copies are released first, so the subset map is extended in place
+            unset($font, $subsetchars);
+            $this->font[$fkey]['subsetchars'] += $newchars;
+        }
+
         return [
             'chars' => $chars,
             'spaces' => $spaces,
@@ -833,10 +1037,28 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
      */
     public function getCharBBox(int $ord): array
     {
-        $font = $this->getFontMetric($this->index);
+        $metric = $this->getCurrentFont();
+        $data = $this->getFont($metric['key']);
         // on a byte encoded font a glyph outside Latin-1 is only listed in the
-        // codepoint-keyed map
-        return $font['cbboxu'][$ord] ?? $font['cbbox'][$ord] ?? [0.0, 0.0, 0.0, 0.0]; // glyph without outline
+        // codepoint-keyed map; an entry without four values is skipped
+        $box = $data['cbboxu'][$ord] ?? null;
+        if ($box === null || \count($box) !== 4) {
+            $box = $data['cbbox'][$ord] ?? null;
+        }
+
+        if ($box === null || \count($box) !== 4) {
+            return [0.0, 0.0, 0.0, 0.0]; // glyph without outline
+        }
+
+        $cratio = $metric['cratio'];
+        $wratio = $cratio * $metric['stretching'];
+        $box = \array_values($box);
+        return [
+            0 => (float) $box[0] * $wratio,
+            1 => (float) $box[1] * $cratio,
+            2 => (float) $box[2] * $wratio,
+            3 => (float) $box[3] * $cratio,
+        ];
     }
 
     /**
@@ -853,7 +1075,7 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
     {
         if ($this->isCharDefined($newchar)) {
             // add the new char on the subset list
-            $this->addSubsetChar($this->getFontMetric($this->index)['key'], $newchar);
+            $this->addSubsetChar($this->getCurrentFont()['key'], $newchar);
             // return the new character
             return $newchar;
         }
@@ -912,14 +1134,6 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
             $cwu[(int) $codepoint] = (float) $width * $wratio;
         }
 
-        $gw = [];
-        foreach ($data['gw'] as $gid => $width) {
-            $gw[(int) $gid] = (float) $width * $wratio;
-        }
-
-        $cbbox = $this->scaleBBoxMap($data['cbbox'], $wratio, $cratio);
-        $cbboxu = $this->scaleBBoxMap($data['cbboxu'], $wratio, $cratio);
-
         $ascent = (float) $desc['Ascent'];
         $descent = (float) $desc['Descent'];
         $avgwidth = (float) $desc['AvgWidth'];
@@ -949,8 +1163,8 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
             'ascent' => $ascent * $cratio,
             'avgwidth' => $avgwidth * $cratio * $fontstretching,
             'capheight' => $capheight * $cratio,
-            'cbbox' => $cbbox,
-            'cbboxu' => $cbboxu,
+            'cbbox' => [],
+            'cbboxu' => [],
             'cratio' => $cratio,
             'cw' => $cw,
             'cwu' => $cwu,
@@ -963,7 +1177,7 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
                 2 => (\is_numeric($tbox[2]) ? (float) $tbox[2] : 0.0) * $wratio, // right
                 3 => (\is_numeric($tbox[3]) ? (float) $tbox[3] : 0.0) * $cratio, // top
             ],
-            'gw' => $gw,
+            'gw' => [],
             'height' => ($ascent - $descent) * $cratio,
             'idx' => $idx,
             'key' => $fontkey,
@@ -999,35 +1213,6 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
         foreach (\array_slice(\array_keys($this->metric), 0, $excess) as $oldest) {
             unset($this->metric[$oldest]);
         }
-    }
-
-    /**
-     * Scale a map of glyph bounding boxes to internal units.
-     *
-     * @param array<int, array<int, int>> $map     Bounding boxes indexed by character code.
-     * @param float                       $wratio  Horizontal ratio.
-     * @param float                       $cratio  Vertical ratio.
-     *
-     * @return array<int, TBBox>
-     */
-    protected function scaleBBoxMap(array $map, float $wratio, float $cratio): array
-    {
-        $scaled = [];
-        foreach ($map as $cid => $val) {
-            if (\count($val) !== 4) {
-                continue;
-            }
-
-            $bbox = \array_values($val);
-            $scaled[(int) $cid] = [
-                0 => (float) $bbox[0] * $wratio,
-                1 => (float) $bbox[1] * $cratio,
-                2 => (float) $bbox[2] * $wratio,
-                3 => (float) $bbox[3] * $cratio,
-            ];
-        }
-
-        return $scaled;
     }
 
     /**
@@ -1141,10 +1326,33 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
      */
     protected function getNormalizedFontKeys(string $fontfamily): array
     {
+        if (isset($this->fontkeys[$fontfamily])) {
+            return $this->fontkeys[$fontfamily];
+        }
+
         if ($fontfamily === '') {
             throw new FontException('Empty font family name');
         }
 
+        if (\count($this->fontkeys) >= self::FONT_KEYS_CACHE_SIZE) {
+            $this->fontkeys = [];
+        }
+
+        $this->fontkeys[$fontfamily] = $this->buildFontKeys($fontfamily);
+        return $this->fontkeys[$fontfamily];
+    }
+
+    /**
+     * Returns the font keys of a comma-separated list of font family names.
+     *
+     * @param string $fontfamily Comma-separated font family names.
+     *
+     * @return array<string>
+     *
+     * @throws FontException
+     */
+    protected function buildFontKeys(string $fontfamily): array
+    {
         $keys = [];
         // remove spaces and symbols
         $filtered = \preg_replace('/[^a-z0-9_\,]/', '', \strtolower($fontfamily));

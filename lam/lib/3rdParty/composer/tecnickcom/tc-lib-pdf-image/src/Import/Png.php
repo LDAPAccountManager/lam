@@ -363,11 +363,9 @@ class Png implements ImageImportInterface
         $data['trns'] = $this->getTrnsValues($data, $trns);
 
         // a palette entry that is neither opaque nor fully transparent cannot
-        // be expressed as a /Mask range, so the image is re-encoded and split
-        // into a plain image and a soft mask
-        if ($data['colspace'] === 'Indexed' && $this->hasPartialAlpha($data['trns'])) {
-            $data['recode'] = true;
-        }
+        // be expressed as a /Mask range, so the image is split into a plain
+        // image and a soft mask
+        $data['splitalpha'] = $data['colspace'] === 'Indexed' && $this->hasPartialAlpha($data['trns']);
 
         return $data;
     }

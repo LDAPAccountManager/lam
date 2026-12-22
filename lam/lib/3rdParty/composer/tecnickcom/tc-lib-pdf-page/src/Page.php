@@ -523,7 +523,7 @@ class Page extends \Com\Tecnick\Pdf\Page\Region
             return;
         }
 
-        $contentMark = $this->page[$pid]['content_mark'] ?? [0];
+        $contentMark = $this->page[$pid]['content_mark'] ?? [];
 
         $mark = (int) (\array_pop($contentMark) ?? 0);
         if ($contentMark === []) {

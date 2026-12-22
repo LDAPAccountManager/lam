@@ -125,17 +125,10 @@ trait TextPath
         }
 
         if ($defName === 'polyline' || $defName === 'polygon') {
-            $attrPoints = $defAttr['points'] ?? '';
-            $points = \preg_split('/[\,\t\n\x0B\f\r ]+/s', \trim($attrPoints), -1, \PREG_SPLIT_NO_EMPTY);
-            if (!\is_array($points) || \count($points) < 4) {
-                return null;
-            }
+            $pset = $this->getSVGPointList($defAttr['points'] ?? '', $soid);
             $ptlist = [];
-            for ($idx = 0; ($idx + 1) < \count($points); $idx += 2) {
-                $ptlist[] = [
-                    $this->svgUnitToUnit($points[$idx] ?? '0', $soid),
-                    $this->svgUnitToUnit($points[$idx + 1] ?? '0', $soid),
-                ];
+            for ($idx = 0; ($idx + 1) < \count($pset); $idx += 2) {
+                $ptlist[] = [$pset[$idx] ?? 0.0, $pset[$idx + 1] ?? 0.0];
             }
             if ($defName === 'polygon') {
                 $firstPoint = $ptlist[0] ?? [0.0, 0.0];
@@ -163,9 +156,21 @@ trait TextPath
      */
     protected function getTextPathPointsFromPathData(int $soid, string $pathData): ?array
     {
-        $tokenMatch = [];
-        \preg_match_all('/[MmLlHhVvCcSsQqTtAaZz]|-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/', $pathData, $tokenMatch);
-        $tokens = \array_values($tokenMatch[0] ?? []);
+        // the commands and their parameters are split as for drawing the path
+        $paths = [];
+        \preg_match_all(self::SVGPATHCMDREGEX, $pathData, $paths, PREG_SET_ORDER);
+        $tokens = [];
+        foreach ($paths as $path) {
+            if (!isset($path[1], $path[2])) {
+                continue;
+            }
+
+            $tokens[] = $path[1];
+            foreach ($this->getSVGPathParams($path[1], $path[2]) as $param) {
+                $tokens[] = $param;
+            }
+        }
+
         if ($tokens === []) {
             return null;
         }

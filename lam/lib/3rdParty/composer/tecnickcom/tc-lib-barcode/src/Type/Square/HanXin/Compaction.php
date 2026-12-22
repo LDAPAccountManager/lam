@@ -261,6 +261,7 @@ abstract class Compaction
         $modes = $this->getRunModes($runs);
         $segments = [];
         $open = -1;
+        /** @var list<array{int, string}> $current */
         $current = [];
         foreach ($runs as $idx => $run) {
             $mode = $modes[$idx] ?? self::UNIT_BYTE;
@@ -295,6 +296,7 @@ abstract class Compaction
     {
         $runs = [];
         $open = -1;
+        /** @var list<array{int, string}> $current */
         $current = [];
         foreach ($units as $unit) {
             $class = $this->getRunClass($unit[0]);

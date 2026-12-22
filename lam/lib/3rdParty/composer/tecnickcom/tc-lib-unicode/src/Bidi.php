@@ -85,6 +85,76 @@ class Bidi
     ];
 
     /**
+     * Codepoints below LOW_LIMIT have no bidi class R, AL or AN and are not explicit
+     * formatting characters.
+     */
+    public const LOW_LIMIT = 0x0590;
+
+    /**
+     * Codepoints of bidi class BN below LOW_LIMIT.
+     *
+     * @var array<int, true>
+     */
+    public const LOW_BN = [
+        0x0000 => true,
+        0x0001 => true,
+        0x0002 => true,
+        0x0003 => true,
+        0x0004 => true,
+        0x0005 => true,
+        0x0006 => true,
+        0x0007 => true,
+        0x0008 => true,
+        0x000E => true,
+        0x000F => true,
+        0x0010 => true,
+        0x0011 => true,
+        0x0012 => true,
+        0x0013 => true,
+        0x0014 => true,
+        0x0015 => true,
+        0x0016 => true,
+        0x0017 => true,
+        0x0018 => true,
+        0x0019 => true,
+        0x001A => true,
+        0x001B => true,
+        0x007F => true,
+        0x0080 => true,
+        0x0081 => true,
+        0x0082 => true,
+        0x0083 => true,
+        0x0084 => true,
+        0x0086 => true,
+        0x0087 => true,
+        0x0088 => true,
+        0x0089 => true,
+        0x008A => true,
+        0x008B => true,
+        0x008C => true,
+        0x008D => true,
+        0x008E => true,
+        0x008F => true,
+        0x0090 => true,
+        0x0091 => true,
+        0x0092 => true,
+        0x0093 => true,
+        0x0094 => true,
+        0x0095 => true,
+        0x0096 => true,
+        0x0097 => true,
+        0x0098 => true,
+        0x0099 => true,
+        0x009A => true,
+        0x009B => true,
+        0x009C => true,
+        0x009D => true,
+        0x009E => true,
+        0x009F => true,
+        0x00AD => true,
+    ];
+
+    /**
      * String to process
      */
     protected string $str = '';
@@ -255,30 +325,76 @@ class Bidi
      */
     protected function scanInput(bool $keepbreaks = false): void
     {
-        foreach ($this->ordarr as $ord) {
+        $this->content |= self::getContentFlags($this->ordarr, $keepbreaks, false);
+    }
+
+    /**
+     * Returns true when the Bidirectional Algorithm leaves the input unchanged: no
+     * forced right-to-left direction, no right-to-left characters, no explicit
+     * formatting characters and no characters that rule X9 removes. The constructor
+     * returns the input with all levels set to 0 in this case.
+     *
+     * @param array<int> $ordarr Array of UTF-8 codepoints.
+     * @param string|TextDirection $forcedir If 'R' forces RTL, if 'L' forces LTR ('' auto), or a TextDirection case.
+     * @param bool $keepbreaks True if the LINE_BREAK_CONTROLS characters are kept.
+     */
+    public static function isLtrIdentity(
+        array $ordarr,
+        string|TextDirection $forcedir = '',
+        bool $keepbreaks = false,
+    ): bool {
+        if (TextDirection::fromLoose($forcedir) === TextDirection::Rtl) {
+            return false;
+        }
+
+        return self::getContentFlags($ordarr, $keepbreaks, true) === 0;
+    }
+
+    /**
+     * Returns the content flags of the codepoints, as a combination of the CONTAINS_*
+     * constants.
+     *
+     * @param array<int> $ordarr Array of UTF-8 codepoints.
+     * @param bool $keepbreaks True if the LINE_BREAK_CONTROLS characters are kept.
+     * @param bool $first True to return at the first flag found.
+     */
+    protected static function getContentFlags(array $ordarr, bool $keepbreaks, bool $first): int
+    {
+        $flags = 0;
+        foreach ($ordarr as $ord) {
+            if ($ord < self::LOW_LIMIT) {
+                if (isset(self::LOW_BN[$ord]) && !($keepbreaks && isset(self::LINE_BREAK_CONTROLS[$ord]))) {
+                    $flags |= self::CONTAINS_REMOVED;
+                    if ($first) {
+                        return $flags;
+                    }
+                }
+
+                continue;
+            }
+
             if (
                 $ord >= UniConstant::LRE && $ord <= UniConstant::RLO
                 || $ord >= UniConstant::LRI && $ord <= UniConstant::PDI
             ) {
-                $this->content |= self::CONTAINS_FORMATTING;
-                continue;
+                $flags |= self::CONTAINS_FORMATTING;
+            } else {
+                $type = UniType::getType($ord);
+                if ($type === 'AL' || $type === 'AN') {
+                    $flags |= self::CONTAINS_ARABIC | self::CONTAINS_RTL;
+                } elseif ($type === 'R') {
+                    $flags |= self::CONTAINS_RTL;
+                } elseif ($type === 'BN' && !($keepbreaks && isset(self::LINE_BREAK_CONTROLS[$ord]))) {
+                    $flags |= self::CONTAINS_REMOVED;
+                }
             }
 
-            $type = UniType::getType($ord);
-            if ($type === 'AL' || $type === 'AN') {
-                $this->content |= self::CONTAINS_ARABIC | self::CONTAINS_RTL;
-                continue;
-            }
-
-            if ($type === 'R') {
-                $this->content |= self::CONTAINS_RTL;
-                continue;
-            }
-
-            if ($type === 'BN' && !($keepbreaks && isset(self::LINE_BREAK_CONTROLS[$ord]))) {
-                $this->content |= self::CONTAINS_REMOVED;
+            if ($first && $flags !== 0) {
+                return $flags;
             }
         }
+
+        return $flags;
     }
 
     /**

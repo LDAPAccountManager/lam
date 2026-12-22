@@ -371,7 +371,7 @@ final class Builder
     private function signatureAlgorithm(OpenSSLAsymmetricKey $publicKey, string $ecdsaOid): array
     {
         $details = \openssl_pkey_get_details($publicKey);
-        $type = $details !== false ? $details['type'] ?? -1 : -1;
+        $type = $details !== false ? $details['type'] : -1;
 
         if ($type === OPENSSL_KEYTYPE_RSA) {
             return [SignatureVerifier::OID_RSA_ENCRYPTION, true];

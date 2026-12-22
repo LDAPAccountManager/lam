@@ -159,7 +159,7 @@ final class SignatureVerifier
     private function checkKeyType(string $algorithm, \OpenSSLAsymmetricKey $publicKey): void
     {
         $details = \openssl_pkey_get_details($publicKey);
-        $type = $details !== false ? $details['type'] ?? -1 : -1;
+        $type = $details !== false ? $details['type'] : -1;
         Certificate::clearOpenSslErrors();
 
         $expected = \str_starts_with($algorithm, '1.2.840.10045.') ? OPENSSL_KEYTYPE_EC : OPENSSL_KEYTYPE_RSA;

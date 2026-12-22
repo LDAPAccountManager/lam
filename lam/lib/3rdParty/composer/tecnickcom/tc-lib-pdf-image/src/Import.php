@@ -19,6 +19,11 @@ namespace Com\Tecnick\Pdf\Image;
 
 use Com\Tecnick\Pdf\Image\Exception as ImageException;
 use Com\Tecnick\Pdf\Image\Import\ImageImportInterface;
+use Com\Tecnick\Pdf\Image\Split\BackendInterface;
+use Com\Tecnick\Pdf\Image\Split\GdBackend;
+use Com\Tecnick\Pdf\Image\Split\ImagickBackend;
+use Com\Tecnick\Pdf\Image\Split\PaletteSplit;
+use Com\Tecnick\Pdf\Image\Split\PhpBackend;
 
 /**
  * Com\Tecnick\Pdf\Image\Import
@@ -103,10 +108,20 @@ class Import extends \Com\Tecnick\Pdf\Image\Output
     protected int $iid = 0;
 
     /**
+     * Flate compression level of the PNG streams encoded by this class, 0 to 9.
+     */
+    protected int $flateLevel = 9;
+
+    /**
+     * Backend used to split the alpha channel (null = first available).
+     */
+    protected ?BackendInterface $splitBackend = null;
+
+    /**
      * Namespace and schema version prefix for external cache keys.
      * The version changes with the ImageRawData shape.
      */
-    private const CACHE_PREFIX = 'tc-lib-pdf-image:v4:';
+    private const CACHE_PREFIX = 'tc-lib-pdf-image:v5:';
 
     /**
      * Maximum number of pixels of an image handed over to the GD extension.
@@ -126,23 +141,25 @@ class Import extends \Com\Tecnick\Pdf\Image\Output
     /**
      * Image types re-encoded to PNG instead of JPEG: lossless formats and
      * formats that can carry an alpha channel.
+     * Values are literal because IMAGETYPE_SWC is defined only when PHP is
+     * built with static zlib.
      *
      * @var array<int>
      */
     protected const LOSSLESS = [
-        IMAGETYPE_GIF, // 1
-        IMAGETYPE_PNG, // 3
-        IMAGETYPE_PSD, // 5
-        IMAGETYPE_BMP, // 6
-        IMAGETYPE_WBMP, // 15
-        IMAGETYPE_XBM, // 16
-        IMAGETYPE_TIFF_II, // 7
-        IMAGETYPE_TIFF_MM, // 8
-        IMAGETYPE_IFF, // 14
-        IMAGETYPE_SWC, // 13
-        IMAGETYPE_ICO, // 17
-        IMAGETYPE_WEBP, // 18
-        IMAGETYPE_AVIF, // 19
+        1, // IMAGETYPE_GIF
+        3, // IMAGETYPE_PNG
+        5, // IMAGETYPE_PSD
+        6, // IMAGETYPE_BMP
+        7, // IMAGETYPE_TIFF_II
+        8, // IMAGETYPE_TIFF_MM
+        13, // IMAGETYPE_SWC
+        14, // IMAGETYPE_IFF
+        15, // IMAGETYPE_WBMP
+        16, // IMAGETYPE_XBM
+        17, // IMAGETYPE_ICO
+        18, // IMAGETYPE_WEBP
+        19, // IMAGETYPE_AVIF
     ];
 
     /**
@@ -155,6 +172,30 @@ class Import extends \Com\Tecnick\Pdf\Image\Output
         3 => 'DeviceRGB',
         4 => 'DeviceCMYK',
     ];
+
+    /**
+     * Set the Flate compression level of the PNG streams encoded when an image is
+     * re-encoded, resized or split into a plain image and a soft mask.
+     *
+     * Applies to the images imported afterwards.
+     *
+     * @param int $level Compression level, from 0 (none) to 9 (smallest output).
+     */
+    public function setFlateLevel(int $level): void
+    {
+        $this->flateLevel = \max(0, \min(9, $level));
+    }
+
+    /**
+     * Set the backend that splits the alpha channel of an image.
+     *
+     * @param ?BackendInterface $backend Backend, or null to use the first available one
+     *                                   (gd, imagick, then plain PHP).
+     */
+    public function setSplitBackend(?BackendInterface $backend): void
+    {
+        $this->splitBackend = $backend;
+    }
 
     /**
      * Add a new image.
@@ -380,7 +421,7 @@ class Import extends \Com\Tecnick\Pdf\Image\Output
             $data['exturl'] = false;
         }
 
-        $data = $this->enrichMaskData($data, $width, $height, $quality, $ismask);
+        $data = $this->enrichMaskData($data, $ismask);
 
         // store data in the in-process cache
         $this->cache[$imgkey] = $data;
@@ -440,7 +481,7 @@ class Import extends \Com\Tecnick\Pdf\Image\Output
         // an unchanged identity yields the key already computed by the caller
         $key = $identity === $image ? $imgkey : $this->getKey($identity, $width, $height, $quality, $ismask);
 
-        return self::CACHE_PREFIX . $key;
+        return self::CACHE_PREFIX . 'z' . $this->flateLevel . ':' . $key;
     }
 
     /**
@@ -610,84 +651,164 @@ class Import extends \Com\Tecnick\Pdf\Image\Output
     /**
      * Add plain/mask variants when required by mask mode or alpha splitting.
      *
-     * @param ImageRawData $data    Image raw data.
-     * @param int          $width   Width in pixels.
-     * @param int          $height  Height in pixels.
-     * @param int          $quality Quality for JPEG files.
-     * @param bool         $ismask  True if the image is a transparency mask.
+     * @param ImageRawData $data   Image raw data.
+     * @param bool         $ismask True if the image is a transparency mask.
      *
      * @return ImageRawData
      *
      * @throws \Com\Tecnick\Pdf\Image\Exception If the image cannot be imported.
      */
-    private function enrichMaskData(array $data, int $width, int $height, int $quality, bool $ismask): array
+    private function enrichMaskData(array $data, bool $ismask): array
     {
-        $basedata = $this->getBaseData($data);
-        if ($data['splitalpha']) {
-            $this->requireGd('split its alpha channel');
-        }
-
-        if ($ismask) {
-            if ($data['splitalpha']) {
-                // the mask body of an image with an alpha channel is its
-                // flattened variant
-                $basedata = $this->createPlainImage($basedata, $width, $height, $quality);
+        if (!$data['splitalpha']) {
+            if ($ismask) {
+                // the flag keeps the output stage from attaching an /SMask entry
+                // pointing back at the mask object itself
+                $basedata = $this->getBaseData($data);
+                $basedata['ismask'] = true;
+                $data['mask'] = $basedata;
             }
 
-            // the flag keeps the output stage from attaching an /SMask entry
-            // pointing back at the mask object itself
-            $basedata['ismask'] = true;
-            $data['mask'] = $basedata;
-            return $data;
-        }
-
-        if (!$data['splitalpha']) {
             return $data;
         }
 
         // create 2 separate images: plain + mask
-        $data['plain'] = $this->createPlainImage($basedata, $width, $height, $quality);
-        $data['mask'] = $this->createMaskImage($basedata, $width, $height, $quality);
+        [$plain, $mask] = $this->splitAlpha($this->getBaseData($data));
+
+        if ($ismask) {
+            // the mask body of an image with an alpha channel is its flattened variant
+            $plain['ismask'] = true;
+            $data['mask'] = $plain;
+            return $data;
+        }
+
+        $data['plain'] = $plain;
+        $data['mask'] = $mask;
 
         return $data;
     }
 
     /**
-     * @param ImageBaseData $basedata Image base data.
-     * @param int           $width    Width in pixels.
-     * @param int           $height   Height in pixels.
-     * @param int           $quality  Quality for JPEG files.
+     * Split an image with an alpha channel or a partially transparent palette
+     * into a plain image and a soft mask.
      *
-     * @return ImageBaseData
+     * @param ImageBaseData $data Image base data.
      *
-     * @throws \Com\Tecnick\Pdf\Image\Exception If the image cannot be imported.
+     * @return array{0: ImageBaseData, 1: ImageBaseData} Plain image and soft mask.
+     *
+     * @throws \Com\Tecnick\Pdf\Image\Exception If the image cannot be split.
      */
-    private function createPlainImage(array $basedata, int $width, int $height, int $quality): array
+    private function splitAlpha(array $data): array
     {
-        $plain = $this->getResizedRawData($basedata, $width, $height, false, $quality);
-        $plain = $this->getData($plain, $width, $height, $quality);
+        $this->checkPixelBudget($data['width'], $data['height']);
 
-        return $this->getBaseData($plain);
+        if ($data['colspace'] === 'Indexed' && $data['bits'] === 8) {
+            $split = PaletteSplit::split($data['data'], $data['width'], $data['height'], $data['pal'], $data['trns']);
+            if ($split !== null) {
+                $plain = $data;
+                $plain['pal'] = $split['pal'];
+                $plain['trns'] = [];
+                $plain['splitalpha'] = false;
+
+                return [$plain, $this->getMaskData($data, $split['mask'])];
+            }
+        }
+
+        $split = $this->getSplitData($data['raw']);
+
+        $plain = $data;
+        $plain['raw'] = $split['plain'];
+        $plain['exturl'] = false;
+        $plain['recoded'] = true;
+        $plain = $this->getBaseData($this->getMetaData($plain));
+        $plain = $this->getBaseData($this->getData($plain, $plain['width'], $plain['height'], 100));
+
+        return [$plain, $this->getMaskData($data, $split['mask'])];
     }
 
     /**
-     * @param ImageBaseData $basedata Image base data.
-     * @param int           $width    Width in pixels.
-     * @param int           $height   Height in pixels.
-     * @param int           $quality  Quality for JPEG files.
+     * Split the alpha channel of a PNG image with the first backend that succeeds.
+     *
+     * @param string $png PNG image data.
+     *
+     * @return array{plain: string, mask: string} Plain PNG image data and mask samples.
+     *
+     * @throws \Com\Tecnick\Pdf\Image\Exception If no backend can split the image.
+     */
+    private function getSplitData(string $png): array
+    {
+        $error = null;
+        foreach ($this->getSplitBackends() as $backend) {
+            try {
+                return $backend->split($png, $this->flateLevel);
+            } catch (ImageException $exc) {
+                $error = $exc;
+            }
+        }
+
+        throw $error ?? new ImageException('Unable to split the alpha channel');
+    }
+
+    /**
+     * Get the backends that can split the alpha channel, fastest first.
+     *
+     * @return list<BackendInterface>
+     */
+    protected function getSplitBackends(): array
+    {
+        if ($this->splitBackend !== null) {
+            return [$this->splitBackend];
+        }
+
+        $backends = [];
+        if ($this->isGdLoaded()) {
+            $backends[] = new GdBackend();
+        }
+
+        if ($this->isImagickLoaded()) {
+            $backends[] = new ImagickBackend();
+        }
+
+        $backends[] = new PhpBackend();
+
+        return $backends;
+    }
+
+    /**
+     * Build the soft mask image of a split image.
+     *
+     * @param ImageBaseData $data    Image base data.
+     * @param string        $samples Mask samples, one byte per pixel.
      *
      * @return ImageBaseData
      *
-     * @throws \Com\Tecnick\Pdf\Image\Exception If the image cannot be imported.
+     * @throws \Com\Tecnick\Pdf\Image\Exception If the samples cannot be compressed.
      */
-    private function createMaskImage(array $basedata, int $width, int $height, int $quality): array
+    private function getMaskData(array $data, string $samples): array
     {
-        $mask = $this->getAlphaChannelRawData($basedata);
-        $mask = $this->getData($mask, $width, $height, $quality);
-        $mask = $this->getBaseData($mask);
-        $mask['colspace'] = 'DeviceGray';
+        $stream = \gzcompress($samples, $this->flateLevel);
+        if ($stream === false) {
+            throw new ImageException('Unable to compress the alpha channel');
+        }
 
-        return $mask;
+        $data['bits'] = 8;
+        $data['channels'] = 1;
+        $data['colspace'] = 'DeviceGray';
+        $data['data'] = $stream;
+        $data['exturl'] = false;
+        $data['filter'] = 'FlateDecode';
+        // the mask carries opacity, not colour
+        $data['icc'] = '';
+        $data['ismask'] = true;
+        $data['pal'] = '';
+        $data['parms'] = '';
+        $data['raw'] = '';
+        $data['recode'] = false;
+        $data['recoded'] = true;
+        $data['splitalpha'] = false;
+        $data['trns'] = [];
+
+        return $data;
     }
 
     /**
@@ -964,6 +1085,14 @@ class Import extends \Com\Tecnick\Pdf\Image\Output
     }
 
     /**
+     * Returns true if the imagick extension is loaded.
+     */
+    protected function isImagickLoaded(): bool
+    {
+        return \extension_loaded('imagick');
+    }
+
+    /**
      * Get the resized image raw data
      * (always convert the image type to a native format: PNG or JPEG).
      *
@@ -1039,7 +1168,7 @@ class Import extends \Com\Tecnick\Pdf\Image\Output
 
         \ob_start();
         if ($data['mapto'] === IMAGETYPE_PNG) {
-            \imagepng($newimg, null, 9, PNG_ALL_FILTERS);
+            \imagepng($newimg, null, $this->flateLevel, PNG_ALL_FILTERS);
         } else {
             \imagejpeg($newimg, null, $quality);
         }
@@ -1051,86 +1180,6 @@ class Import extends \Com\Tecnick\Pdf\Image\Output
         $data['raw'] = $ogc;
         $data['exturl'] = false;
         $data['recoded'] = true;
-        return $this->getMetaData($data);
-    }
-
-    /**
-     * Extract the alpha channel as separate image to be used as a mask.
-     *
-     * @param ImageBaseData $data Image raw data as returned by getRawData.
-     *
-     * @return ImageRawData Image raw data array.
-     *
-     * @throws \Com\Tecnick\Pdf\Image\Exception If the alpha channel cannot be extracted.
-     */
-    protected function getAlphaChannelRawData(array $data): array
-    {
-        $this->checkPixelBudget($data['width'], $data['height']);
-        $this->requireGd('split its alpha channel');
-
-        $img = \imagecreatefromstring($data['raw']);
-        if ($img === false) {
-            throw new ImageException('Unable to create alpha channel image from string');
-        }
-
-        $newimg = \imagecreate(\max(1, $data['width']), \max(1, $data['height']));
-        if ($newimg === false) {
-            throw new ImageException('Unable to create new empty alpha channel image');
-        }
-
-        \imageinterlace($newimg, false);
-
-        // generate gray scale palette (0 -> 255)
-        for ($col = 0; $col < 256; ++$col) {
-            \imagecolorallocate($newimg, $col, $col, $col);
-        }
-
-        // gamma-corrected output for each of the 128 GD alpha values
-        $alphamap = [];
-        for ($alf = 0; $alf < 128; ++$alf) {
-            // GD alpha is only 7 bit (0 -> 127); 2.2 is the gamma value
-            $alphamap[$alf] = (int) ((((float) (127 - $alf) / 127) ** 2.2) * 255);
-        }
-
-        $truecolor = \imageistruecolor($img);
-
-        // extract alpha channel
-        for ($ypx = 0; $ypx < $data['height']; ++$ypx) {
-            for ($xpx = 0; $xpx < $data['width']; ++$xpx) {
-                $colindex = \imagecolorat($img, $xpx, $ypx);
-                if ($colindex === false) {
-                    throw new ImageException('Unable to extract alpha channel color index');
-                }
-
-                // get and correct gamma color (keys 0-127 are always present)
-                if ($truecolor) {
-                    // the alpha of a truecolor pixel is packed in bits 24-30
-                    $alpha = $alphamap[($colindex >> 24) & 0x7F] ?? 0;
-                } else {
-                    /** @var array{'red': int, 'green': int, 'blue': int, 'alpha': int} $color */
-                    $color = \imagecolorsforindex($img, $colindex);
-                    $alpha = $alphamap[$color['alpha']] ?? 0;
-                }
-
-                \imagesetpixel($newimg, $xpx, $ypx, $alpha);
-            }
-        }
-
-        \ob_start();
-        \imagepng($newimg, null, 9, PNG_ALL_FILTERS);
-        $ogc = \ob_get_clean();
-        if ($ogc === false) {
-            throw new ImageException('Unable to extract alpha channel');
-        }
-
-        $data['raw'] = $ogc;
-        $data['channels'] = 1;
-        $data['colspace'] = 'DeviceGray';
-        // the mask carries opacity, not colour
-        $data['icc'] = '';
-        $data['exturl'] = false;
-        $data['recoded'] = true;
-        $data['ismask'] = true;
         return $this->getMetaData($data);
     }
 }

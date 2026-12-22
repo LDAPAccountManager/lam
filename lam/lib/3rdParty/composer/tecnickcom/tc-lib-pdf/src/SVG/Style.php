@@ -111,8 +111,8 @@ trait Style
     {
         $normalized = self::DEFSVGSTYLE;
         // Class constants are read once: in a trait each read is a runtime lookup.
-        $alphaProps = self::SVGALPHAPROP;
-        $lengthProps = self::SVGLENGTHPROP;
+        $alphaProps = \array_flip(self::SVGALPHAPROP);
+        $lengthProps = \array_flip(self::SVGLENGTHPROP);
 
         foreach ($normalized as $key => $default) {
             /** @var mixed $value */
@@ -132,7 +132,7 @@ trait Style
                 continue;
             }
 
-            if (\in_array($key, $alphaProps, true)) {
+            if (isset($alphaProps[$key])) {
                 $normalized[$key] = $default;
                 if (\is_string($value) || \is_float($value) || \is_int($value)) {
                     $normalized[$key] = $this->normalizeSVGAlphaValue($value);
@@ -141,7 +141,7 @@ trait Style
                 continue;
             }
 
-            if (\in_array($key, $lengthProps, true)) {
+            if (isset($lengthProps[$key])) {
                 // A length keeps its unit suffix here and is resolved against the
                 // SVG reference values where it is used.
                 if (\is_string($value) && \preg_match(self::SVGLENGTHREGEX, \trim($value)) === 1) {
@@ -478,7 +478,7 @@ trait Style
         $ref['font']['size'] = $parent['font-size-val'];
         $ref['font']['xheight'] = $parent['font-size-val'] / 2;
         $ref['font']['zerowidth'] = $parent['font-size-val'] / 3;
-        $svgstyle['font-size-val'] = $this->getFontValuePoints($svgstyle['font-size'], $ref);
+        $svgstyle['font-size-val'] = $this->getFontValuePoints($svgstyle['font-size'], $ref, self::SVGUNIT);
 
         $svgstyle['font-mode'] = '';
         $svgstyle['font-mode'] .= $this->getTAFontWeight($svgstyle['font-weight']);
@@ -811,7 +811,14 @@ trait Style
             $clipref = $this->getSVGClipPathRef($svgstyle['clip-path']);
             if ($clipref !== '') {
                 if (isset($svgobj['clippaths'][$clipref])) {
-                    $out .= $this->parseSVGStyleClipPath($parser, $soid, $svgobj['clippaths'][$clipref]);
+                    $clipout = $this->parseSVGStyleClipPath($parser, $soid, $svgobj['clippaths'][$clipref]);
+                    if ($clipout === null) {
+                        // an empty clipping region clips the element away
+                        ++$this->svgemptyclips;
+                        return '';
+                    }
+
+                    $out .= $clipout;
                 } else {
                     $this->addWarning(
                         'SVG: the clip-path reference "#'
