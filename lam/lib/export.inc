@@ -45,10 +45,10 @@ include_once __DIR__ . '/ldap.inc';
  */
 class Exporter {
 
-	private const DATA = 'data';
-	private const STATUS = 'status';
-	private const FILE = 'file';
-	private const OUTPUT = 'output';
+	private const string DATA = 'data';
+	private const string STATUS = 'status';
+	private const string FILE = 'file';
+	private const string OUTPUT = 'output';
 
 	private string $baseDn;
 	private string $searchScope;

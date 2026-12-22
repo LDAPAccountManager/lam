@@ -934,10 +934,10 @@ class PdfStructurePersistenceStrategyFiles implements PdfStructurePersistenceStr
  */
 class PdfStructurePersistenceStrategyPdo implements PdfStructurePersistenceStrategy {
 
-	private const TABLE_NAME = 'pdf_structures';
-	private const TABLE_NAME_LOGOS = 'pdf_logos';
-	private const TABLE_NAME_TEMPLATES = 'pdf_structures_templates';
-	private const TABLE_NAME_TEMPLATES_LOGOS = 'pdf_logos_templates';
+	private const string TABLE_NAME = 'pdf_structures';
+	private const string TABLE_NAME_LOGOS = 'pdf_logos';
+	private const string TABLE_NAME_TEMPLATES = 'pdf_structures_templates';
+	private const string TABLE_NAME_TEMPLATES_LOGOS = 'pdf_logos_templates';
 
 	/**
 	 * @var PDO

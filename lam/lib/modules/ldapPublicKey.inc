@@ -41,7 +41,7 @@ use LAM\TYPES\ConfiguredType;
 class ldapPublicKey extends baseModule {
 
 	/** session variable for existing keys in self-service */
-	private const SESS_KEY_LIST = 'ldapPublicKey_keyList';
+	private const string SESS_KEY_LIST = 'ldapPublicKey_keyList';
 
 	/**
 	 * Creates a new ldapPublicKey object.

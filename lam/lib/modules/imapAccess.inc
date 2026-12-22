@@ -42,8 +42,8 @@ use Webklex\PHPIMAP\Connection\Protocols\ImapProtocol;
  */
 class imapAccess extends baseModule {
 
-	private const QUOTA_USAGE = 'usage';
-	private const QUOTA_LIMIT = 'limit';
+	private const string QUOTA_USAGE = 'usage';
+	private const string QUOTA_LIMIT = 'limit';
 
 	/** @var string|null $profileQuotaLimit quota limit from profile */
 	private ?string $profileQuotaLimit = null;

@@ -40,7 +40,7 @@ class pykotaGroup extends baseModule {
 	/**
 	 * These attributes will be ignored by default if a new account is copied from an existing one.
 	 */
-	private const ATTRIBUTES_TO_IGNORE_ON_COPY = ['pykotaGroupName'];
+	private const array ATTRIBUTES_TO_IGNORE_ON_COPY = ['pykotaGroupName'];
 
 	/** @var string[]|null $cnCache cache for cn attribute */
 	private ?array $cnCache = null;

@@ -1156,7 +1156,7 @@ function lamEncryptionAlgo(): string {
  */
 class LamTemporaryFilesManager {
 
-	private const SESSION_KEY = 'sec_registered_tmp_files';
+	private const string SESSION_KEY = 'sec_registered_tmp_files';
 
 	/**
 	 * Creates a temporary file and registers it for the current session.
