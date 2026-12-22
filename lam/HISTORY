@@ -1,3 +1,7 @@
+March 2027 9.9
+ - PHP support changed to 8.3 - 8.6 (PHP 8.2 is end-of-life)
+
+
 09.12.2026 9.8
  - General information: allow to set display format of groups (784)
  - Login: allow to specify custom header and footer (787)
