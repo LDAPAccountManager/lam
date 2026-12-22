@@ -71,7 +71,7 @@ if [[ "$LAM_SKIP_PRECONFIGURE" != "true" ]]; then
               export "${envVar}=$(< "${!fileEnvVar}")"
               unset "${fileEnvVar}"
           else
-              warn "Skipping export of '${envVar}'. '${!fileEnvVar:-}' is not readable."
+              echo "Skipping export of '${envVar}'. '${!fileEnvVar:-}' is not readable." >&2
           fi
       fi
   done
