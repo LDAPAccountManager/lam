@@ -45,17 +45,17 @@ class shadowAccount extends baseModule implements passwordService, AccountStatus
 	/**
 	 * These attributes will be ignored by default if a new account is copied from an existing one.
 	 */
-	private const ATTRIBUTES_TO_IGNORE_ON_COPY = ['shadowlastchange', 'shadowexpire'];
+	private const array ATTRIBUTES_TO_IGNORE_ON_COPY = ['shadowlastchange', 'shadowexpire'];
 
 	/**
 	 * ID for expired account status.
 	 */
-	private const STATUS_ACCOUNT_EXPIRED = "SHADOW_ACCOUNT_EXPIRED";
+	private const string STATUS_ACCOUNT_EXPIRED = "SHADOW_ACCOUNT_EXPIRED";
 
 	/**
 	 * ID for expired password status.
 	 */
-	private const STATUS_PASSWORD_EXPIRED = "SHADOW_PASSWORD_EXPIRED";
+	private const string STATUS_PASSWORD_EXPIRED = "SHADOW_PASSWORD_EXPIRED";
 
 	/**
 	 * Creates a new shadowAccount object.

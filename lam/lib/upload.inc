@@ -61,7 +61,7 @@ class Uploader {
 	private ConfiguredType $type;
 	private int $endTime;
 
-	private const TIME_LIMIT = 10;
+	private const int TIME_LIMIT = 10;
 
 	/**
 	 * Cleans old session data.

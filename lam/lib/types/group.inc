@@ -193,7 +193,7 @@ class lamGroupList extends lamList {
 	/** Controls if primary group members needs refresh */
 	private bool $refresh_primary = false;
 	/** ID for config option */
-	private const TRANS_PRIMARY_OPTION_NAME = "LG_TP";
+	private const string TRANS_PRIMARY_OPTION_NAME = "LG_TP";
 	/** specifies if primary group members are visible */
 	private bool $include_primary = false;
 	/** @var array<string, string> $suffixList LDAP suffix of membership types */

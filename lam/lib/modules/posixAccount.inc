@@ -52,22 +52,22 @@ class posixAccount extends baseModule implements passwordService, AccountStatusP
 	/**
 	 * ID for locked password status.
 	 */
-	private const STATUS_PASSWORD_LOCKED = "POSIX_ACCOUNT_PASSWORD_LOCKED";
+	private const string STATUS_PASSWORD_LOCKED = "POSIX_ACCOUNT_PASSWORD_LOCKED";
 
 	/**
 	 * ID for removing Unix groups of user.
 	 */
-	private const STATUS_REMOVE_UNIX_GROUPS = "POSIX_ACCOUNT_REMOVE_UNIX_GROUPS";
+	private const string STATUS_REMOVE_UNIX_GROUPS = "POSIX_ACCOUNT_REMOVE_UNIX_GROUPS";
 
 	/**
 	 * ID for removing group of names groups of user.
 	 */
-	private const STATUS_REMOVE_GON_GROUPS = "POSIX_ACCOUNT_REMOVE_GON_GROUPS";
+	private const string STATUS_REMOVE_GON_GROUPS = "POSIX_ACCOUNT_REMOVE_GON_GROUPS";
 
 	/**
 	 * Marker for GID number to create a group with the same name
 	 */
-	private const CREATE_GROUP_WITH_SAME_NAME = '*create_group_with_same_name*';
+	private const string CREATE_GROUP_WITH_SAME_NAME = '*create_group_with_same_name*';
 
 	/* These two variables keep an array of groups the user is also member of. */
 	/** @var string[] $groups current group list */

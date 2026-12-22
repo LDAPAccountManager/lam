@@ -43,7 +43,7 @@ use LAMTool;
  */
 class TreeViewTool extends LAMTool {
 
-	private const TREE_SUFFIX_CONFIG = 'treeViewSuffix';
+	private const string TREE_SUFFIX_CONFIG = 'treeViewSuffix';
 
 	/**
 	 * {@inheritDoc}

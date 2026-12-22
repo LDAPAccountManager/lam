@@ -49,17 +49,17 @@ class sambaSamAccount extends baseModule implements passwordService, AccountStat
 	/**
 	 * ID for locked account status.
 	 */
-	private const STATUS_ACCOUNT_LOCKED = "SAMBA_ACCOUNT_LOCKED";
+	private const string STATUS_ACCOUNT_LOCKED = "SAMBA_ACCOUNT_LOCKED";
 
 	/**
 	 * ID for locked account status.
 	 */
-	private const STATUS_ACCOUNT_DEACTIVATED = "SAMBA_ACCOUNT_DEACTIVATED";
+	private const string STATUS_ACCOUNT_DEACTIVATED = "SAMBA_ACCOUNT_DEACTIVATED";
 
 	/**
 	 * These attributes will be ignored by default if a new account is copied from an existing one.
 	 */
-	private const ATTRIBUTES_TO_IGNORE_ON_COPY = ['sambaSID', 'sambaNTPassword',
+	private const array ATTRIBUTES_TO_IGNORE_ON_COPY = ['sambaSID', 'sambaNTPassword',
 		'sambaPwdLastSet', 'displayName', 'sambaHomePath', 'sambaProfilePath',
 		'sambaPasswordHistory', 'sambaPwdCanChange', 'sambaPwdMustChange', 'sambaKickoffTime',
 		'sambaLogonTime', 'sambaLogoffTime'];
