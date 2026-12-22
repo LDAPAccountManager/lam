@@ -1149,17 +1149,17 @@
         },
         {
             "name": "illuminate/collections",
-            "version": "v12.76.0",
-            "version_normalized": "12.76.0.0",
+            "version": "v12.77.0",
+            "version_normalized": "12.77.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/collections.git",
-                "reference": "3ba94b5a4c12a8785a6155444a60c9f46cb1898d"
+                "reference": "d49d5f78987fefa4fee2cef26b709e241a1732f9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/collections/zipball/3ba94b5a4c12a8785a6155444a60c9f46cb1898d",
-                "reference": "3ba94b5a4c12a8785a6155444a60c9f46cb1898d",
+                "url": "https://api.github.com/repos/illuminate/collections/zipball/d49d5f78987fefa4fee2cef26b709e241a1732f9",
+                "reference": "d49d5f78987fefa4fee2cef26b709e241a1732f9",
                 "shasum": ""
             },
             "require": {
@@ -1175,7 +1175,7 @@
                 "illuminate/http": "Required to convert collections to API resources (^12.0).",
                 "symfony/var-dumper": "Required to use the dump method (^7.2)."
             },
-            "time": "2026-11-11T14:33:13+00:00",
+            "time": "2026-12-09T16:16:14+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -1212,8 +1212,8 @@
         },
         {
             "name": "illuminate/conditionable",
-            "version": "v12.76.0",
-            "version_normalized": "12.76.0.0",
+            "version": "v12.77.0",
+            "version_normalized": "12.77.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/conditionable.git",
@@ -1261,8 +1261,8 @@
         },
         {
             "name": "illuminate/contracts",
-            "version": "v12.76.0",
-            "version_normalized": "12.76.0.0",
+            "version": "v12.77.0",
+            "version_normalized": "12.77.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/contracts.git",
@@ -1312,8 +1312,8 @@
         },
         {
             "name": "illuminate/macroable",
-            "version": "v12.76.0",
-            "version_normalized": "12.76.0.0",
+            "version": "v12.77.0",
+            "version_normalized": "12.77.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/macroable.git",
@@ -1361,8 +1361,8 @@
         },
         {
             "name": "illuminate/pagination",
-            "version": "v12.76.0",
-            "version_normalized": "12.76.0.0",
+            "version": "v12.77.0",
+            "version_normalized": "12.77.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/pagination.git",
@@ -1414,8 +1414,8 @@
         },
         {
             "name": "illuminate/reflection",
-            "version": "v12.76.0",
-            "version_normalized": "12.76.0.0",
+            "version": "v12.77.0",
+            "version_normalized": "12.77.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/reflection.git",
@@ -1468,8 +1468,8 @@
         },
         {
             "name": "illuminate/support",
-            "version": "v12.76.0",
-            "version_normalized": "12.76.0.0",
+            "version": "v12.77.0",
+            "version_normalized": "12.77.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/support.git",
@@ -1723,17 +1723,17 @@
         },
         {
             "name": "nesbot/carbon",
-            "version": "3.15.2",
-            "version_normalized": "3.15.2.0",
+            "version": "3.16.1",
+            "version_normalized": "3.16.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CarbonPHP/carbon.git",
-                "reference": "43b160763c066ffa86450b215fde6253e5c866b1"
+                "reference": "c4507bf22f272f3d632e77322a5e17a86f1de766"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/43b160763c066ffa86450b215fde6253e5c866b1",
-                "reference": "43b160763c066ffa86450b215fde6253e5c866b1",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/c4507bf22f272f3d632e77322a5e17a86f1de766",
+                "reference": "c4507bf22f272f3d632e77322a5e17a86f1de766",
                 "shasum": ""
             },
             "require": {
@@ -1760,7 +1760,7 @@
                 "phpunit/phpunit": "^10.5.67",
                 "squizlabs/php_codesniffer": "^4.0.4"
             },
-            "time": "2026-12-02T10:25:43+00:00",
+            "time": "2026-12-21T21:25:25+00:00",
             "bin": [
                 "bin/carbon"
             ],
@@ -1822,10 +1822,6 @@
                 {
                     "url": "https://opencollective.com/Carbon#sponsor",
                     "type": "opencollective"
-                },
-                {
-                    "url": "https://tidelift.com/subscription/pkg/packagist-nesbot-carbon?utm_source=packagist-nesbot-carbon&utm_medium=referral&utm_campaign=readme",
-                    "type": "tidelift"
                 }
             ],
             "install-path": "../nesbot/carbon"
@@ -3840,23 +3836,24 @@
         },
         {
             "name": "symfony/http-foundation",
-            "version": "v7.4.25",
-            "version_normalized": "7.4.25.0",
+            "version": "v7.4.27",
+            "version_normalized": "7.4.27.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-foundation.git",
-                "reference": "1ebfef402856383ce114ff009d4fc961bf290743"
+                "reference": "fd087d43a4f723090e3675bb20bed43bd0e9c702"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/1ebfef402856383ce114ff009d4fc961bf290743",
-                "reference": "1ebfef402856383ce114ff009d4fc961bf290743",
+                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/fd087d43a4f723090e3675bb20bed43bd0e9c702",
+                "reference": "fd087d43a4f723090e3675bb20bed43bd0e9c702",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.2",
                 "symfony/deprecation-contracts": "^2.5|^3",
-                "symfony/polyfill-mbstring": "^1.1"
+                "symfony/polyfill-mbstring": "^1.1",
+                "symfony/polyfill-php83": "^1.30"
             },
             "conflict": {
                 "doctrine/dbal": "<3.6",
@@ -3873,7 +3870,7 @@
                 "symfony/mime": "^6.4|^7.0|^8.0",
                 "symfony/rate-limiter": "^6.4|^7.0|^8.0"
             },
-            "time": "2026-11-27T13:27:53+00:00",
+            "time": "2026-12-16T07:05:10+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -3901,7 +3898,7 @@
             "description": "Defines an object-oriented layer for the HTTP specification",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/http-foundation/tree/v7.4.25"
+                "source": "https://github.com/symfony/http-foundation/tree/v7.4.27"
             },
             "funding": [
                 {
@@ -5414,17 +5411,17 @@
         },
         {
             "name": "symfony/translation",
-            "version": "v7.4.24",
-            "version_normalized": "7.4.24.0",
+            "version": "v7.4.27",
+            "version_normalized": "7.4.27.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/translation.git",
-                "reference": "13b07cbe2823133c0b7ba76ebdf6d6aa57d1e546"
+                "reference": "eb1d8e1e09af0885141e09032d7b252ba617d0cc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/translation/zipball/13b07cbe2823133c0b7ba76ebdf6d6aa57d1e546",
-                "reference": "13b07cbe2823133c0b7ba76ebdf6d6aa57d1e546",
+                "url": "https://api.github.com/repos/symfony/translation/zipball/eb1d8e1e09af0885141e09032d7b252ba617d0cc",
+                "reference": "eb1d8e1e09af0885141e09032d7b252ba617d0cc",
                 "shasum": ""
             },
             "require": {
@@ -5462,7 +5459,7 @@
                 "symfony/service-contracts": "^2.5|^3",
                 "symfony/yaml": "^6.4|^7.0|^8.0"
             },
-            "time": "2026-11-24T16:16:03+00:00",
+            "time": "2026-12-15T10:30:49+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -5493,7 +5490,7 @@
             "description": "Provides tools to internationalize your application",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/translation/tree/v7.4.24"
+                "source": "https://github.com/symfony/translation/tree/v7.4.27"
             },
             "funding": [
                 {

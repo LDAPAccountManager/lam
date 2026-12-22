@@ -430,7 +430,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
         if ($years instanceof DateInterval) {
             parent::__construct(static::getDateIntervalSpec($years));
-            $this->f = $years->f;
+            $this->f = self::getFractionForMicroseconds(self::getIntervalMicroseconds($years));
             self::copyNegativeUnits($years, $this);
 
             return;
@@ -534,8 +534,8 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
                 $this->i = (int) $minutes;
                 $this->s = (int) $seconds;
                 $secondFloatPart = (float) ($microseconds / UnitValue::MICROSECONDS_PER_SECOND);
-                $this->f = $secondFloatPart;
-                $intervalMicroseconds = (int) ($this->f * UnitValue::MICROSECONDS_PER_SECOND);
+                $this->f = self::getFractionForMicroseconds($microseconds);
+                $intervalMicroseconds = (int) round($this->f * UnitValue::MICROSECONDS_PER_SECOND);
                 $intervalSeconds = $seconds - $secondFloatPart;
 
                 if (
@@ -563,7 +563,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
         }
 
         if ($microseconds !== null) {
-            $this->f = $microseconds / UnitValue::MICROSECONDS_PER_SECOND;
+            $this->f = self::getFractionForMicroseconds($microseconds);
         }
 
         foreach (['years', 'months', 'weeks', 'days', 'hours', 'minutes', 'seconds'] as $unit) {
@@ -1326,6 +1326,14 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
             return static::fromString($interval);
         }
 
+        // A bare unit name ("year", "months", ...) is not a valid relative date
+        // string for PHP, but it can only mean a single unit in this context.
+        $unit = Unit::tryFrom(CarbonImmutable::singularUnit($interval));
+
+        if ($unit !== null) {
+            return static::fromString('1 '.$unit->value);
+        }
+
         $intervalInstance = static::createFromDateString($interval);
 
         return $intervalInstance->isEmpty() ? null : $intervalInstance;
@@ -1515,7 +1523,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
                 case 'micro':
                 case 'microsecond':
-                    $this->f = $value / UnitValue::MICROSECONDS_PER_SECOND;
+                    $this->f = self::getFractionForMicroseconds($value);
 
                     break;
 
@@ -2578,18 +2586,21 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
             $factor = -$factor;
         }
 
-        $yearPart = (int) floor($this->years * $factor); // Split calculation to prevent imprecision
+        $years = $this->years * $factor;
+        $yearPart = (int) $years; // Split calculation to prevent imprecision
+        $remainder = 0;
 
         if ($yearPart) {
-            $this->years -= $yearPart / $factor;
+            $this->years = 0;
+            $remainder = ($years - $yearPart) * static::create(1)->totalMicroseconds;
         }
 
-        return $this->copyProperties(
-            static::create($yearPart)
-                ->microseconds(abs($this->totalMicroseconds) * $factor)
-                ->cascade(),
-            true,
-        );
+        $sign = $this->invert ? self::NEGATIVE : self::POSITIVE;
+        $result = static::create($yearPart)
+            ->microseconds(round($this->totalMicroseconds * $sign * $factor + $remainder))
+            ->cascade();
+
+        return $this->copyProperties($result->invert($this->invert !== $result->invert));
     }
 
     /**
@@ -3055,13 +3066,13 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
     }
 
     /**
-     * Determines if the instance is between two others, bounds excluded.
+     * Determines if the instance is between two others, bounds included.
      *
      * @example
      * ```
-     * CarbonInterval::hours(48)->betweenExcluded(CarbonInterval::day(), CarbonInterval::days(3)); // true
-     * CarbonInterval::hours(48)->betweenExcluded(CarbonInterval::day(), CarbonInterval::hours(36)); // false
-     * CarbonInterval::hours(48)->betweenExcluded(CarbonInterval::day(), CarbonInterval::days(2)); // true
+     * CarbonInterval::hours(48)->betweenIncluded(CarbonInterval::day(), CarbonInterval::days(3)); // true
+     * CarbonInterval::hours(48)->betweenIncluded(CarbonInterval::day(), CarbonInterval::hours(36)); // false
+     * CarbonInterval::hours(48)->betweenIncluded(CarbonInterval::day(), CarbonInterval::days(2)); // true
      * ```
      *
      * @param CarbonInterval|DateInterval|mixed $interval1
@@ -3353,17 +3364,17 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
         [$microseconds, $instance] = $interval instanceof Duration
             ? [
-                $interval->nanoseconds / 1_000_000_000,
+                intdiv($interval->nanoseconds, 1000),
                 new $className(DurationConverter::getDurationIsoSpec($interval)),
             ]
-            : [$interval->f, self::buildInstance($interval, $className, $skip)];
+            : [self::getIntervalMicroseconds($interval), self::buildInstance($interval, $className, $skip)];
 
         if ($instance instanceof self) {
             $instance->originalInput = $interval;
         }
 
         if ($microseconds) {
-            $instance->f = $microseconds;
+            $instance->f = self::getFractionForMicroseconds($microseconds);
         }
 
         if ($interval instanceof Duration) {
@@ -3690,6 +3701,30 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
         return $dateTime instanceof CarbonInterface
             ? $dateTime
             : Carbon::make($dateTime);
+    }
+
+    private static function getIntervalMicroseconds(DateInterval $interval): float
+    {
+        return round($interval->f * UnitValue::MICROSECONDS_PER_SECOND);
+    }
+
+    private static function getFractionForMicroseconds(mixed $microseconds): float
+    {
+        $fraction = $microseconds / UnitValue::MICROSECONDS_PER_SECOND;
+        $magnitude = abs((float) $microseconds);
+
+        if (
+            abs($fraction * UnitValue::MICROSECONDS_PER_SECOND) < $magnitude &&
+            floor($magnitude) === $magnitude
+        ) {
+            $midpoint = ($magnitude + 0.5) / UnitValue::MICROSECONDS_PER_SECOND;
+
+            if (floor($midpoint * UnitValue::MICROSECONDS_PER_SECOND) === $magnitude) {
+                return $fraction < 0 ? -$midpoint : $midpoint;
+            }
+        }
+
+        return $fraction;
     }
 
     private static function incrementUnit(DateInterval $instance, string $unit, int $value): void
