@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Release notes are also published on [GitHub Releases](https://github.com/facile-it/php-openid-client/releases).
 
+## [1.2.0] - 2026-12-21
+Three small changes to avoid possible `alg:none` vulnerabilities:
+- SECURITY - bump facile-it/php-jose-verifier to `^1.0.2` (to include fix for [GHSA-mjwm-wjvw-c654](https://github.com/facile-it/php-jose-verifier/security/advisories/GHSA-mjwm-wjvw-c654))
+- SECURITY - bump web-token/jwt-library to `^4.3` (which deprecates and splits the `None` algorithm in a separate package)
+- SECURITY - small BC: reject unsecured `alg=none` aggregated and distributed claim-source JWTs by default ([GHSA-h9rg-v986-c574](https://github.com/facile-it/php-openid-client/security/advisories/GHSA-h9rg-v986-c574))
+
 ## [1.1.1] - 2026-12-02
  - Add missing LICENSE
 

@@ -46,6 +46,7 @@ abstract class AbstractClaims
         ?AlgorithmManager $algorithmManager = null,
         ?JWSVerifier $JWSVerifier = null,
         ?JWSSerializer $serializer = null,
+        private readonly bool $allowUnsecuredClaimSources = false,
     ) {
         $this->issuerBuilder = $issuerBuilder ?? new IssuerBuilder();
         $this->algorithmManager = $algorithmManager ?? (new AlgorithmManagerBuilder())->build();
@@ -103,6 +104,14 @@ abstract class AbstractClaims
         }
 
         if ('none' === $alg) {
+            if (! $this->allowUnsecuredClaimSources) {
+                throw new InvalidArgumentException('Unsecured claim source JWTs are not allowed');
+            }
+
+            if ('' !== (explode('.', $jwt)[2] ?? null)) {
+                throw new InvalidArgumentException('Unsecured claim source JWT must have an empty signature');
+            }
+
             return $payload;
         }
 

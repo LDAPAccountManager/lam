@@ -84,7 +84,7 @@ For larger examples, refer to `test/OutputTest.php` and the conversion tooling i
 
 A `TrueTypeUnicode` font is emitted as a composite (Type0) font with the `Identity-H` encoding, so every character code in a content stream is 2 bytes wide.
 
-The character code is the glyph index of the font (`CID == GID`): the font dictionary declares `/CIDToGIDMap /Identity`, the `/W` array is keyed by glyph index, and a `/ToUnicode` CMap is generated for the glyphs used by the document so that the text stays searchable and extractable. The alias codes of the variation sequences are the exception (see below).
+The character code is the glyph index of the font (`CID == GID`): the font dictionary declares `/CIDToGIDMap /Identity`, the `/W` array is keyed by glyph index, and a `/ToUnicode` CMap is generated for the glyphs used by the document so that the text stays searchable and extractable. Alias codes are the exception (see below).
 
 ### Encoding a string
 
@@ -114,6 +114,36 @@ Relevant methods:
 - `Buffer::addUsedGlyph(string $key, int $gid, array $text)`: records a glyph and the codepoints it was selected for, and returns its character code.
 - `Buffer::setSubsetMode(bool $subset)`: sets the subset mode of the fonts loaded afterwards without an explicit mode.
 
+### Glyphs by index
+
+A glyph of a GID encoded font can be recorded by glyph index, with the text it extracts as. This draws glyphs the cmap does not reach, such as ligatures, conjuncts and contextual forms:
+
+```php
+$code = $stack->addCurrentGlyph(412, [0x0915, 0x094D, 0x0937]); // one glyph for three codepoints
+$none = $stack->addCurrentGlyph(97, []);                         // a glyph that extracts as nothing
+```
+
+- The `/W` width of a glyph recorded this way is its advance in the `hmtx` table of the font program, scaled to 1000 units per em and rounded as the importer does.
+- A glyph recorded with an empty text maps to an empty string in the `/ToUnicode` CMap. `Buffer::addUsedGlyph()` rejects an empty text, as it does not know the glyph width.
+- Each text of a glyph gets its own code (see Alias codes below).
+- The metrics are read from the font program, once per program file; the definition file needs no extra member. A font without a program file cannot be used.
+- Glyph 0 (`.notdef`) is not recorded and is shown with code 0.
+
+Relevant methods:
+
+- `Stack::addCurrentGlyph(int $gid, array $text)`: records a glyph of the current font by index and returns its character code.
+- `Stack::getCurrentCodeText(int $code)`: codepoints a recorded code extracts as.
+- `Stack::getCurrentGlyphCount()`: number of glyphs of the current font.
+- `Stack::getCurrentUnitsPerEm()`: units per em of the current font program.
+- `Stack::getCurrentGlyphWidth(int $gid)`: advance of a glyph, in 1000 units per em.
+- `GlyphMetrics::read()`, `GlyphMetrics::readFile()`: units per em, glyph count and advances of an sfnt program.
+
+### Alias codes
+
+A glyph can be shown for more than one text: two codepoints the cmap maps to the same glyph (for example U+007C and U+2223 in some fonts), or a codepoint and a variation sequence. The first text recorded for a glyph keeps the glyph index as its code; every other text gets an alias code at or above the glyph count of the font, so each code extracts its own text. A font with alias codes writes a `/CIDToGIDMap` stream instead of `/Identity`, and the `/W` array gives each alias code the width of its glyph.
+
+The glyph count is read from the `numGlyphs` key of the definition file, or from the `maxp` table of the font program when the key is missing. Without a glyph count, or when the 16-bit codes are exhausted, the glyph index is returned and the code extracts the first text; `Stack::getCurrentCodeText()` tells which text a code extracts.
+
 ### Variation sequences
 
 A base character followed by a variation selector (U+180B..U+180D, U+180F, U+FE00..U+FE0F, U+E0100..U+E01EF) is shown with the glyph the font maps the sequence to in its cmap format 14 subtable, as used by the Ideographic Variation Sequences of CJK fonts:
@@ -126,7 +156,7 @@ $codes = $stack->ordArrToGidStr([0x908A, 0xE0101]);
 - The selector shows no glyph of its own and takes no space.
 - A sequence the font does not map is shown with the glyph of the base character.
 - The `/ToUnicode` CMap maps the code to the whole sequence, so copied text keeps the selector.
-- A glyph used both for a sequence and for another text gets an alias code above the glyph count of the font, so each text is extracted correctly. A font with alias codes writes a `/CIDToGIDMap` stream instead of `/Identity`.
+- A glyph used both for a sequence and for another text gets an alias code (see above).
 
 Relevant methods:
 
@@ -146,13 +176,19 @@ Codepoints above U+FFFF do not fit that table and are stored in the definition f
 
 That key is only written when the font is converted with `--encoding_id=10`, which selects the format 12 cmap subtable.
 
-A font with a cmap format 14 subtable also stores its glyph count, its variation sequences (base, then selector, then glyph index) and the widths of their glyphs (keyed by glyph index):
+The glyph count of the font is stored under the `numGlyphs` key:
 
 ```json
-"numGlyphs": 8, "uvs": {"37002": {"917760": 6, "917761": 7}}, "gw": {"6": 1000, "7": 900}
+"numGlyphs": 8
 ```
 
-A font converted with an earlier version has no such keys and must be converted again to use its variation sequences.
+A font with a cmap format 14 subtable also stores its variation sequences (base, then selector, then glyph index) and the widths of their glyphs (keyed by glyph index):
+
+```json
+"uvs": {"37002": {"917760": 6, "917761": 7}}, "gw": {"6": 1000, "7": 900}
+```
+
+A font converted with an earlier version has no `uvs` and `gw` keys and must be converted again to use its variation sequences.
 
 ### Font lookup
 
@@ -313,6 +349,9 @@ The script:
 2. Installs the `util` dependencies, which download the font sources from GitHub.
 3. Clears `target/fonts/`.
 4. Runs `bulk_convert.php`, which scans the mirror package and writes converted fonts under `target/fonts/`.
+5. Records the build in `target/fonts/.buildinfo.json`: a hash of `src/`, `composer.json`, `util/composer.json`, the conversion scripts, the installed versions of the required packages and the iconv and mbstring availability, and the size of every generated file.
+
+When `target/fonts/.buildinfo.json` matches the current hash and every recorded file is present with its recorded size, the script exits without downloading or converting anything. Run `php util/build_fonts.php --force` to rebuild anyway. A failed conversion leaves no build record, so the next run starts over.
 
 It requires PHP, Composer and network access. It does not need make or a POSIX shell, so it also runs on Windows. In a repository clone the same step is available as `composer fonts` and `make fonts`.
 
@@ -322,11 +361,11 @@ When the package is installed as a dependency, run the script from its location 
 php vendor/tecnickcom/tc-lib-pdf-font/util/build_fonts.php
 ```
 
-The fonts are written to `vendor/tecnickcom/tc-lib-pdf-font/target/fonts/`. Composer replaces the package directory on update or reinstall, which removes them, so run the script again afterwards.
+The fonts are written to `vendor/tecnickcom/tc-lib-pdf-font/target/fonts/`. Composer replaces the package directory on update or reinstall, which removes them, so run the script again afterwards. Running it from a Composer hook after every install or update is cheap: it rebuilds only when this package has been replaced.
 
 Notes:
 
-- `build_fonts.php` takes no options. To write the fonts to another directory, run `php util/bulk_convert.php --outpath=/your/path/` after `build_fonts.php` has installed the `util` dependencies at least once.
+- `--force` is the only option of `build_fonts.php`. To write the fonts to another directory, run `php util/bulk_convert.php --outpath=/your/path/` after `build_fonts.php` has installed the `util` dependencies at least once.
 - `bulk_convert.php --indir=/your/fonts/` reads the font families from another directory, with one sub directory per family, instead of the mirror package.
 - `bulk_convert.php` also attempts OTF conversion via FontForge (`fontforge -script otf2ttf.ff ...`) before import. Without FontForge, OTF files are reported and skipped. The mirrored font set contains no OTF files.
 

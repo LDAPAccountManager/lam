@@ -231,6 +231,13 @@ $distributedParser = new DistributedParser();
 $claims = $distributedParser->fetch($client, $userInfo);
 ````
 
+Since 1.2.0, unsecured claim-source JWTs are rejected by default. If an application explicitly trusts an unsecured claim source, opt in when constructing either parser:
+
+```php
+$aggregatedParser = new AggregateParser(allowUnsecuredClaimSources: true);
+$distributedParser = new DistributedParser(allowUnsecuredClaimSources: true);
+```
+
 
 ## Using middlewares
 

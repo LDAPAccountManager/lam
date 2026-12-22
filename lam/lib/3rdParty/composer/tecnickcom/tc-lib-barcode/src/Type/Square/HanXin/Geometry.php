@@ -77,7 +77,7 @@ class Geometry
         $this->setInfoAreas();
         $alignment = Data::ALIGNMENT[$version] ?? [];
         if ($alignment !== []) {
-            $this->setAlignment($alignment[0] ?? 0, $alignment[1] ?? 0, $alignment[2] ?? 0);
+            $this->setAlignment($alignment[0], $alignment[1], $alignment[2]);
         }
     }
 

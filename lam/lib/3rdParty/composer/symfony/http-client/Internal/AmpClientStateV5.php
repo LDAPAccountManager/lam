@@ -13,6 +13,7 @@ namespace Symfony\Component\HttpClient\Internal;
 
 use Amp\ByteStream\ResourceStream;
 use Amp\Cancellation;
+use Amp\CancelledException;
 use Amp\DeferredFuture;
 use Amp\Future;
 use Amp\Http\Client\Connection\ConnectionLimitingPool;
@@ -46,6 +47,7 @@ final class AmpClientStateV5 extends ClientState
     public array $dnsCache = [];
     public int $responseCount = 0;
     public array $pushedResponses = [];
+    public array $streamingResponses = [];
 
     private array $clients = [];
     private \Closure $clientConfigurator;
@@ -88,7 +90,11 @@ final class AmpClientStateV5 extends ClientState
         }
 
         $request->addEventListener(new AmpListenerV5($info, $options['peer_fingerprint']['pin-sha256'] ?? [], $onProgress, $handle));
-        $request->setPushHandler(fn ($request, $response) => $this->handlePush($request, $response, $options));
+
+        if (0 < $this->maxPendingPushes) {
+            $origin = $request->getUri()->getScheme().'://'.$request->getUri()->getAuthority();
+            $request->setPushHandler(fn ($request, $response) => $this->handlePush($request, $response, $options, $origin));
+        }
 
         if (0 <= $bodySize = $request->hasHeader('content-length') ? (int) $request->getHeader('content-length') : $request->getBody()->getContentLength() ?? -1) {
             $info['upload_content_length'] = ((1 + $info['upload_content_length']) ?? 1) - 1 + $bodySize;
@@ -178,8 +184,21 @@ final class AmpClientStateV5 extends ClientState
         return $this->clients[$key] = [($this->clientConfigurator)(new PooledHttpClient($pool)), $handleConnector];
     }
 
-    private function handlePush(Request $request, Future $response, array $options): void
+    private function handlePush(Request $request, Future $response, array $options, string $origin): void
     {
+        // A pushed response that is never used fails when its parent stream is closed
+        $response->ignore();
+
+        $url = $request->getUri()->getScheme().'://'.$request->getUri()->getAuthority();
+
+        // amphp validates only the host of the pushed ":authority" header, not its port nor the ":scheme" one;
+        // let's restrict pushes to the origin of the parent request (same as curl).
+        if ($origin !== $url) {
+            $this->logger?->debug(\sprintf('Rejecting pushed response from "%s": server is not authoritative for "%s"', $origin, $url));
+
+            throw new CancelledException();
+        }
+
         $deferred = new DeferredFuture();
         $authority = $request->getUri()->getAuthority();
 
@@ -196,6 +215,13 @@ final class AmpClientStateV5 extends ClientState
             'bindto' => $options['bindto'],
             'local_cert' => $options['local_cert'],
             'local_pk' => $options['local_pk'],
+            'verify_peer' => $options['verify_peer'],
+            'verify_host' => $options['verify_host'],
+            'cafile' => $options['cafile'],
+            'capath' => $options['capath'],
+            'ciphers' => $options['ciphers'],
+            'peer_fingerprint' => $options['peer_fingerprint'],
+            'crypto_method' => $options['crypto_method'],
         ]];
 
         $deferred->getFuture()->await();

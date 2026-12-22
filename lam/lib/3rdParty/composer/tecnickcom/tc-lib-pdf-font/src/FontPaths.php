@@ -179,16 +179,28 @@ class FontPaths
      */
     public static function readFontFile(?ObjFile $fileHelper, string $file, bool $remote = false): string|false
     {
-        $helper = self::getPackageHelper();
-        if ($helper !== null && $helper->isAllowedFile($file)) {
-            return $helper->getLocalFileData($file);
-        }
-
-        if ($fileHelper === null) {
+        $helper = self::getFileHelper($fileHelper, $file);
+        if ($helper === null) {
             return false;
         }
 
-        return $remote ? $fileHelper->getFileData($file) : $fileHelper->getLocalFileData($file);
+        // a file of a package font directory is always local
+        return $remote && $helper === $fileHelper ? $helper->getFileData($file) : $helper->getLocalFileData($file);
+    }
+
+    /**
+     * Returns the file helper that reads a font file: the helper confined to the package
+     * font directories for a file inside them, otherwise $fileHelper.
+     *
+     * @internal
+     *
+     * @param ObjFile|null $fileHelper File helper for files outside the package font directories.
+     * @param string       $file       Font file path.
+     */
+    public static function getFileHelper(?ObjFile $fileHelper, string $file): ?ObjFile
+    {
+        $helper = self::getPackageHelper();
+        return $helper !== null && $helper->isAllowedFile($file) ? $helper : $fileHelper;
     }
 
     /**

@@ -94,9 +94,25 @@ final class NoPrivateNetworkHttpClient implements HttpClientInterface, LoggerAwa
         // Pass only the options given to this decorator and the ones it needs, so that the decorated client applies its default options to the others
         $options = array_intersect_key($options, $givenOptions + $this->configuredOptions + ['headers' => true, 'normalized_headers' => true, 'body' => true, 'resolve' => true, 'max_redirects' => true]);
 
+        // Credentials removed by the request must not be added back by the decorated client
+        foreach (['auth_basic', 'auth_bearer'] as $name) {
+            if (\array_key_exists($name, $givenOptions) && !$givenOptions[$name]) {
+                $options[$name] = null;
+            }
+        }
+
         if (!isset(self::normalizeHeaders($givenOptions['headers'] ?? [])['accept'])) {
             unset($options['normalized_headers']['accept']);
             $options['headers'] = array_merge([], ...array_values($options['normalized_headers']));
+        }
+
+        $defaultMaxRedirects = null;
+
+        if (!isset($givenOptions['max_redirects']) && !isset($this->configuredOptions['max_redirects'])) {
+            // The decorated client tells which limit it sets by default, since it must not follow redirects itself
+            $options['extra']['on_default_max_redirects'] = static function (int $maxRedirects) use (&$defaultMaxRedirects): void {
+                $defaultMaxRedirects = $defaultMaxRedirects ?? $maxRedirects;
+            };
         }
 
         $redirectHeaders = parse_url($url['authority']);
@@ -139,7 +155,7 @@ final class NoPrivateNetworkHttpClient implements HttpClientInterface, LoggerAwa
 
         $noAuthOptions = $this->noAuthOptions;
 
-        return new AsyncResponse($this->client, $method, $url, $options, static function (ChunkInterface $chunk, AsyncContext $context) use (&$method, &$options, $maxRedirects, &$redirectHeaders, $noAuthOptions, $subnets, $ipFlags, $dnsCache, $bodyOffset): \Generator {
+        return new AsyncResponse($this->client, $method, $url, $options, static function (ChunkInterface $chunk, AsyncContext $context) use (&$method, &$options, $maxRedirects, &$defaultMaxRedirects, &$redirectHeaders, $noAuthOptions, $subnets, $ipFlags, $dnsCache, $bodyOffset): \Generator {
             if (null !== $chunk->getError() || $chunk->isTimeout() || !$chunk->isFirst()) {
                 yield $chunk;
 
@@ -148,7 +164,9 @@ final class NoPrivateNetworkHttpClient implements HttpClientInterface, LoggerAwa
 
             $statusCode = $context->getStatusCode();
 
-            if ($statusCode < 300 || 400 <= $statusCode || null === $url = $context->getInfo('redirect_url')) {
+            $maxRedirects = $defaultMaxRedirects ?? $maxRedirects;
+
+            if ($statusCode < 300 || 400 <= $statusCode || 0 >= $maxRedirects || null === $url = $context->getInfo('redirect_url')) {
                 $context->passthru();
 
                 yield $chunk;
@@ -156,6 +174,8 @@ final class NoPrivateNetworkHttpClient implements HttpClientInterface, LoggerAwa
                 return;
             }
 
+            // Redirect targets are not URI templates
+            $url = strtr($url, ['{' => '%7B', '}' => '%7D']);
             $host = parse_url($url, \PHP_URL_HOST);
             $ip = self::dnsResolve($dnsCache, $host, $ipFlags, $options);
             self::ipCheck($ip, $subnets, $ipFlags, $host, $url);
@@ -212,6 +232,7 @@ final class NoPrivateNetworkHttpClient implements HttpClientInterface, LoggerAwa
         $clone = clone $this;
         $clone->client = $this->client->withOptions($options);
         $clone->defaultOptions = self::mergeDefaultOptions($options, $this->defaultOptions);
+        $clone->defaultOptions['query'] = self::mergeDefaultQuery($clone->defaultOptions['query'], $this->defaultOptions['query'] ?? []);
         $clone->configuredOptions = $options + $this->configuredOptions;
 
         return $clone;
@@ -228,7 +249,10 @@ final class NoPrivateNetworkHttpClient implements HttpClientInterface, LoggerAwa
 
     private static function dnsResolve(\ArrayObject $dnsCache, string $host, int $ipFlags, array &$options): string
     {
-        if ($ip = filter_var(trim($host, '[]'), \FILTER_VALIDATE_IP) ?: $options['resolve'][$host] ?? false) {
+        // The zone identifier of an IPv6 literal isn't part of the address that transports connect to
+        $ip = '[' === ($host[0] ?? '') ? strstr(substr($host, 1, -1).'%', '%', true) : $host;
+
+        if ($ip = filter_var($ip, \FILTER_VALIDATE_IP) ?: $options['resolve'][$host] ?? false) {
             return $ip;
         }
 

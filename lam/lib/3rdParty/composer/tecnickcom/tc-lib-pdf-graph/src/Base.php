@@ -99,6 +99,14 @@ abstract class Base
     public const IDMATRIX = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
 
     /**
+     * Half side of the square, centred on the origin of the space where a
+     * transparent gradient is painted, that its soft mask covers.
+     *
+     * @var float
+     */
+    protected const GRADIENTMASKSPAN = 1_000_000.0;
+
+    /**
      * PDF graphics state save operator.
      *
      * @var string
@@ -815,12 +823,12 @@ abstract class Base
                 }
 
                 $oid = ++$this->pon;
-                $pwidth = $this->pagew * $this->kunit;
-                $pheight = $this->pageh * $this->kunit;
-                $rect = \sprintf('%F %F', $pwidth, $pheight);
+                $span = self::GRADIENTMASKSPAN;
+                $rect = \sprintf('%F %F %F %F', -$span, -$span, 2 * $span, 2 * $span);
+                $bbox = \sprintf('%F %F %F %F', -$span, -$span, $span, $span);
 
                 $out .= $oid . ' 0 obj' . "\n" . '<< /Type /XObject /Subtype /Form /FormType 1';
-                $stream = 'q /a0 gs /Pattern cs /p' . $idgs . ' scn 0 0 ' . $rect . ' re f Q';
+                $stream = 'q /a0 gs /Pattern cs /p' . $idgs . ' scn ' . $rect . ' re f Q';
                 if ($this->compress) {
                     $cmpstream = \gzcompress($stream);
                     if ($cmpstream !== false) {
@@ -833,8 +841,8 @@ abstract class Base
                 $out .=
                     ' /Length '
                     . \strlen($stream)
-                    . ' /BBox [0 0 '
-                    . $rect
+                    . ' /BBox ['
+                    . $bbox
                     . ']'
                     . ' /Group << /Type /Group /S /Transparency /CS /DeviceGray >>'
                     . ' /Resources <<'

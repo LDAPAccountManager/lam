@@ -20,6 +20,8 @@ namespace Com\Tecnick\Pdf;
 use Com\Tecnick\Pdf\Exception as PdfException;
 use Com\Tecnick\Pdf\Font\Stack as ObjFont;
 use Com\Tecnick\Pdf\Page\Settings as PageSettings;
+use Com\Tecnick\Pdf\Shaping\ShapedContent;
+use Com\Tecnick\Pdf\Shaping\ShapedRun;
 use Com\Tecnick\Unicode\Bidi;
 use Com\Tecnick\Unicode\Data\Constant as UnicodeConstant;
 use Com\Tecnick\Unicode\Data\LineBreak;
@@ -370,6 +372,37 @@ abstract class Text extends \Com\Tecnick\Pdf\Cell
      * @var array<string, float>
      */
     protected array $stringWidthCache = [];
+
+    /**
+     * Maximum number of entries of the prepared text cache.
+     */
+    protected const PREPARED_TEXT_CACHE_SIZE = 64;
+
+    /**
+     * Maximum total key length, in bytes, of the prepared text cache.
+     */
+    protected const PREPARED_TEXT_CACHE_BYTES = 16_384;
+
+    /**
+     * Results of prepareText(): cleaned text, codepoints, dimensions, base direction, Bidi
+     * levels and the warnings raised, indexed by getPreparedTextKey().
+     *
+     * @var array<string, array{string, array<int, int>, TTextDims, bool, TBidiLevels, list<string>}>
+     */
+    protected array $preparedText = [];
+
+    /**
+     * Total key length, in bytes, of the prepared text cache.
+     */
+    protected int $preparedTextBytes = 0;
+
+    /**
+     * Warning messages recorded since a capture started (see prepareText()), or null when
+     * no capture is active.
+     *
+     * @var ?list<string>
+     */
+    protected ?array $warningCapture = null;
 
     /**
      * Default value for $dim array.
@@ -3193,6 +3226,297 @@ abstract class Text extends \Com\Tecnick\Pdf\Cell
     }
 
     /**
+     * Returns the PDF code to draw a shaped run on one line with the current font.
+     *
+     * The current font must be a TrueTypeUnicode font converted from the font program the
+     * run was shaped with. Each glyph is recorded with its text for text extraction. The
+     * character spacing of the font does not apply within the run; the stretching does.
+     * When the run text is not empty and the PDF version is 1.5 or later, the run is
+     * wrapped in a Span marked-content sequence with the run text as ActualText.
+     * The content is not tagged: tagged documents use addShapedTextLine().
+     * The last bounding box (getLastBBox()) is set to the run.
+     *
+     * See doc/SHAPED_TEXT.md.
+     *
+     * @param ShapedRun $run         Shaped run.
+     * @param float     $posx        X position of the run start, in user units.
+     * @param float     $posy        Y position of the baseline, in user units.
+     * @param float     $strokewidth Stroke width.
+     * @param float     $rise        Text rise of the baseline.
+     * @param bool      $fill        If true fills the text.
+     * @param bool      $stroke      If true stroke the text.
+     * @param bool      $underline   If true underline the text.
+     * @param bool      $linethrough If true line through the text.
+     * @param bool      $overline    If true overline the text.
+     * @param bool      $clip        If true activate clipping mode.
+     *
+     * @throws PdfException if the current font does not encode its text as glyph indices.
+     * @throws \Com\Tecnick\Pdf\Font\Exception if a glyph index is outside the font.
+     * @throws \Com\Tecnick\Pdf\Page\Exception
+     * @throws \Com\Tecnick\Unicode\Exception
+     */
+    public function getShapedTextLine(
+        ShapedRun $run,
+        float $posx = 0,
+        float $posy = 0,
+        float $strokewidth = 0,
+        float $rise = 0,
+        bool $fill = true,
+        bool $stroke = false,
+        bool $underline = false,
+        bool $linethrough = false,
+        bool $overline = false,
+        bool $clip = false,
+    ): string {
+        $out = $this->getOutShapedTextLine(
+            $run,
+            $posx,
+            $posy,
+            $strokewidth,
+            $rise,
+            $fill,
+            $stroke,
+            $underline,
+            $linethrough,
+            $overline,
+            $clip,
+        );
+        if ($run->getText() === '' || \version_compare($this->pdfver, '1.5', '<')) {
+            return $out;
+        }
+
+        return (
+            '/Span <</ActualText '
+            . $this->formatPdfUaActualText($run->getText())
+            . '>> BDC'
+            . "\n"
+            . $out
+            . 'EMC'
+            . "\n"
+        );
+    }
+
+    /**
+     * Draws a shaped run on one line of a page with the current font.
+     *
+     * Same as getShapedTextLine(). In tagged mode (PDF/UA, PDF/A level A) the content is
+     * also tagged. An explicit page is selected while drawing, and the previous page is
+     * selected again.
+     *
+     * See doc/SHAPED_TEXT.md.
+     *
+     * @param ShapedRun $run         Shaped run.
+     * @param int       $pid         Page index. Omit or set it to -1 for the current page ID.
+     * @param float     $posx        X position of the run start, in user units.
+     * @param float     $posy        Y position of the baseline, in user units.
+     * @param float     $strokewidth Stroke width.
+     * @param float     $rise        Text rise of the baseline.
+     * @param bool      $fill        If true fills the text.
+     * @param bool      $stroke      If true stroke the text.
+     * @param bool      $underline   If true underline the text.
+     * @param bool      $linethrough If true line through the text.
+     * @param bool      $overline    If true overline the text.
+     * @param bool      $clip        If true activate clipping mode.
+     *
+     * @throws PdfException if the current font does not encode its text as glyph indices.
+     * @throws \Com\Tecnick\Pdf\Font\Exception if a glyph index is outside the font.
+     * @throws \Com\Tecnick\Pdf\Page\Exception
+     * @throws \Com\Tecnick\Unicode\Exception
+     */
+    public function addShapedTextLine(
+        ShapedRun $run,
+        int $pid = -1,
+        float $posx = 0,
+        float $posy = 0,
+        float $strokewidth = 0,
+        float $rise = 0,
+        bool $fill = true,
+        bool $stroke = false,
+        bool $underline = false,
+        bool $linethrough = false,
+        bool $overline = false,
+        bool $clip = false,
+    ): void {
+        $cpid = (int) $this->page->getPageId();
+        $tpid = $pid < 0 ? $cpid : $pid;
+        if ($tpid !== $cpid) {
+            $this->setCurrentPage($tpid);
+        }
+
+        try {
+            $out = $this->getShapedTextLine(
+                $run,
+                $posx,
+                $posy,
+                $strokewidth,
+                $rise,
+                $fill,
+                $stroke,
+                $underline,
+                $linethrough,
+                $overline,
+                $clip,
+            );
+            $this->page->addContent($this->tagPdfUaTextContent($out, $tpid), $tpid);
+        } finally {
+            if ($tpid !== $cpid) {
+                $this->setCurrentPage($cpid);
+            }
+        }
+    }
+
+    /**
+     * Returns the width of a shaped run drawn with the current font, in user units.
+     *
+     * The width is the sum of the horizontal advances, at the current font size and
+     * stretching.
+     *
+     * See doc/SHAPED_TEXT.md.
+     *
+     * @param ShapedRun $run Shaped run.
+     *
+     * @throws PdfException if the current font does not encode its text as glyph indices.
+     * @throws \Com\Tecnick\Pdf\Font\Exception
+     */
+    public function getShapedTextWidth(ShapedRun $run): float
+    {
+        $upem = $this->getShapedRunUnitsPerEm($run);
+        $curfont = $this->font->getCurrentFont();
+
+        return $this->toUnit(($run->getAdvance() * $curfont['size'] * $curfont['stretching']) / $upem);
+    }
+
+    /**
+     * Returns the text object of a shaped run and its decorations, with no ActualText.
+     *
+     * @param ShapedRun $run         Shaped run.
+     * @param float     $posx        X position of the run start, in user units.
+     * @param float     $posy        Y position of the baseline, in user units.
+     * @param float     $strokewidth Stroke width.
+     * @param float     $rise        Text rise of the baseline.
+     * @param bool      $fill        If true fills the text.
+     * @param bool      $stroke      If true stroke the text.
+     * @param bool      $underline   If true underline the text.
+     * @param bool      $linethrough If true line through the text.
+     * @param bool      $overline    If true overline the text.
+     * @param bool      $clip        If true activate clipping mode.
+     *
+     * @throws PdfException if the current font does not encode its text as glyph indices.
+     * @throws \Com\Tecnick\Pdf\Font\Exception if a glyph index is outside the font.
+     * @throws \Com\Tecnick\Pdf\Page\Exception
+     * @throws \Com\Tecnick\Unicode\Exception
+     */
+    protected function getOutShapedTextLine(
+        ShapedRun $run,
+        float $posx,
+        float $posy,
+        float $strokewidth,
+        float $rise,
+        bool $fill,
+        bool $stroke,
+        bool $underline,
+        bool $linethrough,
+        bool $overline,
+        bool $clip,
+    ): string {
+        $upem = $this->getShapedRunUnitsPerEm($run);
+        $glyphs = $run->getGlyphs();
+        $widths = [];
+        foreach ($glyphs as $glyph) {
+            $widths[] = (float) $this->font->getCurrentGlyphWidth($glyph->gid);
+        }
+
+        $texts = $run->getGlyphTexts();
+        $codes = [];
+        foreach ($glyphs as $idx => $glyph) {
+            $codes[] = $this->getShapedGlyphCode($glyph->gid, $texts[$idx] ?? '');
+        }
+
+        $curfont = $this->font->getCurrentFont();
+        $this->bbox = $this->getNextBBoxList($this->bbox, [
+            'x' => $posx,
+            'y' => $posy - $this->toUnit($curfont['ascent']),
+            'w' => $this->toUnit(($run->getAdvance() * $curfont['size'] * $curfont['stretching']) / $upem),
+            'h' => $this->toUnit($curfont['height']),
+        ]);
+
+        return $this->getOutTextLineObject(
+            ShapedContent::getOperators($run, $codes, $widths, $upem, $curfont['size'], $this->toPoints($rise)),
+            $posx,
+            $posy,
+            $strokewidth,
+            0,
+            0,
+            0,
+            0,
+            $fill,
+            $stroke,
+            $underline,
+            $linethrough,
+            $overline,
+            $clip,
+        );
+    }
+
+    /**
+     * Returns the run units in one em of a shaped run drawn with the current font.
+     *
+     * @param ShapedRun $run Shaped run.
+     *
+     * @throws PdfException if the current font does not encode its text as glyph indices.
+     * @throws \Com\Tecnick\Pdf\Font\Exception
+     */
+    protected function getShapedRunUnitsPerEm(ShapedRun $run): float
+    {
+        if (!$this->font->isCurrentGidEncoded()) {
+            throw new PdfException('Shaped text needs a TrueTypeUnicode font that encodes its text as glyph indices');
+        }
+
+        $upem = $run->getUnitsPerEm();
+
+        return $upem > 0 ? $upem : (float) $this->font->getCurrentUnitsPerEm();
+    }
+
+    /**
+     * Records a glyph of a shaped run with its text and returns its character code,
+     * or null when the glyph is not shown.
+     *
+     * Glyph 0 (.notdef) is not shown when the active conformance mode forbids it.
+     *
+     * @param int    $gid  Glyph index.
+     * @param string $text UTF-8 text the glyph extracts as.
+     *
+     * @throws \Com\Tecnick\Pdf\Font\Exception
+     * @throws \Com\Tecnick\Unicode\Exception
+     */
+    protected function getShapedGlyphCode(int $gid, string $text): ?int
+    {
+        if ($gid === 0) {
+            if ($this->forbidsUnmappedGlyphs()) {
+                $this->addWarning(
+                    'The active conformance mode forbids a glyph with no Unicode mapping:'
+                    . ' the glyph 0 (.notdef) of a shaped run was not drawn',
+                );
+                return null;
+            }
+
+            return 0;
+        }
+
+        $ordarr = $text === '' ? [] : \array_values($this->uniconv->strToOrdArr($text));
+        $code = $this->font->addCurrentGlyph($gid, $ordarr);
+        if ($this->font->getCurrentCodeText($code) !== $ordarr) {
+            $this->addWarning(\sprintf(
+                'The current font has no free character code for another text of the glyph %d:'
+                . ' the glyph extracts as the text it was first recorded with',
+                $gid,
+            ));
+        }
+
+        return $code;
+    }
+
+    /**
      * Determine the paragraph base direction (RTL or LTR) from the logical
      * (pre-Bidi) codepoints: an explicit $forcedir wins, otherwise the first
      * strong character (UBA rules P2/P3) decides, otherwise the document
@@ -3235,6 +3559,10 @@ abstract class Text extends \Com\Tecnick\Pdf\Cell
      * reordering, $bidi holds the embedding levels used to reorder each line
      * after line breaking (see getVisualLineOrdArr()).
      *
+     * The result is cached by getPreparedTextKey(). A cached result repeats the warnings
+     * raised when it was computed. The codepoints added to the font subset are not added
+     * again: the key holds the font key, and they are recorded on that font.
+     *
      * @param string          $txt      Clean text string to be processed.
      * @param array<int, int> $ordarr   Array of UTF-8 codepoints (integer values).
      * @param TTextDims $dim Array of dimensions
@@ -3264,18 +3592,150 @@ abstract class Text extends \Com\Tecnick\Pdf\Cell
             return;
         }
 
+        $key = $this->getPreparedTextKey($txt, $forcedir);
+        $cached = $this->preparedText[$key] ?? null;
+        if ($cached !== null) {
+            [$txt, $ordarr, $dim, $baseRtl, $bidi, $warnings] = $cached;
+            foreach ($warnings as $warning) {
+                $this->addWarning($warning);
+            }
+
+            return;
+        }
+
+        $outer = $this->warningCapture;
+        $this->warningCapture = [];
+        try {
+            $this->buildPreparedText($txt, $ordarr, $dim, $forcedir, $baseRtl, $bidi);
+            $warnings = $this->warningCapture ?? [];
+        } finally {
+            $captured = $this->warningCapture ?? [];
+            $this->warningCapture = $outer === null ? null : [...$outer, ...$captured];
+        }
+
+        $this->storePreparedText($key, [$txt, $ordarr, $dim, $baseRtl, $bidi, $warnings]);
+    }
+
+    /**
+     * Store a prepareText() result. The cache is emptied before it exceeds
+     * PREPARED_TEXT_CACHE_SIZE entries or PREPARED_TEXT_CACHE_BYTES key bytes;
+     * a longer key is not stored.
+     *
+     * @param string $key Key from getPreparedTextKey().
+     * @param array{string, array<int, int>, TTextDims, bool, TBidiLevels, list<string>} $entry Result.
+     */
+    protected function storePreparedText(string $key, array $entry): void
+    {
+        $size = \strlen($key);
+        if ($size > self::PREPARED_TEXT_CACHE_BYTES) {
+            return;
+        }
+
+        if (
+            \count($this->preparedText) >= self::PREPARED_TEXT_CACHE_SIZE
+            || ($this->preparedTextBytes + $size) > self::PREPARED_TEXT_CACHE_BYTES
+        ) {
+            $this->resetPreparedTextCache();
+        }
+
+        $this->preparedText[$key] = $entry;
+        $this->preparedTextBytes += $size;
+    }
+
+    /**
+     * Empty the prepared text cache.
+     */
+    protected function resetPreparedTextCache(): void
+    {
+        $this->preparedText = [];
+        $this->preparedTextBytes = 0;
+    }
+
+    /**
+     * Record a conformance warning, ignoring duplicates, and add it to the active capture.
+     */
+    #[\Override]
+    protected function addWarning(string $message): void
+    {
+        if ($message !== '' && $this->warningCapture !== null) {
+            $this->warningCapture[] = $message;
+        }
+
+        parent::addWarning($message);
+    }
+
+    /**
+     * Returns the key of the prepareText() result: the text, the forced and default
+     * directions, the cleanup state, the Unicode mode, the unmapped glyph mode and the
+     * current font, size, spacing and stretching. The other settings that change the
+     * result clear the cache when they change.
+     *
+     * @param string $txt      Text to prepare.
+     * @param string $forcedir Forced direction.
+     *
+     * @throws \Com\Tecnick\Pdf\Font\Exception
+     */
+    protected function getPreparedTextKey(string $txt, string $forcedir): string
+    {
+        $font = $this->font->getCurrentFont();
+        return (
+            $font['key']
+            . '|'
+            . $font['size']
+            . '|'
+            . $font['spacing']
+            . '|'
+            . $font['stretching']
+            . '|'
+            . $forcedir
+            . '|'
+            . ($this->rtl ? 'R' : 'L')
+            . ($this->isunicode ? 'U' : 'B')
+            . ($this->dropsUnmappedOrds() ? 'D' : 'K')
+            . $this->getTextCleanupKey()
+            . '|'
+            . $txt
+        );
+    }
+
+    /**
+     * Computes the prepareText() result.
+     *
+     * @param string          $txt      Text string to be processed.
+     * @param array<int, int> $ordarr   Out-param: codepoints in logical order.
+     * @param TTextDims       $dim      Out-param: dimensions.
+     * @param string          $forcedir If 'R' forces RTL, if 'L' forces LTR.
+     * @param bool            $baseRtl  Out-param: true when the paragraph base direction is RTL.
+     * @param TBidiLevels     $bidi     Out-param: Bidi levels of $ordarr.
+     *
+     * @throws \Com\Tecnick\Pdf\Font\Exception
+     * @throws \Com\Tecnick\Unicode\Exception
+     */
+    protected function buildPreparedText(
+        string &$txt,
+        array &$ordarr,
+        array &$dim,
+        string $forcedir,
+        bool &$baseRtl,
+        array &$bidi,
+    ): void {
         $txt = $this->cleanupText($txt);
         /** @var array<int, int> $ordarr */
         $ordarr = \array_values($this->uniconv->strToOrdArr($txt));
 
         if ($this->isunicode && !$this->font->isCurrentByteFont()) {
             $baseRtl = $this->isOrdArrBaseRtl($ordarr, $forcedir);
-            // the line break controls stay in the text, for the line breaking
-            $bidiobj = new Bidi($txt, null, $ordarr, $forcedir, true, true);
-            /** @var array<int, int> $ordarr */
-            $ordarr = \array_values($bidiobj->getLogicalOrdArray());
-            $bidi = $this->getPageAliasBidiLevels($ordarr, $this->getTextBidiLevels($bidiobj));
-            [$ordarr, $bidi] = $this->mapOrdArrByLevelRun($ordarr, $bidi, $this->replaceUnicodeChars(...));
+            if (Bidi::isLtrIdentity($ordarr, $forcedir, true)) {
+                // the bidirectional algorithm would return the text with every level at 0
+                $ordarr = \array_values($this->replaceUnicodeChars($ordarr));
+            } else {
+                // the line break controls stay in the text, for the line breaking
+                $bidiobj = new Bidi($txt, null, $ordarr, $forcedir, true, true);
+                /** @var array<int, int> $ordarr */
+                $ordarr = \array_values($bidiobj->getLogicalOrdArray());
+                $bidi = $this->getPageAliasBidiLevels($ordarr, $this->getTextBidiLevels($bidiobj));
+                [$ordarr, $bidi] = $this->mapOrdArrByLevelRun($ordarr, $bidi, $this->replaceUnicodeChars(...));
+            }
         }
 
         if ($this->dropsUnmappedOrds()) {
@@ -4016,14 +4476,78 @@ abstract class Text extends \Com\Tecnick\Pdf\Cell
 
         $width = $width > 0 ? $width : 0;
         $curfont = $this->font->getCurrentFont();
+        $this->bbox = $this->getNextBBoxList($this->bbox, [
+            'x' => $posx,
+            'y' => $posy - $this->toUnit($curfont['ascent']),
+            'w' => $width,
+            'h' => $this->toUnit($curfont['height']),
+        ]);
+
+        $out = $this->getJustifiedString($txt, $ordarr, $dim, $width);
+
+        return $this->getOutTextLineObject(
+            $out,
+            $posx,
+            $posy,
+            $strokewidth,
+            $wordspacing,
+            $curfont['spacing'],
+            $leading,
+            $rise,
+            $fill,
+            $stroke,
+            $underline,
+            $linethrough,
+            $overline,
+            $clip,
+        );
+    }
+
+    /**
+     * Returns the text object of a line and its decorations.
+     *
+     * The decorations are drawn along the last bounding box.
+     *
+     * @param string $showing     Text showing operators.
+     * @param float  $posx        X position of the baseline start.
+     * @param float  $posy        Y position of the baseline.
+     * @param float  $strokewidth Stroke width.
+     * @param float  $wordspacing Word spacing.
+     * @param float  $charspacing Character spacing in points.
+     * @param float  $leading     Leading.
+     * @param float  $rise        Text rise.
+     * @param bool   $fill        If true fills the text.
+     * @param bool   $stroke      If true stroke the text.
+     * @param bool   $underline   If true underline the text.
+     * @param bool   $linethrough If true line through the text.
+     * @param bool   $overline    If true overline the text.
+     * @param bool   $clip        If true activate clipping mode.
+     *
+     * @throws \Com\Tecnick\Pdf\Font\Exception
+     * @throws \Com\Tecnick\Pdf\Page\Exception
+     */
+    protected function getOutTextLineObject(
+        string $showing,
+        float $posx,
+        float $posy,
+        float $strokewidth,
+        float $wordspacing,
+        float $charspacing,
+        float $leading,
+        float $rise,
+        bool $fill,
+        bool $stroke,
+        bool $underline,
+        bool $linethrough,
+        bool $overline,
+        bool $clip,
+    ): string {
+        $curfont = $this->font->getCurrentFont();
         /**
          * @var array{
-         *     ascent: float,
          *     fakestyle: string,
-         *     height: float,
          *     outraw: string,
          *     size: float,
-         *     spacing: float,
          *     stretching: float,
          *     ut: float,
          * } $curfont
@@ -4037,20 +4561,11 @@ abstract class Text extends \Com\Tecnick\Pdf\Cell
             $strokewidth = \max($strokewidth, $this->toUnit($curfont['size'] / self::SYNTHETIC_BOLD_DIVISOR));
         }
 
-        $this->bbox = $this->getNextBBoxList($this->bbox, [
-            'x' => $posx,
-            'y' => $posy - $this->toUnit($curfont['ascent']),
-            'w' => $width,
-            'h' => $this->toUnit($curfont['height']),
-        ]);
-
-        $out = $this->getJustifiedString($txt, $ordarr, $dim, $width);
-
         // The glyph origin sits on the baseline, so the shear leans the ascenders to the
         // right and the descenders to the left, as a real italic does.
         $out = $synth['shear'] === 0.0
-            ? $this->getOutTextPosXY($out, $posx, $posy, 'Td')
-            : $this->getOutTextPosMatrix($out, [
+            ? $this->getOutTextPosXY($showing, $posx, $posy, 'Td')
+            : $this->getOutTextPosMatrix($showing, [
                 1.0,
                 0.0,
                 $synth['shear'],
@@ -4063,7 +4578,7 @@ abstract class Text extends \Com\Tecnick\Pdf\Cell
         $out = $this->getOutTextStateOperatorw($out, $this->toPoints($strokewidth), $stroke);
         $out = $this->getOutTextStateOperatorTr($out, $trmode);
         $out = $this->getOutTextStateOperatorTw($out, $this->toPoints($wordspacing));
-        $out = $this->getOutTextStateOperatorTc($out, $curfont['spacing']);
+        $out = $this->getOutTextStateOperatorTc($out, $charspacing);
         $out = $this->getOutTextStateOperatorTz($out, $curfont['stretching']);
         $out = $this->getOutTextStateOperatorTL($out, $this->toPoints($leading));
         $out = $this->getOutTextStateOperatorTs($out, $this->toPoints($rise));
@@ -5111,6 +5626,7 @@ abstract class Text extends \Com\Tecnick\Pdf\Cell
     {
         $this->hyphen_patterns = $patterns;
         $this->stringWidthCache = [];
+        $this->resetPreparedTextCache();
     }
 
     /**
@@ -5180,6 +5696,7 @@ abstract class Text extends \Com\Tecnick\Pdf\Cell
     {
         $this->autozerowidthbreaks = $enabled;
         $this->stringWidthCache = [];
+        $this->resetPreparedTextCache();
     }
 
     /**
@@ -5192,6 +5709,7 @@ abstract class Text extends \Com\Tecnick\Pdf\Cell
     {
         $this->ideographicbreaks = $enabled;
         $this->stringWidthCache = [];
+        $this->resetPreparedTextCache();
     }
 
     /**
@@ -5204,6 +5722,7 @@ abstract class Text extends \Com\Tecnick\Pdf\Cell
     {
         $this->hyphenbreaks = $enabled;
         $this->stringWidthCache = [];
+        $this->resetPreparedTextCache();
     }
 
     /**

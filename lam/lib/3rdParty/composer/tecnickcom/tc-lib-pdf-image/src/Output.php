@@ -253,7 +253,10 @@ abstract class Output
 
                     unset($mask, $plain);
                 } else {
-                    $out .= $this->getOutImage($img, $this->cache[$key]);
+                    /** @var ImageRawData $data */
+                    $data = &$this->cache[$key];
+                    $out .= $this->getOutImage($img, $data);
+                    unset($data);
                 }
             }
 

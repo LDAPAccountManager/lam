@@ -58,13 +58,7 @@ trait Document
             return \substr($img, 1);
         }
 
-        $imgpath = $img;
-        if (!\str_contains($img, '://')) {
-            $realPath = \realpath($img);
-            if (\is_string($realPath) && $realPath !== '') {
-                $imgpath = $realPath;
-            }
-        }
+        $imgpath = \str_contains($img, '://') ? $img : $this->getSVGLocalPath($img);
 
         $fileHelper = $useMarkupResources ? $this->markupFile : $this->file;
         $data = $fileHelper->getFileData($imgpath);
@@ -131,7 +125,6 @@ trait Document
         if (
             !\is_array($vals)
             || \count($vals) !== 4
-            || !isset($vals[0], $vals[1], $vals[2], $vals[3])
             || !\is_numeric($vals[0])
             || !\is_numeric($vals[1])
             || !\is_numeric($vals[2])
@@ -231,7 +224,7 @@ trait Document
         }
 
         $asr = \preg_split('/[\t\n\x0B\f\r ]+/s', $aspectRatio);
-        if (!\is_array($asr) || \count($asr) < 1) {
+        if (!\is_array($asr)) {
             return $out;
         }
         switch (\count($asr)) {
@@ -242,7 +235,7 @@ trait Document
                 }
                 break;
             case 2:
-                if (isset($asr[0], $asr[1])) {
+                if (isset($asr[1])) {
                     $out['ar_align'] = $asr[0];
                     $out['ar_ms'] = $asr[1];
                 }
@@ -458,6 +451,11 @@ trait Document
     /**
      * Add a new SVG image and return its object ID.
      *
+     * Relative image references resolve against the directory of the SVG file or URL;
+     * SVG data ('@') has no base directory. Nested SVG images are limited by
+     * SVGMAXIMAGEDEPTH, SVGMAXIMAGECOUNT and SVGMAXIMAGEBYTES per top-level call, and a
+     * source already open in the chain of nested images is refused.
+     *
      * @param string $img The path to the SVG file, or the SVG image data prefixed with '@'.
      * @param float $posx X position in user units.
      * @param float $posy Y position in user units.
@@ -467,7 +465,7 @@ trait Document
      *
      * @return int The SVG object ID.
      *
-     * @throws PdfException If SVG data is invalid or parsing fails.
+     * @throws PdfException If SVG data is invalid, parsing fails, or a nested image limit is reached.
      * @throws \Com\Tecnick\File\Exception If the SVG file cannot be read.
      * @throws \Com\Tecnick\Pdf\Page\Exception If page dimensions cannot be read.
      */
@@ -480,21 +478,231 @@ trait Document
         float $pageheight = 0.0,
         bool $useMarkupResources = false,
     ): int {
-        if ($pageheight <= 0.0) {
-            $pageheight = $this->page->getPage()['height'];
+        $nested = $this->svgnest['chain'] !== [];
+        if ($nested) {
+            if (\count($this->svgnest['chain']) > static::SVGMAXIMAGEDEPTH) {
+                throw new PdfException(self::SVGNESTDEPTH);
+            }
+            ++$this->svgnest['count'];
+            if ($this->svgnest['count'] > static::SVGMAXIMAGECOUNT) {
+                throw new PdfException(self::SVGNESTCOUNT);
+            }
         }
-        $prevPageHeight = $this->graph->setPageHeight($pageheight);
 
-        $imgdir = \dirname($img);
-        if ($imgdir === '.') {
-            $imgdir = '';
+        $src = $this->getSVGSource($img, $useMarkupResources, $nested);
+
+        if ($nested) {
+            if (isset($this->svgnest['chain'][$src['key']])) {
+                throw new PdfException(self::SVGNESTCYCLE);
+            }
+            $this->svgnest['bytes'] += \strlen($src['data']);
+            if ($this->svgnest['bytes'] > static::SVGMAXIMAGEBYTES) {
+                throw new PdfException(self::SVGNESTBYTES);
+            }
         }
 
-        $data = $this->getRawSVGData($img, $useMarkupResources);
+        $this->svgnest['chain'][$src['key']] = true;
+        try {
+            return $this->addSVGData(
+                $src['data'],
+                $src['dir'],
+                $posx,
+                $posy,
+                $width,
+                $height,
+                $pageheight,
+                $useMarkupResources,
+            );
+        } finally {
+            unset($this->svgnest['chain'][$src['key']]);
+            if (!$nested) {
+                $this->svgnest = self::SVGNESTDEF;
+            }
+        }
+    }
+
+    /**
+     * Return the data, the base directory and the source key of an SVG image.
+     *
+     * The key is the resolved path, the URL, or a hash of the SVG data. A nested local
+     * reference must pass the file helper validation before it is resolved, and the data
+     * of nested sources is read once per top-level addSVG() call.
+     *
+     * @param string $img The path to the SVG file, a URL, or the SVG image data prefixed with '@'.
+     * @param bool $useMarkupResources True to read with the markup resource file helper.
+     * @param bool $nested True for an SVG loaded by an <image> element of another SVG.
+     *
+     * @return array{data: string, dir: string, key: string}
+     *
+     * @throws PdfException If the source is refused, unreadable or empty.
+     * @throws \Com\Tecnick\File\Exception If a remote transfer is aborted.
+     */
+    protected function getSVGSource(string $img, bool $useMarkupResources, bool $nested): array
+    {
+        if ($img === '' || $img === '@') {
+            throw new PdfException('Invalid SVG');
+        }
+
+        if ($img[0] === '@') {
+            $data = \substr($img, 1);
+            return ['data' => $data, 'dir' => '', 'key' => 'data:' . \hash('xxh128', $data)];
+        }
+
+        $fileHelper = $useMarkupResources ? $this->markupFile : $this->file;
+        if (\str_contains($img, '://')) {
+            $key = $img;
+        } elseif ($nested) {
+            $key = $fileHelper->resolveLocalPath($img);
+            if (!$fileHelper->isAllowedFile($key)) {
+                throw new PdfException('Invalid SVG');
+            }
+        } else {
+            $key = $this->getSVGLocalPath($img);
+        }
+
+        if ($nested && isset($this->svgnest['cache'][$key])) {
+            $data = $this->svgnest['cache'][$key];
+        } else {
+            $data = $fileHelper->getFileData($key);
+            $data = \is_string($data) ? $data : '';
+            if ($nested) {
+                $this->svgnest['cache'][$key] = $data;
+            }
+        }
+
         if ($data === '') {
             throw new PdfException('Invalid SVG');
         }
 
+        return ['data' => $data, 'dir' => $this->getSVGBaseDir($key), 'key' => $key];
+    }
+
+    /**
+     * Return the canonical path of a local SVG file, or the path unchanged when it does not resolve.
+     */
+    protected function getSVGLocalPath(string $img): string
+    {
+        $realPath = \realpath($img);
+        return \is_string($realPath) && $realPath !== '' ? $realPath : $img;
+    }
+
+    /**
+     * Return the directory that the relative image references of an SVG resolve against.
+     *
+     * SVG data ('@') has no base directory. For a URL the query and the fragment are
+     * removed before the last path segment.
+     *
+     * @param string $source Resolved path, URL, or SVG data prefixed with '@'.
+     */
+    protected function getSVGBaseDir(string $source): string
+    {
+        if ($source === '' || $source[0] === '@') {
+            return '';
+        }
+
+        $schemepos = \strpos($source, '://');
+        if ($schemepos !== false) {
+            $url = \explode('#', \explode('?', $source, 2)[0], 2)[0];
+            $slashpos = \strrpos($url, '/');
+            if ($slashpos === false || $slashpos < ($schemepos + 3)) {
+                return $url;
+            }
+
+            return \substr($url, 0, $slashpos);
+        }
+
+        $dir = \dirname($source);
+        return $dir === '.' ? '' : $dir;
+    }
+
+    /**
+     * Add a new SVG image from its data and return its object ID.
+     *
+     * The graphics state of the Graph object is restored to its level before the call:
+     * levels left open by the SVG content are closed in the output.
+     *
+     * @param string $data SVG data.
+     * @param string $imgdir Directory that the relative image references resolve against.
+     * @param float $posx X position in user units.
+     * @param float $posy Y position in user units.
+     * @param float $width Width in user units.
+     * @param float $height Height in user units.
+     * @param float $pageheight Page height in user units.
+     * @param bool $useMarkupResources True to resolve resources as markup resources.
+     *
+     * @return int The SVG object ID.
+     *
+     * @throws PdfException If SVG data is invalid or parsing fails.
+     * @throws \Com\Tecnick\Pdf\Page\Exception If page dimensions cannot be read.
+     */
+    protected function addSVGData(
+        string $data,
+        string $imgdir,
+        float $posx,
+        float $posy,
+        float $width,
+        float $height,
+        float $pageheight,
+        bool $useMarkupResources,
+    ): int {
+        if ($pageheight <= 0.0) {
+            $pageheight = $this->page->getPage()['height'];
+        }
+        $prevPageHeight = $this->graph->setPageHeight($pageheight);
+        $level = $this->graph->getTransformIndex();
+        try {
+            return $this->addSVGDataObject(
+                $data,
+                $imgdir,
+                $posx,
+                $posy,
+                $width,
+                $height,
+                $pageheight,
+                $useMarkupResources,
+                $level,
+            );
+        } finally {
+            // An exception leaves no level of this image open.
+            while ($this->graph->getTransformIndex() > $level) {
+                $this->graph->getStopTransform();
+            }
+            $this->graph->setPageHeight($prevPageHeight);
+        }
+    }
+
+    /**
+     * Create the SVG object of an image from its data and return its object ID.
+     *
+     * A drawing placed again with the same aspect ratio is painted from a Form XObject
+     * template built on its second placement (see getSVGTemplateKey()).
+     *
+     * @param string $data SVG data.
+     * @param string $imgdir Directory that the relative image references resolve against.
+     * @param float $posx X position in user units.
+     * @param float $posy Y position in user units.
+     * @param float $width Width in user units.
+     * @param float $height Height in user units.
+     * @param float $pageheight Page height in user units.
+     * @param bool $useMarkupResources True to resolve resources as markup resources.
+     * @param int $level Graph transformation index before the image.
+     *
+     * @return int The SVG object ID.
+     *
+     * @throws PdfException If SVG data is invalid or parsing fails.
+     * @throws \Com\Tecnick\Pdf\Page\Exception If page dimensions cannot be read.
+     */
+    protected function addSVGDataObject(
+        string $data,
+        string $imgdir,
+        float $posx,
+        float $posy,
+        float $width,
+        float $height,
+        float $pageheight,
+        bool $useMarkupResources,
+        int $level,
+    ): int {
         $size = $this->getSVGSize($data);
         if ($size['width'] <= 0.0 || $size['height'] <= 0.0) {
             throw new PdfException('Invalid SVG size');
@@ -511,6 +719,197 @@ trait Document
             $height = ($width * $size['height']) / $size['width'];
         }
 
+        $tkey = $this->getSVGTemplateKey($data, $imgdir, $useMarkupResources, $width, $height);
+        $tid = $tkey === '' ? null : $this->svgtemplates[$tkey] ?? null;
+        if ($tid === null) {
+            if ($tkey !== '') {
+                if (\count($this->svgtemplates) >= self::SVGTEMPLATESIZE) {
+                    $this->svgtemplates = [];
+                }
+
+                $this->svgtemplates[$tkey] = false;
+            }
+
+            return $this->addSVGDataPlacement(
+                $data,
+                $imgdir,
+                $size,
+                [$posx, $posy, $width, $height],
+                $pageheight,
+                $this->page->getPage()['width'],
+                $useMarkupResources,
+                $level,
+            );
+        }
+
+        if ($tid === false) {
+            $tid = $this->addSVGTemplate($data, $imgdir, $size, $width, $height, $useMarkupResources, $level);
+            $this->svgtemplates[$tkey] = $tid;
+        }
+
+        return $this->addSVGTemplatePlacement($tid, $posx, $posy, $width, $height, $pageheight);
+    }
+
+    /**
+     * Return the template key of an SVG drawing: the data, the image directory, the
+     * resource mode and the aspect ratio of the placement.
+     *
+     * Returns an empty string for a drawing that is not painted from a template: a
+     * drawing with links (annotations are placed on the page), a placement inside an
+     * XObject template, or inside a transformation (this includes nested images).
+     *
+     * @param string $data SVG data.
+     * @param string $imgdir Directory that the relative image references resolve against.
+     * @param bool $useMarkupResources True to resolve resources as markup resources.
+     * @param float $width Width in user units.
+     * @param float $height Height in user units.
+     */
+    protected function getSVGTemplateKey(
+        string $data,
+        string $imgdir,
+        bool $useMarkupResources,
+        float $width,
+        float $height,
+    ): string {
+        if ($this->xobjtid !== '') {
+            return '';
+        }
+
+        foreach ($this->graph->getTransformStack() as $matrices) {
+            if ($matrices !== []) {
+                return '';
+            }
+        }
+
+        if (\preg_match('/<(?:[A-Za-z_][A-Za-z0-9_.-]*:)?[aA][\t\n\r >\/]/', $data) === 1) {
+            return '';
+        }
+
+        return \implode("\x1F", [
+            \hash('xxh128', $data),
+            $imgdir,
+            $useMarkupResources ? 'M' : 'F',
+            \sprintf('%.6F', $width / $height),
+        ]);
+    }
+
+    /**
+     * Parse an SVG drawing into a Form XObject template of the given size and return
+     * the template ID. The drawing is parsed as placed at the origin of a page of the
+     * template size.
+     *
+     * @param string $data SVG data.
+     * @param string $imgdir Directory that the relative image references resolve against.
+     * @param TSVGSize $size SVG size from getSVGSize().
+     * @param float $width Width in user units.
+     * @param float $height Height in user units.
+     * @param bool $useMarkupResources True to resolve resources as markup resources.
+     * @param int $level Graph transformation index before the image.
+     *
+     * @throws PdfException If SVG data is invalid or parsing fails.
+     */
+    protected function addSVGTemplate(
+        string $data,
+        string $imgdir,
+        array $size,
+        float $width,
+        float $height,
+        bool $useMarkupResources,
+        int $level,
+    ): string {
+        $prevPageHeight = $this->graph->setPageHeight($height);
+        try {
+            $soid = $this->addSVGDataPlacement(
+                $data,
+                $imgdir,
+                $size,
+                [0.0, 0.0, $width, $height],
+                $height,
+                $width,
+                $useMarkupResources,
+                $level,
+            );
+        } finally {
+            $this->graph->setPageHeight($prevPageHeight);
+        }
+
+        $svgobj = &$this->getSVGObjRef($soid);
+        $stream = $svgobj['out'];
+        $svgobj['out'] = '';
+        unset($svgobj);
+        return $this->addSVGFormXObject($stream, [0.0, 0.0, $width, $height], null);
+    }
+
+    /**
+     * Create the SVG object of a placement of an SVG template and return its object ID.
+     *
+     * @param string $tid Template ID from addSVGTemplate().
+     * @param float $posx X position in user units.
+     * @param float $posy Y position in user units.
+     * @param float $width Width in user units.
+     * @param float $height Height in user units.
+     * @param float $pageheight Page height in user units.
+     */
+    protected function addSVGTemplatePlacement(
+        string $tid,
+        float $posx,
+        float $posy,
+        float $width,
+        float $height,
+        float $pageheight,
+    ): int {
+        $twidth = $this->xobjects[$tid]['w'] ?? $width;
+        $theight = $this->xobjects[$tid]['h'] ?? $height;
+        $ctm = [
+            0 => $twidth > 0.0 ? $width / $twidth : 1.0,
+            1 => 0.0,
+            2 => 0.0,
+            3 => $theight > 0.0 ? $height / $theight : 1.0,
+            4 => $this->toPoints($posx),
+            5 => $this->toPoints($pageheight - $posy - $height),
+        ];
+
+        $soid = (int) \array_key_last($this->svgobjs);
+        $soid++;
+        $this->svgobjs[$soid] = self::SVGDEFOBJ;
+        $this->svgobjs[$soid]['out'] =
+            $this->graph->getStartTransform()
+            . $this->graph->getTransformation($ctm)
+            . '/'
+            . $tid
+            . ' Do'
+            . "\n"
+            . $this->graph->getStopTransform();
+
+        return $soid;
+    }
+
+    /**
+     * Parse an SVG drawing into the output of a new SVG object at the given box and
+     * return the object ID.
+     *
+     * @param string $data SVG data.
+     * @param string $imgdir Directory that the relative image references resolve against.
+     * @param TSVGSize $size SVG size from getSVGSize().
+     * @param array{0: float, 1: float, 2: float, 3: float} $box X, Y, width and height in user units.
+     * @param float $pageheight Page height in user units.
+     * @param float $pagewidth Page width in user units.
+     * @param bool $useMarkupResources True to resolve resources as markup resources.
+     * @param int $level Graph transformation index before the image.
+     *
+     * @throws PdfException If SVG data is invalid or parsing fails.
+     */
+    protected function addSVGDataPlacement(
+        string $data,
+        string $imgdir,
+        array $size,
+        array $box,
+        float $pageheight,
+        float $pagewidth,
+        bool $useMarkupResources,
+        int $level,
+    ): int {
+        [$posx, $posy, $width, $height] = $box;
         // The viewBox origin is mapped to the top-left corner of the image box.
         $originX = 0.0;
         $originY = 0.0;
@@ -542,7 +941,15 @@ trait Document
         $soid = (int) \array_key_last($this->svgobjs);
         $soid++;
 
-        $this->initSVGObject($soid, $imgdir, $useMarkupResources, $pageheight, $size['width'], $size['height']);
+        $this->initSVGObject(
+            $soid,
+            $imgdir,
+            $useMarkupResources,
+            $pageheight,
+            $size['width'],
+            $size['height'],
+            $pagewidth,
+        );
 
         $out = '';
         $out .= $this->graph->getStartTransform();
@@ -570,13 +977,42 @@ trait Document
 
         $this->parseSVGData($data, $soid);
 
+        $end = $this->graph->getStopTransform();
+        $end .= $this->getSVGClosedGraphicState($level);
         if (!isset($this->svgobjs[$soid]['out'])) {
             $this->svgobjs[$soid]['out'] = '';
         }
-        $this->svgobjs[$soid]['out'] .= $this->graph->getStopTransform();
-        $this->graph->setPageHeight($prevPageHeight);
+        $this->svgobjs[$soid]['out'] .= $end;
 
         return $soid;
+    }
+
+    /**
+     * Return the operators that close the graphics state levels left open above the given
+     * Graph transformation index, and record a warning when there are any.
+     *
+     * @param int $level Graph transformation index before the SVG image.
+     *
+     * @throws PdfException If the SVG content closed a level opened before the image.
+     */
+    protected function getSVGClosedGraphicState(int $level): string
+    {
+        $index = $this->graph->getTransformIndex();
+        if ($index < $level) {
+            throw new PdfException('SVG: graphics state underflow');
+        }
+
+        if ($index === $level) {
+            return '';
+        }
+
+        $out = '';
+        while ($this->graph->getTransformIndex() > $level) {
+            $out .= $this->graph->getStopTransform();
+        }
+        $this->addWarning('SVG: graphics state left open by the image content was closed');
+
+        return $out;
     }
 
     /**
@@ -668,8 +1104,7 @@ trait Document
      * @param float $pageheight Page height in user units.
      * @param float $vbw ViewBox width.
      * @param float $vbh ViewBox height.
-     *
-     * @throws \Com\Tecnick\Pdf\Page\Exception
+     * @param float $pagewidth Page width in user units.
      */
     protected function initSVGObject(
         int $soid,
@@ -678,11 +1113,13 @@ trait Document
         float $pageheight,
         float $vbw,
         float $vbh,
+        float $pagewidth,
     ): void {
         $this->svgobjs[$soid] = self::SVGDEFOBJ;
         $this->svgobjs[$soid]['dir'] = $imgdir;
         $this->svgobjs[$soid]['markupresources'] = $useMarkupResources;
-        $this->svgobjs[$soid]['refunitval']['page']['width'] = $this->toPoints($this->page->getPage()['width']);
+        $this->svgobjs[$soid]['pageheight'] = $pageheight;
+        $this->svgobjs[$soid]['refunitval']['page']['width'] = $this->toPoints($pagewidth);
         $this->svgobjs[$soid]['refunitval']['page']['height'] = $this->toPoints($pageheight);
         // The viewBox is the viewport the relative units resolve against.
         $this->svgobjs[$soid]['refunitval']['viewport']['width'] = $this->toPoints($vbw);
@@ -713,10 +1150,41 @@ trait Document
         $parser = \xml_parser_create('UTF-8');
         // disable case-folding for this XML parser
         \xml_parser_set_option($parser, XML_OPTION_CASE_FOLDING, 0);
-        // sets the element handler functions for the XML parser
-        \xml_set_element_handler($parser, [$this, 'handleSVGTagStart'], [$this, 'handleSVGTagEnd']);
-        // sets the character data handler function for the XML parser
-        \xml_set_character_data_handler($parser, [$this, 'handlerSVGCharacter']);
+        // sets the element and character data handlers of this SVG object
+        \xml_set_element_handler(
+            $parser,
+            /**
+             * @param TSVGAttributes $attr
+             *
+             * @throws \Com\Tecnick\File\Exception
+             * @throws \Com\Tecnick\Pdf\Exception
+             * @throws \Com\Tecnick\Pdf\Font\Exception
+             * @throws \Com\Tecnick\Pdf\Graph\Exception
+             * @throws \Com\Tecnick\Pdf\Image\Exception
+             * @throws \Com\Tecnick\Pdf\Page\Exception
+             * @throws \Com\Tecnick\Unicode\Exception
+             */
+            fn(\XMLParser $prs, string $name, array $attr) => $this->handleSVGTagStart($prs, $name, $attr, $soid),
+            /**
+             * @throws \Com\Tecnick\Pdf\Exception
+             * @throws \Com\Tecnick\Pdf\Font\Exception
+             * @throws \Com\Tecnick\Pdf\Graph\Exception
+             * @throws \Com\Tecnick\Pdf\Page\Exception
+             * @throws \Com\Tecnick\Unicode\Exception
+             */
+            fn(\XMLParser $prs, string $name) => $this->handleSVGTagEnd($prs, $name, $soid),
+        );
+        \xml_set_character_data_handler(
+            $parser,
+            /**
+             * @throws \Com\Tecnick\File\Exception
+             * @throws \Com\Tecnick\Pdf\Font\Exception
+             * @throws \Com\Tecnick\Pdf\Image\Exception
+             * @throws \Com\Tecnick\Pdf\Page\Exception
+             * @throws \Com\Tecnick\Unicode\Exception
+             */
+            fn(\XMLParser $prs, string $data) => $this->handlerSVGCharacter($prs, $data, $soid),
+        );
 
         // start parsing an XML document
         if (!\xml_parse($parser, $data)) {
@@ -746,13 +1214,6 @@ trait Document
             throw new PdfException('Unknownn SVG ID: ' . $soid);
         }
 
-        $out = $this->svgobjs[$soid]['out'];
-        $children = $this->svgobjs[$soid]['child'];
-
-        foreach ($children as $chid) {
-            $out .= $this->getSetSVG($chid);
-        }
-
-        return $out;
+        return $this->svgobjs[$soid]['out'];
     }
 }

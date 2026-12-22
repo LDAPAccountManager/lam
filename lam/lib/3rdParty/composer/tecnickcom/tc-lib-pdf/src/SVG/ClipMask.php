@@ -362,12 +362,14 @@ trait ClipMask
      *
      * Replays the clipPath children as clipping geometry and returns the emitted
      * commands, so that the caller can place them inside its own graphics state.
+     * A clipPath with no children, or whose shapes have no area, is an empty
+     * region (CSS Masking 1, 6.1).
      *
      * @param \XMLParser $parser The XML parser.
      * @param int $soid SVG object ID.
      * @param array<string, TSVGAttribs> $clippaths Children of the referenced clipPath.
      *
-     * @return string the Raw PDF clipping commands.
+     * @return ?string the Raw PDF clipping commands, or null for an empty region.
      *
      * @throws \Com\Tecnick\File\Exception
      * @throws \Com\Tecnick\Pdf\Exception
@@ -377,10 +379,14 @@ trait ClipMask
      * @throws \Com\Tecnick\Pdf\Page\Exception
      * @throws \Com\Tecnick\Unicode\Exception
      */
-    protected function parseSVGStyleClipPath(\XMLParser $parser, int $soid, array $clippaths = []): string
+    protected function parseSVGStyleClipPath(\XMLParser $parser, int $soid, array $clippaths = []): ?string
     {
-        if ($clippaths === [] || !isset($this->svgobjs[$soid])) {
+        if (!isset($this->svgobjs[$soid])) {
             return '';
+        }
+
+        if ($clippaths === []) {
+            return null;
         }
 
         $svgobj = &$this->getSVGObjRef($soid);
@@ -410,8 +416,10 @@ trait ClipMask
         // is a single path with one clipping operator. Only a shape contributes
         // geometry to it, and only a shape emits nothing besides that geometry.
         $fragments = [];
+        $unsupported = 0;
         foreach ($clippaths as $cp) {
             if (!\in_array($cp['name'], self::SVGCLIPSHAPETAGS, true)) {
+                $unsupported += \in_array($cp['name'], self::SVGCLIPUNSUPPORTEDTAGS, true) ? 1 : 0;
                 continue;
             }
 
@@ -442,7 +450,8 @@ trait ClipMask
             }
         }
 
-        if ($out === '') {
+        $empty = $out === '' && $unsupported === 0 && \trim(\implode('', $fragments)) === '';
+        if ($out === '' && !$empty) {
             // Neither a shape nor a region: the element is left unclipped.
             $this->addWarning('SVG: a clipPath that holds no usable shape does not clip');
         }
@@ -456,7 +465,7 @@ trait ClipMask
         $svgobj['groupstack'] = $groupstack;
         $svgobj['tagdepth'] = $tagdepth;
 
-        return $out;
+        return $empty ? null : $out;
     }
 
     /**
@@ -465,8 +474,9 @@ trait ClipMask
      *
      * Each fragment is one transformation, the geometry, and one clipping
      * operator. No transformation may stand between the segments of a path, so
-     * the merge is possible only when every fragment carries the same one, and
-     * the same clipping rule.
+     * the merge is possible only when every fragment carries the same one. A
+     * single fragment keeps its clipping rule; several fragments are merged with
+     * the nonzero rule, under which their union is exact.
      *
      * @param array<int, string> $fragments Clipping fragments of the children.
      *
@@ -481,6 +491,8 @@ trait ClipMask
         $ctm = '';
         $operator = '';
         $geometry = '';
+        $shapes = 0;
+        $evenodd = 0;
         foreach ($fragments as $fragment) {
             $lines = \explode("\n", \trim($fragment));
             if (\trim($fragment) === '') {
@@ -503,15 +515,25 @@ trait ClipMask
                 $operator = $tail;
             }
 
-            if ($head !== $ctm || $tail !== $operator) {
+            if ($head !== $ctm) {
                 return '';
             }
 
             $geometry .= \implode("\n", $lines) . "\n";
+            $evenodd += $tail === 'W* n' ? 1 : 0;
+            ++$shapes;
         }
 
         if ($geometry === '') {
             return '';
+        }
+
+        if ($shapes > 1) {
+            if ($evenodd > 0) {
+                $this->addWarning('SVG: the evenodd clip-rule is not applied to a clipPath with several shapes');
+            }
+
+            $operator = 'W n';
         }
 
         // The clipping region belongs to the graphics state and outlives the
@@ -588,11 +610,16 @@ trait ClipMask
      * @param int $soid ID of the current SVG object.
      * @param array<float> $tmx Current transformation matrix (optional).
      * @param TSVGAttributes $attr SVG attributes (optional).
+     * @param string $cliprule Computed clip-rule of the clipPath element.
      *
      * @return string
      */
-    protected function parseSVGTagSTARTclipPath(int $soid, array $tmx = [], array $attr = []): string
-    {
+    protected function parseSVGTagSTARTclipPath(
+        int $soid,
+        array $tmx = [],
+        array $attr = [],
+        string $cliprule = 'nonzero',
+    ): string {
         $svgobjs = &$this->svgobjs;
         if (!isset($svgobjs[$soid])) {
             return '';
@@ -612,6 +639,7 @@ trait ClipMask
         $svgobj['clippaths'][$clipid] ??= [];
         $svgobj['clipmode'] = true;
         $svgobj['cliptm'] = $tmx === [] ? self::TMXID : $tmx;
+        $svgobj['cliprule'] = $cliprule;
         return '';
     }
 }

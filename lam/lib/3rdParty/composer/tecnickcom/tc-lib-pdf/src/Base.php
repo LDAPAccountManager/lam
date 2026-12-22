@@ -716,7 +716,7 @@ abstract class Base
     /**
      * TCPDF version.
      */
-    protected string $version = '8.90.1';
+    protected string $version = '8.93.3';
 
     /**
      * Encrypt object.
@@ -1663,12 +1663,12 @@ abstract class Base
             $candidatePaths[] = $vendorSiblings;
         }
 
-        if ($includeSystemTemp) {
-            \array_unshift($candidatePaths, \sys_get_temp_dir());
+        if (\defined('K_PATH_FONTS') && \is_string(\constant('K_PATH_FONTS'))) {
+            $this->appendResolvedAllowedPath($allowedPaths, \constant('K_PATH_FONTS'), true);
         }
 
-        if (\defined('K_PATH_FONTS') && \is_string(\constant('K_PATH_FONTS'))) {
-            $this->appendResolvedAllowedPath($allowedPaths, \constant('K_PATH_FONTS'));
+        if ($includeSystemTemp) {
+            $this->appendResolvedAllowedPath($allowedPaths, $this->systemTempDir(), true);
         }
 
         foreach ($candidatePaths as $candidatePath) {
@@ -1693,6 +1693,65 @@ abstract class Base
         }
 
         return \dirname($srcDir, 2);
+    }
+
+    /**
+     * Decode an RFC 2397 data URI: data:[<mediatype>][;parameter]*[;base64],<data>.
+     *
+     * The media type defaults to text/plain and its parameters are ignored. The data is
+     * percent-decoded, then base64-decoded with ASCII whitespace ignored when the URI
+     * carries the base64 flag.
+     *
+     * @return array{mime: string, data: string}|null The lowercase media type and the
+     *         decoded bytes, or null when the source is not a data URI or holds no data.
+     */
+    protected function decodeDataUri(string $src): ?array
+    {
+        $matches = [];
+        if (AsciiPattern::matchFolded('/^data:([^,]*),(.*)$/s', \trim($src), $matches) !== 1) {
+            return null;
+        }
+
+        $params = \explode(';', $matches[1] ?? '');
+        $mime = \strtolower(\trim($params[0]));
+        $base64 = false;
+        foreach (\array_slice($params, 1) as $param) {
+            $base64 = $base64 || \strtolower(\trim($param)) === 'base64';
+        }
+
+        $data = \rawurldecode($matches[2] ?? '');
+        if ($base64) {
+            $data = \base64_decode(\preg_replace('/[\t\n\f\r ]+/', '', $data) ?? '', true);
+            if ($data === false) {
+                return null;
+            }
+        }
+
+        if ($data === '') {
+            return null;
+        }
+
+        return ['mime' => $mime === '' ? 'text/plain' : $mime, 'data' => $data];
+    }
+
+    /**
+     * Return true when the bytes are an SVG document: after an optional UTF-8 BOM,
+     * whitespace, XML declaration, processing instructions, comments and DOCTYPE, the
+     * root element is svg, with or without a namespace prefix.
+     */
+    protected function isSvgImageData(string $data): bool
+    {
+        if (\str_starts_with($data, "\xEF\xBB\xBF")) {
+            $data = \substr($data, 3);
+        }
+
+        // the prolog is read from the head of the document only
+        return (
+            AsciiPattern::matchFolded(
+                '/^(?:[\t\n\x0B\f\r ]++|<\?.*?\?>|<!--.*?-->|<!doctype[^>\[]*(?:\[.*?\])?[\t\n\x0B\f\r ]*>)*<(?:[a-z_][0-9a-z_.\-]*:)?svg[\t\n\x0B\f\r \/>]/s',
+                \substr($data, 0, 65_536),
+            ) === 1
+        );
     }
 
     /**
@@ -1734,12 +1793,27 @@ abstract class Base
     }
 
     /**
+     * Return the system directory for temporary files.
+     */
+    protected function systemTempDir(): string
+    {
+        return \sys_get_temp_dir();
+    }
+
+    /**
      * Resolve a candidate path and append it when it maps to a non-empty local path.
+     *
+     * With $keepLiteral, the candidate is also appended as given when it differs
+     * from its canonical form (symlinked or short-name directories), so that
+     * paths built from it pass the literal allowlist check.
      *
      * @param array<string> $allowedPaths
      */
-    protected function appendResolvedAllowedPath(array &$allowedPaths, mixed $candidatePath): void
-    {
+    protected function appendResolvedAllowedPath(
+        array &$allowedPaths,
+        mixed $candidatePath,
+        bool $keepLiteral = false,
+    ): void {
         if (!\is_string($candidatePath) || $candidatePath === '') {
             return;
         }
@@ -1750,6 +1824,11 @@ abstract class Base
         }
 
         $allowedPaths[] = $realPath;
+
+        $literal = \rtrim($candidatePath, '/\\');
+        if ($keepLiteral && $literal !== '' && $literal !== $realPath) {
+            $allowedPaths[] = $literal;
+        }
     }
 
     /**
@@ -1899,13 +1978,14 @@ abstract class Base
      * Return true when the active conformance mode forbids a reference to the
      * .notdef glyph, which no Unicode value maps to.
      *
-     * Required by the PDF/A conformance levels A and U (ISO 19005-1 clause 6.3.8,
-     * ISO 19005-2 and ISO 19005-3 clauses 6.2.11.7.2 and 6.2.11.8) and by PDF/UA
-     * (ISO 14289-1 clauses 7.21.7 and 7.21.8). The B levels accept it.
+     * Required by every PDF/A-2 and PDF/A-3 level (ISO 19005-2 and ISO 19005-3 clause
+     * 6.2.11.8), by the PDF/A conformance levels A and U (ISO 19005-1 clause 6.3.8,
+     * ISO 19005-2 and ISO 19005-3 clause 6.2.11.7.2) and by PDF/UA (ISO 14289-1 clauses
+     * 7.21.7 and 7.21.8). PDF/A-1b accepts it.
      */
     protected function forbidsUnmappedGlyphs(): bool
     {
-        if ($this->pdfuaMode !== '') {
+        if ($this->pdfuaMode !== '' || $this->pdfa >= 2) {
             return true;
         }
 
@@ -2018,6 +2098,19 @@ abstract class Base
         }
 
         $this->pdfver = $version;
+        return $this;
+    }
+
+    /**
+     * Set the Flate compression level of the PNG image streams encoded by the image
+     * layer: re-encoded and resized images, and the plain image and soft mask of an
+     * image with an alpha channel. Applies to the images imported afterwards.
+     *
+     * @param int $level Compression level, from 0 (none) to 9 (smallest output, default).
+     */
+    public function setImageFlateLevel(int $level): static
+    {
+        $this->image->setFlateLevel($level);
         return $this;
     }
 

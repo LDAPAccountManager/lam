@@ -58,6 +58,25 @@ namespace Com\Tecnick\Pdf;
  *     BL?: array{0: float, 1: float}
  * }
  * @phpstan-type THTMLCornerMask array{TL: bool, TR: bool, BR: bool, BL: bool}
+ * @phpstan-type THTMLEdgeWidths array{T: float, R: float, B: float, L: float}
+ * @phpstan-type THTMLCaptureMark array{0: int, 1: int, 2: int}
+ * @phpstan-type THTMLCaptureRange array{0: int, 1: int, 2: int, 3: int, 4: int, 5: int}
+ * @phpstan-type THTMLInlineBlockRowItem array{
+ *     start: int,
+ *     end: int,
+ *     top: float,
+ *     pid: int,
+ *     bottom: float,
+ *     valign: string,
+ *     mark: THTMLCaptureMark,
+ *     range: THTMLCaptureRange|null
+ * }
+ * @phpstan-type THTMLInlineBlockRow array{parent: int, items: array<int, THTMLInlineBlockRowItem>}
+ * @phpstan-type THTMLTableCellBorder array{
+ *     inset: THTMLEdgeWidths,
+ *     ext: THTMLEdgeWidths,
+ *     outer: array<int, ?BorderStyle>
+ * }
  * @phpstan-type THTMLTableCell array{
  *     cellx: float,
  *     cellw: float,
@@ -72,7 +91,9 @@ namespace Com\Tecnick\Pdf;
  *     segbuffers?: array<int, string>,
  *     lastseg?: int,
  *     lastbottom?: float,
- *     minheight?: float
+ *     minheight?: float,
+ *     bordext?: THTMLEdgeWidths,
+ *     range?: THTMLCaptureRange
  * }
  * @phpstan-type THTMLTableRowspanCell array{
  *     cellx: float,
@@ -88,7 +109,9 @@ namespace Com\Tecnick\Pdf;
  *     fillstyle: ?BorderStyle,
  *     radius?: THTMLBorderRadius,
  *     buffer: string,
- *     continued?: bool
+ *     continued?: bool,
+ *     bordext?: THTMLEdgeWidths,
+ *     range?: THTMLCaptureRange
  * }
  * @phpstan-type THTMLRowSegment array{
  *     pid: int,
@@ -126,9 +149,12 @@ namespace Com\Tecnick\Pdf;
  *     occupied: array<int, int>,
  *     rowspans: array<int, THTMLTableRowspanCell>,
  *     regionoffset: float,
- *     borderbuf?: string,
+ *     borderbuf?: array<int, array{0: float, 1: string}>,
  *     frag?: THTMLRowFragment|null,
- *     framecontinued?: bool
+ *     framecontinued?: bool,
+ *     bordermodel?: string,
+ *     frame?: THTMLEdgeWidths,
+ *     frameoff?: list<int>
  * }
  * @phpstan-type THTMLTableCellContext array{
  *     originx: float,
@@ -156,7 +182,9 @@ namespace Com\Tecnick\Pdf;
  *     buffer: string,
  *     frag?: bool,
  *     segindex?: int,
- *     segbuffers?: array<int, string>
+ *     segbuffers?: array<int, string>,
+ *     bordext?: THTMLEdgeWidths,
+ *     mark?: THTMLCaptureMark
  * }
  *
  * @phpstan-type THTMLAttrib array{
@@ -214,6 +242,10 @@ namespace Com\Tecnick\Pdf;
  *     'pendingcellspacingv'?: float,
  *     'pendingcolwidths'?: array<int, float>,
  *     'pendinggrid'?: array<int, array{0: int, 1: int}>,
+ *     'pendingbordermodel'?: string,
+ *     'pendingframe'?: THTMLEdgeWidths,
+ *     'pendingframeoff'?: list<int>,
+ *     'pendingcellborders'?: array<int, THTMLTableCellBorder>,
  *     'position': string,
  *     'quotes': string,
  *     'rows': int,
@@ -227,6 +259,7 @@ namespace Com\Tecnick\Pdf;
  *     'inlineblocknextx'?: float,
  *     'inlineblockrowy'?: float,
  *     'inlineblockpageid'?: int,
+ *     'inlineblocklinebottom'?: float,
  *     'table-layout': string,
  *     'style': array<string, string>,
  *     'list-style-image'?: string,
@@ -300,7 +333,8 @@ namespace Com\Tecnick\Pdf;
  *     celldepth: int,
  *     decorate: bool,
  *     radius?: THTMLBorderRadius,
- *     split?: bool
+ *     split?: bool,
+ *     row?: bool
  * }
  *
  * @phpstan-type THTMLTableColHints array{
@@ -377,6 +411,8 @@ namespace Com\Tecnick\Pdf;
  *     'inheritcache'?: array<string, array<int, string>>,
  *     'theadheightcache'?: array<string, float>,
  *     'inlinebox'?: array<int, array{started: bool, pending: float}>,
+ *     'ibrows'?: array<int, THTMLInlineBlockRow>,
+ *     'ibaligned'?: array<int, bool>,
  * }
  *
  * @phpstan-type THTMLTextLine array{
@@ -460,11 +496,13 @@ abstract class HTML extends \Com\Tecnick\Pdf\JavaScript
 {
     use HTML\Attributes;
     use HTML\Block;
+    use HTML\BorderPaint;
     use HTML\BoxRadius;
     use HTML\Dom;
     use HTML\Estimate;
     use HTML\FontText;
     use HTML\FormImage;
+    use HTML\InlineBlockRow;
     use HTML\InlineBox;
     use HTML\InlineMetrics;
     use HTML\ListMarker;
@@ -475,6 +513,7 @@ abstract class HTML extends \Com\Tecnick\Pdf\JavaScript
     use HTML\Selector;
     use HTML\StyleBox;
     use HTML\StyleText;
+    use HTML\TableBorder;
     use HTML\TableLayout;
     use HTML\TableStyle;
     use HTML\TagClose;
@@ -614,6 +653,18 @@ abstract class HTML extends \Com\Tecnick\Pdf\JavaScript
     protected array $htmlSelectorParseCache = [];
 
     /**
+     * Property maps by CSS declaration list (see parseHTMLStyleDeclarationMap()).
+     *
+     * @var array<string, array<string, string>>
+     */
+    protected array $htmlStyleDeclarationCache = [];
+
+    /**
+     * Total length, in bytes, of the declaration lists in the declaration list cache.
+     */
+    protected int $htmlStyleDeclarationBytes = 0;
+
+    /**
      * Rule index of the last stylesheet (see getHTMLCSSRuleIndex()).
      *
      * @var ?THTMLCSSRuleIndex
@@ -625,6 +676,14 @@ abstract class HTML extends \Com\Tecnick\Pdf\JavaScript
      * only for stylesheets with selectors that depend on the content after an element.
      */
     protected bool $htmlAlwaysRecomputeCSS = false;
+
+    /**
+     * DOM arrays built by getHTMLDOM(), by markup and build context
+     * (see getHTMLDOMCacheKey()); false for markup parsed once.
+     *
+     * @var array<string, false|array<int, array<string, mixed>>>
+     */
+    protected array $htmlDOMCache = [];
 
     /**
      * Page and ordinate (user units) of the bottom of the last block rendered by
@@ -678,6 +737,36 @@ abstract class HTML extends \Com\Tecnick\Pdf\JavaScript
      * @var int
      */
     protected const LIST_COUNTER_MAX = PHP_INT_MAX - 1;
+
+    /**
+     * Maximum number of entries of the DOM cache (see getHTMLDOM()).
+     */
+    protected const HTML_DOM_CACHE_SIZE = 32;
+
+    /**
+     * Maximum markup length, in bytes, of a DOM stored in the DOM cache.
+     */
+    protected const HTML_DOM_CACHE_MAX_LENGTH = 4096;
+
+    /**
+     * Maximum total number of DOM nodes stored in the DOM cache.
+     */
+    protected const HTML_DOM_CACHE_NODES = 2048;
+
+    /**
+     * Maximum number of entries of the declaration list cache (see parseHTMLStyleDeclarationMap()).
+     */
+    protected const HTML_STYLE_DECLARATION_CACHE_SIZE = 256;
+
+    /**
+     * Maximum length, in bytes, of a declaration list stored in the declaration list cache.
+     */
+    protected const HTML_STYLE_DECLARATION_CACHE_MAX_LENGTH = 1024;
+
+    /**
+     * Maximum total length, in bytes, of the declaration lists in the declaration list cache.
+     */
+    protected const HTML_STYLE_DECLARATION_CACHE_BYTES = 16_384;
 
     /**
      * Lowest list counter value: two above the integer limit,
@@ -1247,6 +1336,19 @@ abstract class HTML extends \Com\Tecnick\Pdf\JavaScript
      * Number of active HTML render passes whose output is discarded.
      */
     protected int $htmlDiscardDepth = 0;
+
+    /**
+     * Encoded names of the named destinations set from HTML id attributes by the
+     * outermost HTML cell, in creation order.
+     *
+     * @var list<string>
+     */
+    protected array $htmlDestLog = [];
+
+    /**
+     * Number of active getHTMLCell() and addHTMLCell() calls.
+     */
+    protected int $htmlCellDepth = 0;
 
     /**
      * Enable optional raster downscaling during HTML image import.

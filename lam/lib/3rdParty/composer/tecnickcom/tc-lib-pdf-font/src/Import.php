@@ -491,7 +491,7 @@ class Import
 
     /**
      * Store the CIDToGIDMap artifact of a TrueType font and return the definition file
-     * members that describe it.
+     * members that describe it, with the glyph count of the font.
      *
      * The artifact is written only for a 'TrueTypeUnicode' font; for any other type 'ctg'
      * is cleared.
@@ -524,6 +524,10 @@ class Import
             $out .= ',"ctgu":{' . \substr($ctgustr, 1) . '}';
         }
 
+        if ($this->fdt['numGlyphs'] >= 1 && $this->fdt['numGlyphs'] <= 0xFFFF) {
+            $out .= ',"numGlyphs":' . $this->fdt['numGlyphs'];
+        }
+
         $out .= $this->getVariationSequencesJson();
 
         // store compressed CIDToGIDMap
@@ -537,9 +541,8 @@ class Import
     }
 
     /**
-     * Returns the definition file members of the variation sequences: the glyph count of
-     * the font, the sequences and the widths of their glyphs, or an empty string when the
-     * font maps no sequence.
+     * Returns the definition file members of the variation sequences: the sequences and
+     * the widths of their glyphs, or an empty string when the font maps no sequence.
      */
     private function getVariationSequencesJson(): string
     {
@@ -557,14 +560,7 @@ class Import
             $out .= ',"' . $base . '":{' . \substr($seq, 1) . '}';
         }
 
-        return (
-            ',"numGlyphs":'
-            . $this->fdt['numGlyphs']
-            . ',"uvs":{'
-            . \substr($out, 1)
-            . '}'
-            . self::getWidthMapJson('gw', $this->fdt['gw'])
-        );
+        return ',"uvs":{' . \substr($out, 1) . '}' . self::getWidthMapJson('gw', $this->fdt['gw']);
     }
 
     /**

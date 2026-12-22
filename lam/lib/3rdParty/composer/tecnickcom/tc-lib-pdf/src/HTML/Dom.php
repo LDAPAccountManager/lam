@@ -685,7 +685,8 @@ trait Dom
     }
 
     /**
-     * Parse and returs the HTML DOM array,
+     * Returns the HTML DOM array of the markup, from the DOM cache when the same
+     * markup was parsed in the same context (see storeHTMLDOMCache()).
      *
      * @param string $html HTML code to parse.
      *
@@ -696,6 +697,124 @@ trait Dom
      * @throws PdfException
      */
     protected function getHTMLDOM(string $html): array
+    {
+        $cachekey = $this->getHTMLDOMCacheKey($html);
+        if ($cachekey === '') {
+            return $this->buildHTMLDOM($html);
+        }
+
+        /** @var null|false|array<int, THTMLDOMNode> $cached */
+        $cached = $this->htmlDOMCache[$cachekey] ?? null;
+        if (\is_array($cached)) {
+            $this->htmlDOMViewCache = [];
+            return $cached;
+        }
+
+        $dom = $this->buildHTMLDOM($html);
+        $this->storeHTMLDOMCache($cachekey, $dom, $cached === false);
+
+        return $dom;
+    }
+
+    /**
+     * Stores a false marker on the first parse of the markup and the DOM on the second
+     * parse. The cache is emptied before it exceeds HTML_DOM_CACHE_SIZE entries or
+     * HTML_DOM_CACHE_NODES nodes.
+     *
+     * @param string $cachekey DOM cache key.
+     * @param array<int, THTMLDOMNode> $dom DOM array.
+     * @param bool $seen True when the markup was parsed before.
+     */
+    protected function storeHTMLDOMCache(string $cachekey, array $dom, bool $seen): void
+    {
+        if (!$seen) {
+            if (\count($this->htmlDOMCache) >= self::HTML_DOM_CACHE_SIZE) {
+                $this->htmlDOMCache = [];
+            }
+
+            $this->htmlDOMCache[$cachekey] = false;
+            return;
+        }
+
+        $nodes = \count($dom);
+        foreach ($this->htmlDOMCache as $entry) {
+            $nodes += \is_array($entry) ? \count($entry) : 0;
+        }
+
+        if ($nodes > self::HTML_DOM_CACHE_NODES) {
+            $this->htmlDOMCache = [];
+        }
+
+        $this->htmlDOMCache[$cachekey] = $dom;
+    }
+
+    /**
+     * Returns the DOM cache key of the markup: the markup and every document
+     * setting the DOM build reads (current font, default direction, region width,
+     * default cell spacing, global CSS and the DOM build options).
+     *
+     * Returns an empty string for markup that is not cached: longer than
+     * HTML_DOM_CACHE_MAX_LENGTH, or holding <tcpdf> tags (per-instance payloads),
+     * \@import rules (file reads) or spot colours (read from and added to the
+     * document colour registry).
+     *
+     * @param string $html HTML code to parse.
+     */
+    protected function getHTMLDOMCacheKey(string $html): string
+    {
+        if (
+            \strlen($html) > self::HTML_DOM_CACHE_MAX_LENGTH
+            || \stripos($html, '<tcpdf') !== false
+            || \stripos($html, '@import') !== false
+            || \stripos($html, 'spot') !== false
+        ) {
+            return '';
+        }
+
+        try {
+            $font = $this->font->getCurrentFont();
+        } catch (\Com\Tecnick\Pdf\Font\Exception) {
+            return '';
+        }
+
+        try {
+            $regionWidth = (string) $this->page->getRegion()['RW'];
+        } catch (\Com\Tecnick\Pdf\Page\Exception) {
+            $regionWidth = '';
+        }
+
+        return \implode("\x1F", [
+            $font['key'],
+            $font['style'],
+            (string) $font['size'],
+            (string) $font['spacing'],
+            (string) $font['stretching'],
+            $this->rtl ? 'R' : 'L',
+            $regionWidth,
+            \implode(',', $this->defCSSCellMargin),
+            \implode(',', $this->defCSSCellPadding),
+            \implode(',', $this->defCSSBorderSpacing),
+            $this->globalCSS === '' ? '' : \hash('xxh128', $this->globalCSS),
+            $this->htmlSlimDOM ? 'S' : 'F',
+            $this->htmlAlwaysRecomputeCSS ? 'A' : 'N',
+            $this->monospaceFontName,
+            $this->encoding,
+            $html,
+        ]);
+    }
+
+    /**
+     * Parse and returs the HTML DOM array.
+     *
+     * @param string $html HTML code to parse.
+     *
+     * @return array<int, THTMLDOMNode> HTML DOM Array
+     *
+     * @throws \Com\Tecnick\File\Exception
+     * @throws \Com\Tecnick\Pdf\Page\Exception
+     * @throws PdfException
+     */
+    protected function buildHTMLDOM(string $html): array
     {
         $css = [];
         // Table captions and repeated headers are re-parsed as standalone

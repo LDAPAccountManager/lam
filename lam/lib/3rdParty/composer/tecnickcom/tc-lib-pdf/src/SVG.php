@@ -35,6 +35,7 @@ use TSVGStyle;
  *
  * @phpstan-import-type TTMatrix from \Com\Tecnick\Pdf\Graph\Base
  * @phpstan-import-type TRefUnitValues from \Com\Tecnick\Pdf\Base
+ * @phpstan-import-type TGTransparency from \Com\Tecnick\Pdf\Base
  *
  * @phpstan-type TSVGTextPathState array{
  *    'x': float,
@@ -108,8 +109,7 @@ use TSVGStyle;
  *    'xref'?: string,
  *    'type': int,
  *    'gradientUnits': string,
- *    'mode': string,
- *    'coords': array<float>,
+ *    'coords': array<float|string>,
  *    'stops': array<int, array{
  *            'color': string,
  *            'exponent'?: float,
@@ -481,8 +481,8 @@ use TSVGStyle;
  *    'placement': TTMatrix,
  *    'defs': array<string, TSVGAttribs>,
  *    'cliptm': TTMatrix,
+ *    'cliprule': string,
  *    'styles': array<int, TSVGStyle>,
- *    'child': array<int>,
  *    'xmldepth': int,
  *    'switchstack'?: array<int, TSVGSwitchState>,
  *    'usechain': array<string, bool>,
@@ -494,7 +494,15 @@ use TSVGStyle;
  *    'text': string,
  *    'markupresources': bool,
  *    'dir': string,
+ *    'pageheight': float,
  *    'out': string,
+ * }
+ *
+ * @phpstan-type TSVGNest array{
+ *    'chain': array<string, bool>,
+ *    'count': int,
+ *    'bytes': int,
+ *    'cache': array<string, string>,
  * }
  *
  * @SuppressWarnings("PHPMD.DepthOfInheritance")
@@ -621,6 +629,17 @@ abstract class SVG extends \Com\Tecnick\Pdf\Text
     ];
 
     /**
+     * SVG tags that contribute geometry to a clipping path but are not replayed
+     * as clipping geometry.
+     *
+     * @var array<int, string>
+     */
+    protected const SVGCLIPUNSUPPORTEDTAGS = [
+        'text',
+        'use',
+    ];
+
+    /**
      * Default unit of measure for SVG (px = pixels).
      *
      * @var string
@@ -643,6 +662,13 @@ abstract class SVG extends \Com\Tecnick\Pdf\Text
      * @var string
      */
     protected const SVGNUMREGEX = '/' . self::SVGNUMPATTERN . '/';
+
+    /**
+     * Regular expression matching one path command letter and its parameter text.
+     *
+     * @var string
+     */
+    protected const SVGPATHCMDREGEX = '/([ACHLMQSTVZachlmqstvz])[\t\n\x0B\f\r ]*+([^ACHLMQSTVZachlmqstvz\"]*+)/s';
 
     /**
      * Regular expression matching one parameter set of a path 'A' command:
@@ -694,6 +720,73 @@ abstract class SVG extends \Com\Tecnick\Pdf\Text
      * @var int
      */
     protected const SVGMAXUSEDEPTH = 64;
+
+    /**
+     * Maximum number of nested SVG documents in one chain of <image> elements.
+     *
+     * @var int
+     */
+    protected const SVGMAXIMAGEDEPTH = 8;
+
+    /**
+     * Maximum number of nested SVG documents loaded by <image> elements in one addSVG() call.
+     *
+     * @var int
+     */
+    protected const SVGMAXIMAGECOUNT = 1024;
+
+    /**
+     * Maximum total size in bytes of the nested SVG documents loaded by <image> elements
+     * in one addSVG() call.
+     *
+     * @var int
+     */
+    protected const SVGMAXIMAGEBYTES = 67_108_864;
+
+    /**
+     * Reason of a nested SVG image refused because its source is already open in the chain.
+     *
+     * @var string
+     */
+    protected const SVGNESTCYCLE = 'nested image cycle';
+
+    /**
+     * Reason of a nested SVG image refused by SVGMAXIMAGEDEPTH.
+     *
+     * @var string
+     */
+    protected const SVGNESTDEPTH = 'nested image depth limit';
+
+    /**
+     * Reason of a nested SVG image refused by SVGMAXIMAGECOUNT.
+     *
+     * @var string
+     */
+    protected const SVGNESTCOUNT = 'nested image count limit';
+
+    /**
+     * Reason of a nested SVG image refused by SVGMAXIMAGEBYTES.
+     *
+     * @var string
+     */
+    protected const SVGNESTBYTES = 'nested image size limit';
+
+    /**
+     * Maximum number of entries of the SVG template registry ($svgtemplates).
+     */
+    protected const SVGTEMPLATESIZE = 256;
+
+    /**
+     * Default state of the nested SVG image chain.
+     *
+     * @var TSVGNest
+     */
+    protected const SVGNESTDEF = [
+        'chain' => [],
+        'count' => 0,
+        'bytes' => 0,
+        'cache' => [],
+    ];
 
     /**
      * Identity Transofrmation matrix.
@@ -934,9 +1027,9 @@ abstract class SVG extends \Com\Tecnick\Pdf\Text
         'styledepth' => 0,
         'placement' => self::TMXID,
         'cliptm' => self::TMXID,
+        'cliprule' => 'nonzero',
         'defs' => [],
         'styles' => [0 => self::DEFSVGSTYLE],
-        'child' => [],
         'xmldepth' => 0,
         'switchstack' => [],
         'usechain' => [],
@@ -959,6 +1052,7 @@ abstract class SVG extends \Com\Tecnick\Pdf\Text
         'text' => '',
         'markupresources' => false,
         'dir' => '',
+        'pageheight' => 0.0,
         'out' => '',
     ];
 
@@ -1019,7 +1113,67 @@ abstract class SVG extends \Com\Tecnick\Pdf\Text
      */
     protected array $svgobjs = [];
 
+    /**
+     * Number of elements left unpainted because their clipping region is empty.
+     */
+    protected int $svgemptyclips = 0;
+
+    /**
+     * State of the nested SVG image chain of the current addSVG() call: active source
+     * keys, nested document count, nested bytes, and nested source data by lookup key.
+     *
+     * @var TSVGNest
+     */
+    protected array $svgnest = self::SVGNESTDEF;
+
+    /**
+     * Form XObject template IDs of SVG drawings by getSVGTemplateKey(); false for a
+     * drawing placed once.
+     *
+     * @var array<string, string|false>
+     */
+    protected array $svgtemplates = [];
+
     // ----------------------------------------
+
+    /**
+     * Register a Form XObject with the resources referenced by its content stream and
+     * return its ID.
+     *
+     * @param string $stream Content stream.
+     * @param array{0: float, 1: float, 2: float, 3: float} $bbox X, Y, width and height in user units.
+     * @param ?TGTransparency $transparency Transparency group attributes.
+     */
+    protected function addSVGFormXObject(string $stream, array $bbox, ?array $transparency): string
+    {
+        $oid = ++$this->pon;
+        $tid = 'XT' . $oid;
+        $keys = $this->getSVGStreamResourceKeys($stream);
+
+        $this->xobjects[$tid] = [
+            'spot_colors' => $keys['spot_colors'],
+            'extgstate' => $keys['extgstate'],
+            'gsnames' => $keys['gsnames'],
+            'gradient' => $keys['gradient'],
+            'pattern' => $keys['pattern'],
+            'font' => $keys['font'],
+            'image' => $keys['image'],
+            'xobject' => $keys['xobject'],
+            'annotations' => [],
+            'transparency' => $transparency,
+            'id' => $tid,
+            'n' => $oid,
+            'outdata' => $stream,
+            'x' => $bbox[0],
+            'y' => $bbox[1],
+            'w' => $bbox[2],
+            'h' => $bbox[3],
+            'pheight' => 0.0,
+            'gheight' => 0.0,
+        ];
+
+        return $tid;
+    }
 
     /**
      * Register an SVG group as a transparency-group Form XObject and return the
@@ -1038,38 +1192,13 @@ abstract class SVG extends \Com\Tecnick\Pdf\Text
             return '';
         }
 
-        $oid = ++$this->pon;
-        $tid = 'XT' . $oid;
-        $bbox = $this->getSVGGroupBBox($soid);
-        $keys = $this->getSVGStreamResourceKeys($stream);
-
-        $this->xobjects[$tid] = [
-            'spot_colors' => $keys['spot_colors'],
-            'extgstate' => $keys['extgstate'],
-            'gsnames' => $keys['gsnames'],
-            'gradient' => $keys['gradient'],
-            'pattern' => $keys['pattern'],
-            'font' => $keys['font'],
-            'image' => $keys['image'],
-            'xobject' => $keys['xobject'],
-            'annotations' => [],
-            'transparency' => [
-                // The blending space follows the colour policy of the document:
-                // a PDF/X mode with a CMYK output intent admits no DeviceRGB.
-                'CS' => $this->color->isForceDeviceCmyk() ? 'DeviceCMYK' : 'DeviceRGB',
-                'I' => true,
-                'K' => false,
-            ],
-            'id' => $tid,
-            'n' => $oid,
-            'outdata' => $stream,
-            'x' => $bbox[0],
-            'y' => $bbox[1],
-            'w' => $bbox[2],
-            'h' => $bbox[3],
-            'pheight' => 0.0,
-            'gheight' => 0.0,
-        ];
+        $tid = $this->addSVGFormXObject($stream, $this->getSVGGroupBBox($soid), [
+            // The blending space follows the colour policy of the document:
+            // a PDF/X mode with a CMYK output intent admits no DeviceRGB.
+            'CS' => $this->color->isForceDeviceCmyk() ? 'DeviceCMYK' : 'DeviceRGB',
+            'I' => true,
+            'K' => false,
+        ]);
 
         return (
             $this->graph->getStartTransform()
@@ -1119,7 +1248,7 @@ abstract class SVG extends \Com\Tecnick\Pdf\Text
         }
 
         if ($closing) {
-            $this->handleSVGTagEnd($parser, $name);
+            $this->handleSVGTagEnd($parser, $name, $soid);
             return;
         }
 

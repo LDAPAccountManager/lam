@@ -34,6 +34,8 @@
 - Native PNG and JPEG parsing
 - Other formats re-encoded to PNG or JPEG through GD (`gd` extension)
 - Transparency, palette and ICC profile handling
+- Alpha channel split into a plain image and a soft mask with `gd`, `imagick` or plain PHP, whichever is available first
+- Selectable Flate compression level of the encoded PNG streams
 
 ### PDF integration
 - Cache keys to reuse repeated images
@@ -46,7 +48,8 @@
 
 - PHP 8.2 or later
 - Extensions: `zlib`
-- Optional extension: `gd`, required to import the images that need a conversion (resizing, alpha channel extraction, and the formats other than JPEG and PNG); without it such an import throws an exception naming the extension
+- Optional extension: `gd`, required to import the images that need a conversion (resizing, interlaced PNG images, and the formats other than JPEG and PNG); without it such an import throws an exception naming the extension
+- Optional extension: `imagick`, used to split the alpha channel when `gd` is not loaded
 - Composer
 
 ---

@@ -12,6 +12,7 @@
 namespace Symfony\Component\HttpClient\Response;
 
 use Amp\ByteStream\StreamException;
+use Amp\CancelledException;
 use Amp\DeferredCancellation;
 use Amp\DeferredFuture;
 use Amp\Future;
@@ -183,6 +184,9 @@ final class AmpResponseV5 implements ResponseInterface, StreamableInterface
                 }
             }
         }
+
+        // Set last, as an "on_progress" callback can stream other responses of the same client
+        $multi->streamingResponses = array_fill_keys(array_keys($responses ?? []), true);
     }
 
     /**
@@ -194,8 +198,11 @@ final class AmpResponseV5 implements ResponseInterface, StreamableInterface
         $id = EventLoop::delay($timeout, $delay->complete(...));
         $futures = [$delay->getFuture()];
 
-        foreach ($multi->openHandles as $deferred) {
-            $futures[] = $deferred->getFuture();
+        // Waiting on every open response would wake each concurrent stream on any activity of the client
+        foreach ($multi->streamingResponses as $responseId => $_) {
+            if (isset($multi->openHandles[$responseId])) {
+                $futures[] = $multi->openHandles[$responseId]->getFuture();
+            }
         }
 
         awaitFirst($futures);
@@ -431,20 +438,31 @@ final class AmpResponseV5 implements ResponseInterface, StreamableInterface
                 }
             }
 
+            foreach (['authorization', 'cookie', 'range', 'proxy-authorization'] as $k) {
+                if ($pushedRequest->getHeaderArray($k) !== $request->getHeaderArray($k)) {
+                    continue 2;
+                }
+            }
+
             /** @var DeferredFuture $pushDeferred */
-            $id = $cancellation->subscribe(static fn ($e) => $pushDeferred->error($e));
+            $id = $cancellation->subscribe(static fn ($e) => $pushDeferred->isComplete() || $pushDeferred->error($e));
 
             try {
                 /** @var Future $pushedResponse */
                 $response = $pushedResponse->await($cancellation);
+            } catch (HttpException|CancelledException $e) {
+                if ($cancellation->isRequested()) {
+                    throw $e;
+                }
+
+                // The pushed response failed, for example because its parent stream was closed: send the request instead
+                $logger?->debug(\sprintf('Skipping failed pushed response: "%s"', $info['url']));
+                $pushDeferred->isComplete() || $pushDeferred->error(new CancelledException());
+                unset($multi->pushedResponses[$authority][$i]);
+
+                continue;
             } finally {
                 $cancellation->unsubscribe($id);
-            }
-
-            foreach (['authorization', 'cookie', 'range', 'proxy-authorization'] as $k) {
-                if ($response->getHeaderArray($k) !== $request->getHeaderArray($k)) {
-                    continue 2;
-                }
             }
 
             foreach ($response->getHeaderArray('vary') as $vary) {

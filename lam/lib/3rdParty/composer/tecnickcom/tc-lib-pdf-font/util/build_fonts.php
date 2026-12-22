@@ -15,12 +15,17 @@
  * Command-line tool to download the font sources and convert them into target/fonts.
  * Installs the library dependencies when no Composer autoloader is found.
  * Clears target/fonts before the conversion.
+ * Does nothing when target/fonts holds a complete build made from the same converter and sources.
  * It does not require make or a POSIX shell.
  *
  * Usage:
- *     php util/build_fonts.php
+ *     php util/build_fonts.php [--force]
+ *
+ * Options:
+ *     --force    rebuild the fonts even when they are up to date
  *
  * Exit codes:
+ *     0     success, or fonts already up to date
  *     1     not run from the command line
  *     7     unable to remove target/fonts
  *     8     composer install failed
@@ -116,9 +121,10 @@ function removeDir(string $dir): bool
 }
 
 /**
- * Check whether a Composer autoloader is available for bulk_convert.php.
+ * Return the Composer vendor directory loaded by bulk_convert.php,
+ * or an empty string when no Composer autoloader is found.
  */
-function hasAutoloader(): bool
+function findVendorDir(): string
 {
     foreach (
         array(
@@ -127,16 +133,169 @@ function hasAutoloader(): bool
         ) as $vendorDir
     ) {
         if (\is_file($vendorDir.'/autoload.php') && \is_file($vendorDir.'/composer/installed.json')) {
-            return true;
+            return $vendorDir;
         }
     }
-    return false;
+    return '';
+}
+
+/**
+ * Return one "name version reference" line for each package required by composer.json,
+ * as installed in the vendor directory, or false when installed.json cannot be read.
+ * A required package that is not installed gets an empty version.
+ *
+ * @param string $pkgdir    Package root directory.
+ * @param string $vendorDir Composer vendor directory.
+ */
+function installedDependencies(string $pkgdir, string $vendorDir): string|false
+{
+    $composer = \json_decode((string) @\file_get_contents($pkgdir.'/composer.json'), true);
+    $installed = \json_decode((string) @\file_get_contents($vendorDir.'/composer/installed.json'), true);
+    if (!\is_array($composer) || !\is_array($installed)) {
+        return false;
+    }
+    // Composer 1 writes a plain list, Composer 2 a "packages" member
+    $packages = \is_array($installed['packages'] ?? null) ? $installed['packages'] : $installed;
+    $versions = array();
+    foreach ($packages as $package) {
+        if (\is_array($package) && \is_string($package['name'] ?? null)) {
+            $versions[$package['name']] = (string) ($package['version'] ?? '')
+                .' '.(string) ($package['dist']['reference'] ?? $package['source']['reference'] ?? '');
+        }
+    }
+    $lines = '';
+    $require = \is_array($composer['require'] ?? null) ? \array_keys($composer['require']) : array();
+    \sort($require, SORT_STRING);
+    foreach ($require as $name) {
+        if (\str_contains((string) $name, '/')) {
+            $lines .= $name.' '.($versions[$name] ?? '')."\n";
+        }
+    }
+    return $lines;
+}
+
+/**
+ * List the files below a directory, sorted, as paths relative to it with "/" separators.
+ * Returns an empty list when the directory does not exist.
+ *
+ * @param string $dir Directory to scan.
+ *
+ * @return array<int, string>
+ */
+function listFiles(string $dir): array
+{
+    if (!\is_dir($dir)) {
+        return array();
+    }
+    $files = array();
+    $items = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS)
+    );
+    $len = \strlen($dir) + 1;
+    foreach ($items as $item) {
+        if ($item->isFile()) {
+            $files[] = \str_replace('\\', '/', \substr($item->getPathname(), $len));
+        }
+    }
+    \sort($files, SORT_STRING);
+    return $files;
+}
+
+/**
+ * Return the SHA-256 hash of the inputs that determine the generated fonts:
+ * the library sources, the conversion scripts with their dependency list,
+ * the installed versions of the required packages and the iconv and mbstring availability.
+ * Returns an empty string when no Composer autoloader is found or an input cannot be read.
+ *
+ * @param string $pkgdir Package root directory.
+ */
+function buildFingerprint(string $pkgdir): string
+{
+    $vendorDir = findVendorDir();
+    $deps = ($vendorDir === '') ? false : installedDependencies($pkgdir, $vendorDir);
+    if ($deps === false) {
+        return '';
+    }
+    $paths = array('composer.json', 'util/composer.json', 'util/bulk_convert.php', 'util/convert.php', 'util/otf2ttf.ff');
+    foreach (listFiles($pkgdir.'/src') as $file) {
+        $paths[] = 'src/'.$file;
+    }
+    $ctx = \hash_init('sha256');
+    \hash_update($ctx, $deps);
+    \hash_update($ctx, 'iconv='.(int) \function_exists('iconv').' mbstring='.(int) \function_exists('mb_convert_encoding')."\n");
+    foreach ($paths as $path) {
+        $data = \is_file($pkgdir.'/'.$path) ? \file_get_contents($pkgdir.'/'.$path) : '';
+        if ($data === false) {
+            return '';
+        }
+        \hash_update($ctx, $path."\0".\strlen($data)."\0".$data);
+    }
+    return \hash_final($ctx);
+}
+
+/**
+ * Map each generated font file to its size, excluding the build information file.
+ *
+ * @param string $fontdir Font output directory.
+ * @param string $info    Build information file name.
+ *
+ * @return array<string, int>
+ */
+function fontFileSizes(string $fontdir, string $info): array
+{
+    $sizes = array();
+    foreach (listFiles($fontdir) as $file) {
+        if ($file !== $info) {
+            $sizes[$file] = (int) \filesize($fontdir.'/'.$file);
+        }
+    }
+    return $sizes;
+}
+
+/**
+ * Check whether the font directory holds a complete build made with the given fingerprint:
+ * the build information file matches and every file it lists exists with the recorded size.
+ *
+ * @param string $fontdir     Font output directory.
+ * @param string $info        Build information file name.
+ * @param string $fingerprint Current build fingerprint.
+ */
+function isBuildCurrent(string $fontdir, string $info, string $fingerprint): bool
+{
+    if (($fingerprint === '') || !\is_file($fontdir.'/'.$info)) {
+        return false;
+    }
+    $data = \json_decode((string) \file_get_contents($fontdir.'/'.$info), true);
+    if (
+        !\is_array($data)
+        || (($data['fingerprint'] ?? null) !== $fingerprint)
+        || !\is_array($data['files'] ?? null)
+        || ($data['files'] === array())
+    ) {
+        return false;
+    }
+    foreach ($data['files'] as $file => $size) {
+        $path = $fontdir.'/'.$file;
+        if (!\is_file($path) || (\filesize($path) !== $size)) {
+            return false;
+        }
+    }
+    return true;
 }
 
 $pkgdir = \dirname(__DIR__);
 $fontdir = $pkgdir.'/target/fonts';
+$buildinfo = '.buildinfo.json';
+$opts = \getopt('', array('force'));
+$force = \is_array($opts) && \array_key_exists('force', $opts);
+$fingerprint = buildFingerprint($pkgdir);
 
-if (!hasAutoloader()) {
+if (!$force && isBuildCurrent($fontdir, $buildinfo, $fingerprint)) {
+    \fwrite(STDOUT, '>>> Fonts are up to date in '.$fontdir.' (use --force to rebuild)'."\n");
+    exit(0);
+}
+
+if (findVendorDir() === '') {
     \fwrite(STDOUT, '>>> Installing the library dependencies'."\n");
     if (composerInstall($pkgdir) !== 0) {
         \fwrite(STDERR, 'ERROR: composer install failed in '.$pkgdir."\n\n");
@@ -156,4 +315,15 @@ if (!removeDir($fontdir)) {
     exit(7);
 }
 
-exit(runCommand(array(PHP_BINARY, 'bulk_convert.php'), __DIR__));
+$code = runCommand(array(PHP_BINARY, 'bulk_convert.php'), __DIR__);
+// the dependencies may have been installed above
+$fingerprint = buildFingerprint($pkgdir);
+if (($code !== 0) || ($fingerprint === '')) {
+    exit($code);
+}
+
+$info = array('fingerprint' => $fingerprint, 'files' => fontFileSizes($fontdir, $buildinfo));
+if (\file_put_contents($fontdir.'/'.$buildinfo, \json_encode($info, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n") === false) {
+    \fwrite(STDERR, 'WARNING: Unable to write '.$fontdir.'/'.$buildinfo.', the fonts will be rebuilt on the next run'."\n");
+}
+exit(0);

@@ -641,7 +641,7 @@ class File
                 return 0;
             }
 
-            $effectiveUrl = (string) \curl_getinfo($curlResource, CURLINFO_EFFECTIVE_URL);
+            $effectiveUrl = \curl_getinfo($curlResource, CURLINFO_EFFECTIVE_URL);
             $baseUrl = $effectiveUrl !== '' ? $effectiveUrl : $initialUrl;
 
             $redirectUrl = $this->buildRedirectUrl($location, $baseUrl);

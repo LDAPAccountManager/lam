@@ -12,6 +12,7 @@
 namespace Symfony\Component\HttpClient\Internal;
 
 use Amp\CancellationToken;
+use Amp\CancelledException;
 use Amp\Deferred;
 use Amp\Http\Client\Connection\ConnectionLimitingPool;
 use Amp\Http\Client\Connection\DefaultConnectionFactory;
@@ -91,7 +92,11 @@ final class AmpClientStateV4 extends ClientState
         }
 
         $request->addEventListener(new AmpListenerV4($info, $options['peer_fingerprint']['pin-sha256'] ?? [], $onProgress, $handle));
-        $request->setPushHandler(fn ($request, $response): Promise => $this->handlePush($request, $response, $options));
+
+        if (0 < $this->maxPendingPushes) {
+            $origin = $request->getUri()->getScheme().'://'.$request->getUri()->getAuthority();
+            $request->setPushHandler(fn ($request, $response): Promise => $this->handlePush($request, $response, $options, $origin));
+        }
 
         ($request->hasHeader('content-length') ? new Success((int) $request->getHeader('content-length')) : $request->getBody()->getBodyLength())
             ->onResolve(static function ($e, $bodySize) use (&$info) {
@@ -190,8 +195,18 @@ final class AmpClientStateV4 extends ClientState
         return $this->clients[$key] = [($this->clientConfigurator)(new PooledHttpClient($pool)), $handleConnector];
     }
 
-    private function handlePush(Request $request, Promise $response, array $options): Promise
+    private function handlePush(Request $request, Promise $response, array $options, string $origin): Promise
     {
+        $url = $request->getUri()->getScheme().'://'.$request->getUri()->getAuthority();
+
+        // amphp validates only the host of the pushed ":authority" header, not its port nor the ":scheme" one;
+        // let's restrict pushes to the origin of the parent request (same as curl).
+        if ($origin !== $url) {
+            $this->logger?->debug(\sprintf('Rejecting pushed response from "%s": server is not authoritative for "%s"', $origin, $url));
+
+            throw new CancelledException();
+        }
+
         $deferred = new Deferred();
         $authority = $request->getUri()->getAuthority();
 
@@ -208,6 +223,13 @@ final class AmpClientStateV4 extends ClientState
             'bindto' => $options['bindto'],
             'local_cert' => $options['local_cert'],
             'local_pk' => $options['local_pk'],
+            'verify_peer' => $options['verify_peer'],
+            'verify_host' => $options['verify_host'],
+            'cafile' => $options['cafile'],
+            'capath' => $options['capath'],
+            'ciphers' => $options['ciphers'],
+            'peer_fingerprint' => $options['peer_fingerprint'],
+            'crypto_method' => $options['crypto_method'],
         ]];
 
         return $deferred->promise();
