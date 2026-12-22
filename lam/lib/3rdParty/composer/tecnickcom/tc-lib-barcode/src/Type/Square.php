@@ -36,5 +36,5 @@ abstract class Square extends \Com\Tecnick\Barcode\Type
      *
      * @var string
      */
-    protected const TYPE = 'square';
+    protected const string TYPE = 'square';
 }

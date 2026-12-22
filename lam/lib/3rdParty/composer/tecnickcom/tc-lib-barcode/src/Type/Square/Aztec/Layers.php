@@ -129,7 +129,7 @@ abstract class Layers extends \Com\Tecnick\Barcode\Type\Square\Aztec\Codeword
      *
      * @var int
      */
-    protected const MAX_COMPACT_CODEWORDS = 64;
+    protected const int MAX_COMPACT_CODEWORDS = 64;
 
     /**
      * Computes the type and number of required layers and performs bit stuffing

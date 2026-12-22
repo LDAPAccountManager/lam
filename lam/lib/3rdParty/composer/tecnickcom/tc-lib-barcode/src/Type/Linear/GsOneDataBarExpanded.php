@@ -56,32 +56,32 @@ class GsOneDataBarExpanded extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBar
      *
      * @var string
      */
-    protected const FORMAT = 'DATABAREXP';
+    protected const string FORMAT = 'DATABAREXP';
 
     /**
      * Checksum modulus
      */
-    protected const CHECKSUM_MODULUS = 211;
+    protected const int CHECKSUM_MODULUS = 211;
 
     /**
      * Symbol height in modules
      */
-    protected const SYMBOL_HEIGHT = 34;
+    protected const int SYMBOL_HEIGHT = 34;
 
     /**
      * Smallest number of symbol characters
      */
-    protected const MIN_CHARACTERS = 4;
+    protected const int MIN_CHARACTERS = 4;
 
     /**
      * Largest number of symbol characters
      */
-    protected const MAX_CHARACTERS = 22;
+    protected const int MAX_CHARACTERS = 22;
 
     /**
      * Number of symbol characters above which the group size bit is set
      */
-    protected const GROUP_SIZE = 14;
+    protected const int GROUP_SIZE = 14;
 
     /**
      * Characteristics of the (17,4) symbol characters, one row per group: sum of
@@ -90,7 +90,7 @@ class GsOneDataBarExpanded extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBar
      *
      * @var array<int, array{int, int, int, int, int, int, int}>
      */
-    protected const CHARACTER = [
+    protected const array CHARACTER = [
         [0,     12, 5,  7, 2, 87, 4],
         [348,   10, 7,  5, 4, 52, 20],
         [1_388, 8,  9,  4, 5, 30, 52],
@@ -328,6 +328,7 @@ class GsOneDataBarExpanded extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBar
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $chars = $this->getCharacters();

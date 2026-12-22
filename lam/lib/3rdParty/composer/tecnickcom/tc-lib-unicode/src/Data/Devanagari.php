@@ -45,7 +45,7 @@ final class Devanagari
      *
      * @var array<int, true>
      */
-    public const LEFT_MATRAS = [
+    public const array LEFT_MATRAS = [
         0x093F => true, // DEVANAGARI VOWEL SIGN I
         0x094E => true, // DEVANAGARI VOWEL SIGN PRISHTHAMATRA E
     ];
@@ -57,7 +57,7 @@ final class Devanagari
      * cluster for pre-base matra reordering, consecutive (consonant + VIRAMA)
      * pairs extend the cluster.
      */
-    public const VIRAMA = 0x094D;
+    public const int VIRAMA = 0x094D;
 
     /**
      * Devanagari Nukta (U+093C).
@@ -66,21 +66,21 @@ final class Devanagari
      * the consonant it follows, so it is part of the cluster scanned for pre-base matra
      * reordering.
      */
-    public const NUKTA = 0x093C;
+    public const int NUKTA = 0x093C;
 
     /**
      * First codepoint of the standard Devanagari consonant range.
      *
      * U+0915 DEVANAGARI LETTER KA
      */
-    public const BASE_CONSONANT_FIRST = 0x0915;
+    public const int BASE_CONSONANT_FIRST = 0x0915;
 
     /**
      * Last codepoint of the standard Devanagari consonant range.
      *
      * U+0939 DEVANAGARI LETTER HA
      */
-    public const BASE_CONSONANT_LAST = 0x0939;
+    public const int BASE_CONSONANT_LAST = 0x0939;
 
     /**
      * First codepoint of the extended Devanagari consonant range
@@ -88,26 +88,26 @@ final class Devanagari
      *
      * U+0958 DEVANAGARI LETTER QA
      */
-    public const BASE_CONSONANT_EXT_FIRST = 0x0958;
+    public const int BASE_CONSONANT_EXT_FIRST = 0x0958;
 
     /**
      * Last codepoint of the extended Devanagari consonant range.
      *
      * U+095F DEVANAGARI LETTER YYA
      */
-    public const BASE_CONSONANT_EXT_LAST = 0x095F;
+    public const int BASE_CONSONANT_EXT_LAST = 0x095F;
 
     /**
      * First codepoint of the additional Devanagari consonant range.
      *
      * U+0978 DEVANAGARI LETTER MARWARI DDA
      */
-    public const BASE_CONSONANT_ADD_FIRST = 0x0978;
+    public const int BASE_CONSONANT_ADD_FIRST = 0x0978;
 
     /**
      * Last codepoint of the additional Devanagari consonant range.
      *
      * U+097F DEVANAGARI LETTER BBA
      */
-    public const BASE_CONSONANT_ADD_LAST = 0x097F;
+    public const int BASE_CONSONANT_ADD_LAST = 0x097F;
 }

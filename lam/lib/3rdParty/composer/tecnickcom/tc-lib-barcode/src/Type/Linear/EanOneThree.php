@@ -58,7 +58,7 @@ class EanOneThree extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'EAN13';
+    protected const string FORMAT = 'EAN13';
 
     /**
      * Fixed code length
@@ -92,7 +92,7 @@ class EanOneThree extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var array<int|string, array<int|string, string>>
      */
-    protected const CHBAR = [
+    protected const array CHBAR = [
         'A' => [
             // left odd parity
             '0' => '0001101',
@@ -139,7 +139,7 @@ class EanOneThree extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var array<int|string, string>
      */
-    protected const PARITIES = [
+    protected const array PARITIES = [
         '0' => 'AAAAAA',
         '1' => 'AABABB',
         '2' => 'AABBAB',
@@ -155,6 +155,7 @@ class EanOneThree extends \Com\Tecnick\Barcode\Type\Linear
     /**
      * Split the optional add-on symbol from the input code
      */
+    #[\Override]
     protected function setParameters(): void
     {
         parent::setParameters();
@@ -316,6 +317,7 @@ class EanOneThree extends \Com\Tecnick\Barcode\Type\Linear
      * @throws BarcodeException in case of error
      * @throws \Com\Tecnick\Color\Exception in case of color error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->validateCode();

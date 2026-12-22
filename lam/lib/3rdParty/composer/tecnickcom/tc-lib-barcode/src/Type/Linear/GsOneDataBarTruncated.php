@@ -42,10 +42,10 @@ class GsOneDataBarTruncated extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBa
      *
      * @var string
      */
-    protected const FORMAT = 'DATABARTRUNC';
+    protected const string FORMAT = 'DATABARTRUNC';
 
     /**
      * Symbol height in modules
      */
-    protected const SYMBOL_HEIGHT = 13;
+    protected const int SYMBOL_HEIGHT = 13;
 }

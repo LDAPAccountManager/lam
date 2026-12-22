@@ -41,7 +41,7 @@ class Pattern
      * Arabic characters are matched by the ARABIC pattern instead.
      * The subject string must be valid UTF-8.
      */
-    public const RTL =
+    public const string RTL =
         '/['
             . '\x{05BE}\x{05C0}\x{05C3}\x{05C6}\x{05D0}-\x{05EA}\x{05EF}-\x{05F4}\x{07C0}-\x{07EA}'
             . '\x{07F4}\x{07F5}\x{07FA}\x{07FE}-\x{0815}\x{081A}\x{0824}\x{0828}\x{0830}-\x{083E}'
@@ -65,7 +65,7 @@ class Pattern
      * Pattern matching the Arabic characters (Bidi_Class=AL and Bidi_Class=AN).
      * The subject string must be valid UTF-8.
      */
-    public const ARABIC =
+    public const string ARABIC =
         '/['
             . '\x{0600}-\x{0605}\x{0608}\x{060B}\x{060D}\x{061B}-\x{064A}\x{0660}-\x{0669}\x{066B}-\x{066F}'
             . '\x{0671}-\x{06D5}\x{06DD}\x{06E5}\x{06E6}\x{06EE}\x{06EF}\x{06FA}-\x{070D}\x{070F}\x{0710}'

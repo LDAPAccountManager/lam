@@ -41,19 +41,19 @@ class DatalogicTwoOfFive extends \Com\Tecnick\Barcode\Type\Linear\MatrixTwoOfFiv
      *
      * @var string
      */
-    protected const FORMAT = 'S25DATALOGIC';
+    protected const string FORMAT = 'S25DATALOGIC';
 
     /**
      * Start pattern, including the separator space that follows it
      *
      * @var string
      */
-    protected const START = '1010';
+    protected const string START = '1010';
 
     /**
      * Stop pattern
      *
      * @var string
      */
-    protected const STOP = '11101';
+    protected const string STOP = '11101';
 }

@@ -41,27 +41,28 @@ class Pharma extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'PHARMA';
+    protected const string FORMAT = 'PHARMA';
 
     /**
      * Lowest encodable value (3 bars).
      *
      * @var int
      */
-    protected const MIN_VALUE = 3;
+    protected const int MIN_VALUE = 3;
 
     /**
      * Highest encodable value (16 bars).
      *
      * @var int
      */
-    protected const MAX_VALUE = 131_070;
+    protected const int MAX_VALUE = 131_070;
 
     /**
      * Set the bars array.
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         if (

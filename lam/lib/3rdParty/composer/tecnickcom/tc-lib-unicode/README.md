@@ -51,9 +51,12 @@
 
 ## Requirements
 
-- PHP 8.2 or later
+- PHP 8.3 or later
 - Extensions: `ctype`, `mbstring`, `pcre`
 - Composer
+
+Support for a PHP version is dropped when it reaches its End of Life (EOL), the date its official security support ends.
+See [PHP Supported Versions](https://www.php.net/supported-versions.php).
 
 ---
 

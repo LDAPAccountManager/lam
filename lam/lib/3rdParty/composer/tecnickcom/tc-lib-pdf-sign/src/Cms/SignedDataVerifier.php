@@ -53,7 +53,7 @@ final class SignedDataVerifier
      *
      * @var array<string, string>
      */
-    public const LEGACY_DIGESTS = ['1.3.14.3.2.26' => 'sha1'];
+    public const array LEGACY_DIGESTS = ['1.3.14.3.2.26' => 'sha1'];
 
     private Asn1 $asn1;
 

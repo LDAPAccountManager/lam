@@ -42,19 +42,19 @@ class IataTwoOfFive extends \Com\Tecnick\Barcode\Type\Linear\StandardTwoOfFive
      *
      * @var string
      */
-    protected const FORMAT = 'S25IATA';
+    protected const string FORMAT = 'S25IATA';
 
     /**
      * Start pattern, including the separator space that follows it
      *
      * @var string
      */
-    protected const START = '1010';
+    protected const string START = '1010';
 
     /**
      * Stop pattern
      *
      * @var string
      */
-    protected const STOP = '11101';
+    protected const string STOP = '11101';
 }

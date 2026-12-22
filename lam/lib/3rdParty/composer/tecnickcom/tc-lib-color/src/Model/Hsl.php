@@ -75,6 +75,7 @@ class Hsl extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('H', 'S', 'L', 'A')
      */
+    #[\Override]
     public function getArray(): array
     {
         return [
@@ -95,6 +96,7 @@ class Hsl extends \Com\Tecnick\Color\Model
      *
      * @return array<float> DeviceRGB color components ('R', 'G', 'B')
      */
+    #[\Override]
     public function getPDFacArray(): array
     {
         $rgb = $this->toRgbArray();
@@ -116,6 +118,7 @@ class Hsl extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('H', 'S', 'L', 'A')
      */
+    #[\Override]
     public function getNormalizedArray(int $max): array
     {
         return [
@@ -132,6 +135,7 @@ class Hsl extends \Com\Tecnick\Color\Model
      * Hue is in degrees, saturation and lightness are percentages, all emitted
      * with up to 4 decimals.
      */
+    #[\Override]
     public function getCssColor(): string
     {
         $colorType = 'hsl';
@@ -159,6 +163,7 @@ class Hsl extends \Com\Tecnick\Color\Model
      * Get the color format used in Acrobat JavaScript
      * NOTE: the alpha channel is omitted from this representation unless it is 0 = transparent
      */
+    #[\Override]
     public function getJsPdfColor(): string
     {
         $rgb = $this->toRgbArray();
@@ -172,6 +177,7 @@ class Hsl extends \Com\Tecnick\Color\Model
     /**
      * Get a space separated string with color component values.
      */
+    #[\Override]
     public function getComponentsString(): string
     {
         return self::rgbComponentsString($this->toRgbArray());
@@ -183,6 +189,7 @@ class Hsl extends \Com\Tecnick\Color\Model
      *
      * @param bool $stroke True for stroking (lines, drawing) and false for non-stroking (text and area filling).
      */
+    #[\Override]
     public function getPdfColor(bool $stroke = false): string
     {
         return self::rgbPdfColor($this->toRgbArray(), $stroke);
@@ -193,6 +200,7 @@ class Hsl extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('gray', 'alpha')
      */
+    #[\Override]
     public function toGrayArray(): array
     {
         return self::rgbToGray($this->toRgbArray());
@@ -203,6 +211,7 @@ class Hsl extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('red', 'green', 'blue', 'alpha')
      */
+    #[\Override]
     public function toRgbArray(): array
     {
         if ($this->cmp_saturation === 0.0) {
@@ -265,6 +274,7 @@ class Hsl extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('hue', 'saturation', 'lightness', 'alpha')
      */
+    #[\Override]
     public function toHslArray(): array
     {
         return [
@@ -280,6 +290,7 @@ class Hsl extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('cyan', 'magenta', 'yellow', 'key', 'alpha')
      */
+    #[\Override]
     public function toCmykArray(): array
     {
         return self::rgbToCmyk($this->toRgbArray());
@@ -290,6 +301,7 @@ class Hsl extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('lstar', 'astar', 'bstar', 'alpha')
      */
+    #[\Override]
     public function toLabArray(): array
     {
         return self::rgbToLab($this->toRgbArray());
@@ -300,6 +312,7 @@ class Hsl extends \Com\Tecnick\Color\Model
      *
      * Inversion is the RGB complement (1 - component), computed through RGB.
      */
+    #[\Override]
     public function invertColor(): static
     {
         $hsl = self::rgbToHsl(self::invertRgb($this->toRgbArray()));

@@ -47,34 +47,34 @@ class GsOneDataBarStackedOmni extends \Com\Tecnick\Barcode\Type\Linear\GsOneData
      *
      * @var string
      */
-    protected const FORMAT = 'DATABARSTACKOMNI';
+    protected const string FORMAT = 'DATABARSTACKOMNI';
 
     /**
      * Height in modules of the top row
      */
-    protected const TOP_HEIGHT = 33;
+    protected const int TOP_HEIGHT = 33;
 
     /**
      * Height in modules of the bottom row
      */
-    protected const BOTTOM_HEIGHT = 33;
+    protected const int BOTTOM_HEIGHT = 33;
 
     /**
      * Module of the top row where the left finder pattern begins:
      * the left guard pattern and the first data character precede it
      */
-    protected const FINDER_TOP = 18;
+    protected const int FINDER_TOP = 18;
 
     /**
      * Module of the bottom row where the right finder pattern ends:
      * the guard pattern, the fourth data character and the finder pattern precede it
      */
-    protected const FINDER_BOTTOM = 31;
+    protected const int FINDER_BOTTOM = 31;
 
     /**
      * Number of modules of the finder pattern that alternate in the separator
      */
-    protected const FINDER_ALTERNATING = 10;
+    protected const int FINDER_ALTERNATING = 10;
 
     /**
      * Get the modules of a separator row adjacent to a symbol row.
@@ -112,6 +112,7 @@ class GsOneDataBarStackedOmni extends \Com\Tecnick\Barcode\Type\Linear\GsOneData
      *
      * @return array<int, array<int, int>> One row per module of separator height
      */
+    #[\Override]
     protected function getSeparator(array $top, array $bottom): array
     {
         $middle = [];

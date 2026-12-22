@@ -37,11 +37,12 @@ class Msi extends \Com\Tecnick\Barcode\Type\Linear\MsiCheck
      *
      * @var string
      */
-    protected const FORMAT = 'MSI';
+    protected const string FORMAT = 'MSI';
 
     /**
      * Format code
      */
+    #[\Override]
     protected function formatCode(): void
     {
         $this->extcode = $this->code;

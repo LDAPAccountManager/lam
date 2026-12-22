@@ -191,7 +191,7 @@ abstract class Load
      *
      * @var array<string, bool> Font types
      */
-    protected const FONTTYPES = [
+    protected const array FONTTYPES = [
         'Core' => true,
         'TrueType' => true,
         'TrueTypeUnicode' => true,
@@ -206,7 +206,7 @@ abstract class Load
      *
      * @var TFontData
      */
-    public const DEFAULT_DATA = [
+    public const array DEFAULT_DATA = [
         'Ascender' => 0,
         'Ascent' => 0,
         'AvgWidth' => 0.0,

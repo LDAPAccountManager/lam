@@ -36,7 +36,7 @@ class ReedSolomon
      *
      * @var array<int>
      */
-    protected const GF = [
+    protected const array GF = [
         4 => 19, // 10011  GF(16) (x^4 + x + 1) Aztec mode message
         5 => 37, // 100101  GF(32) (x^5 + x^2 + 1) Royal Mail Mailmark
         6 => 67, // 1000011  GF(64) (x^6 + x + 1) Aztec 01-02 layers, Australia Post 4-State
@@ -52,7 +52,7 @@ class ReedSolomon
      *
      * @var int
      */
-    public const GF_QRCODE = 285; // 100011101
+    public const int GF_QRCODE = 285; // 100011101
 
     /**
      * Map the log and exp (inverse log) tables by word size.
@@ -60,7 +60,7 @@ class ReedSolomon
      *
      * @var array<int>
      */
-    protected const TSIZE = [
+    protected const array TSIZE = [
         4 => 16,
         5 => 32,
         6 => 64,

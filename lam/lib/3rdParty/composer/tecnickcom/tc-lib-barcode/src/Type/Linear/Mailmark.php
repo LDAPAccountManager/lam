@@ -54,35 +54,35 @@ class Mailmark extends \Com\Tecnick\Barcode\Type\Linear\FourState
      *
      * @var string
      */
-    protected const FULL = 'F';
+    protected const string FULL = 'F';
 
     /**
      * Bar identifier of the ascender
      *
      * @var string
      */
-    protected const ASCENDER = 'A';
+    protected const string ASCENDER = 'A';
 
     /**
      * Bar identifier of the descender
      *
      * @var string
      */
-    protected const DESCENDER = 'D';
+    protected const string DESCENDER = 'D';
 
     /**
      * Barcode format
      *
      * @var string
      */
-    protected const FORMAT = 'MAILMARK';
+    protected const string FORMAT = 'MAILMARK';
 
     /**
      * Number of characters of the Supply Chain ID field, by Application String length
      *
      * @var array<int, int>
      */
-    protected const SUPPLY_CHAIN_LENGTH = [
+    protected const array SUPPLY_CHAIN_LENGTH = [
         22 => 2,
         26 => 6,
     ];
@@ -93,7 +93,7 @@ class Mailmark extends \Com\Tecnick\Barcode\Type\Linear\FourState
      *
      * @var array<int, array{int, int}>
      */
-    protected const DATA_NUMBERS = [
+    protected const array DATA_NUMBERS = [
         22 => [9, 7],
         26 => [11, 8],
     ];
@@ -103,7 +103,7 @@ class Mailmark extends \Com\Tecnick\Barcode\Type\Linear\FourState
      *
      * @var array<int, int>
      */
-    protected const CHECK_NUMBERS = [
+    protected const array CHECK_NUMBERS = [
         22 => 6,
         26 => 7,
     ];
@@ -114,7 +114,7 @@ class Mailmark extends \Com\Tecnick\Barcode\Type\Linear\FourState
      *
      * @var array<int, array<int, int>>
      */
-    protected const EXTENDER_GROUP = [
+    protected const array EXTENDER_GROUP = [
         22 => [3, 5, 7, 11, 13, 14, 16, 17, 19, 0, 1, 2, 4, 6, 8, 9, 10, 12, 15, 18, 20, 21],
         26 => [2, 5, 7, 8, 13, 14, 15, 16, 21, 22, 23, 0, 1, 3, 4, 6, 9, 10, 11, 12, 17, 18, 19, 20, 24, 25],
     ];
@@ -124,48 +124,48 @@ class Mailmark extends \Com\Tecnick\Barcode\Type\Linear\FourState
      *
      * @var string
      */
-    protected const FORMAT_CHARS = '01234';
+    protected const string FORMAT_CHARS = '01234';
 
     /**
      * Allowed character values of the Version ID field
      *
      * @var string
      */
-    protected const VERSION_CHARS = '1234';
+    protected const string VERSION_CHARS = '1234';
 
     /**
      * Allowed character values of the Class field
      *
      * @var string
      */
-    protected const CLASS_CHARS = '0123456789ABCDE';
+    protected const string CLASS_CHARS = '0123456789ABCDE';
 
     /**
      * Allowed character values of the Supply Chain ID and Item ID fields
      *
      * @var string
      */
-    protected const DIGITS = '0123456789';
+    protected const string DIGITS = '0123456789';
 
     /**
      * Number of characters of the Item ID field
      */
-    protected const ITEM_ID_LENGTH = 8;
+    protected const int ITEM_ID_LENGTH = 8;
 
     /**
      * Number of bars of an extender group
      */
-    protected const GROUP_BARS = 3;
+    protected const int GROUP_BARS = 3;
 
     /**
      * Word size in bits of the Reed Solomon code over GF(32)
      */
-    protected const WORD_SIZE = 5;
+    protected const int WORD_SIZE = 5;
 
     /**
      * Number of bits of a data or check symbol
      */
-    protected const SYMBOL_BITS = 6;
+    protected const int SYMBOL_BITS = 6;
 
     /**
      * Get the six bit symbols of the given parity, in ascending order.
@@ -366,6 +366,7 @@ class Mailmark extends \Com\Tecnick\Barcode\Type\Linear\FourState
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->validateCode();

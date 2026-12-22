@@ -37,12 +37,12 @@ class Raw extends \Com\Tecnick\Barcode\Type\Raw
      *
      * @var string
      */
-    protected const TYPE = 'linear';
+    protected const string TYPE = 'linear';
 
     /**
      * Barcode format
      *
      * @var string
      */
-    protected const FORMAT = 'LRAW';
+    protected const string FORMAT = 'LRAW';
 }

@@ -27,7 +27,7 @@
   "license": "GPL-3.0-or-later",
   "config": {
     "platform": {
-      "php": "8.2"
+      "php": "8.3"
     },
     "allow-plugins": {
       "cyclonedx/cyclonedx-php-composer": true

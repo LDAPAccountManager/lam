@@ -53,37 +53,37 @@ class GsOneDataBarExpandedStacked extends \Com\Tecnick\Barcode\Type\Linear\GsOne
      *
      * @var string
      */
-    protected const FORMAT = 'DATABAREXPSTACK';
+    protected const string FORMAT = 'DATABAREXPSTACK';
 
     /**
      * Height in modules of a row
      */
-    protected const ROW_HEIGHT = 34;
+    protected const int ROW_HEIGHT = 34;
 
     /**
      * Height in modules of the separator pattern between two rows
      */
-    protected const SEPARATOR_HEIGHT = 3;
+    protected const int SEPARATOR_HEIGHT = 3;
 
     /**
      * Number of modules at each end of a separator row that are always spaces
      */
-    protected const SEPARATOR_MARGIN = 4;
+    protected const int SEPARATOR_MARGIN = 4;
 
     /**
      * Smallest and largest number of segments of a row
      */
-    protected const MIN_SEGMENTS = 2;
+    protected const int MIN_SEGMENTS = 2;
 
     /**
      * Largest number of segments of a row
      */
-    protected const MAX_SEGMENTS = 20;
+    protected const int MAX_SEGMENTS = 20;
 
     /**
      * Number of segments of a row when no parameter selects it
      */
-    protected const DEFAULT_SEGMENTS = 4;
+    protected const int DEFAULT_SEGMENTS = 4;
 
     /**
      * Number of segments of every row but the last one
@@ -97,6 +97,7 @@ class GsOneDataBarExpandedStacked extends \Com\Tecnick\Barcode\Type\Linear\GsOne
      *
      * @throws BarcodeException if the number of segments is invalid
      */
+    #[\Override]
     protected function setParameters(): void
     {
         parent::setParameters();
@@ -131,6 +132,7 @@ class GsOneDataBarExpandedStacked extends \Com\Tecnick\Barcode\Type\Linear\GsOne
      *
      * @throws BarcodeException if the data does not fit a symbol
      */
+    #[\Override]
     protected function getCharacterCount(int $bits, int $fixed, int $minimum): int
     {
         $chars = parent::getCharacterCount($bits, $fixed, $minimum);
@@ -293,6 +295,7 @@ class GsOneDataBarExpandedStacked extends \Com\Tecnick\Barcode\Type\Linear\GsOne
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $chars = $this->getCharacters();

@@ -39,27 +39,27 @@ class Arabic
     /**
      * Unicode code for ARABIC QUESTION MARK (U+061F)
      */
-    public const QUESTION_MARK = 0x061F;
+    public const int QUESTION_MARK = 0x061F;
 
     /**
      * Unicode code for ARABIC LETTER LAM (U+0644)
      */
-    public const LAM = 0x0644;
+    public const int LAM = 0x0644;
 
     /**
      * Unicode code for ARABIC LETTER HEH (U+0647)
      */
-    public const HEH = 0x0647;
+    public const int HEH = 0x0647;
 
     /**
      * Unicode code for ARABIC SHADDA (U+0651)
      */
-    public const SHADDA = 0x0651;
+    public const int SHADDA = 0x0651;
 
     /**
      * Unicode code for ARABIC LIGATURE ALLAH ISOLATED FORM (U+FDF2)
      */
-    public const LIGATURE_ALLAH_ISOLATED_FORM = 0xFDF2;
+    public const int LIGATURE_ALLAH_ISOLATED_FORM = 0xFDF2;
 
     /**
      * Joining_Type of a character: U (non-joining), R (right-joining), D (dual-joining),
@@ -68,7 +68,7 @@ class Arabic
      *
      * @var array<int, string>
      */
-    public const JOINING = [
+    public const array JOINING = [
         0x00AD => 'T',
         0x0300 => 'T',
         0x0301 => 'T',
@@ -3132,7 +3132,7 @@ class Arabic
      *
      * @var array<int, array<int, int>>
      */
-    public const SUBSTITUTE = [
+    public const array SUBSTITUTE = [
         0x0621 => [0xFE80, 0xFE80, 0xFE80, 0xFE80], // ARABIC LETTER HAMZA
         0x0622 => [0xFE81, 0xFE82, 0xFE81, 0xFE82], // ARABIC LETTER ALEF WITH MADDA ABOVE
         0x0623 => [0xFE83, 0xFE84, 0xFE83, 0xFE84], // ARABIC LETTER ALEF WITH HAMZA ABOVE
@@ -3216,7 +3216,7 @@ class Arabic
      *
      * @var array<int, array<int, int>>
      */
-    public const LAA = [
+    public const array LAA = [
         0x0622 => [0xFEF5, 0xFEF6, 0xFEF5, 0xFEF6], // LAM + ARABIC LETTER ALEF WITH MADDA ABOVE
         0x0623 => [0xFEF7, 0xFEF8, 0xFEF7, 0xFEF8], // LAM + ARABIC LETTER ALEF WITH HAMZA ABOVE
         0x0625 => [0xFEF9, 0xFEFA, 0xFEF9, 0xFEFA], // LAM + ARABIC LETTER ALEF WITH HAMZA BELOW
@@ -3229,7 +3229,7 @@ class Arabic
      *
      * @var array<int, int>
      */
-    public const DIACRITIC = [
+    public const array DIACRITIC = [
         0x064C => 0xFC5E, // SHADDA + ARABIC DAMMATAN
         0x064D => 0xFC5F, // SHADDA + ARABIC KASRATAN
         0x064E => 0xFC60, // SHADDA + ARABIC FATHA
@@ -3244,7 +3244,7 @@ class Arabic
      *
      * @var array<int>
      */
-    public const END = [
+    public const array END = [
         0x0600, // ARABIC NUMBER SIGN
         0x0601, // ARABIC SIGN SANAH
         0x0602, // ARABIC FOOTNOTE MARKER

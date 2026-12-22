@@ -40,21 +40,21 @@ class Encode extends \Com\Tecnick\Barcode\Type\Square\HanXin\Compaction
      *
      * @var int
      */
-    protected const PENALTY_FEATURE = 50;
+    protected const int PENALTY_FEATURE = 50;
 
     /**
      * Penalty of each module of a run of adjacent modules of the same colour.
      *
      * @var int
      */
-    protected const PENALTY_RUN = 4;
+    protected const int PENALTY_RUN = 4;
 
     /**
      * Shortest run of adjacent modules of the same colour that is penalised.
      *
      * @var int
      */
-    protected const PENALTY_RUN_MIN = 3;
+    protected const int PENALTY_RUN_MIN = 3;
 
     /**
      * Feature ratio of the position detection pattern, as the module sequence
@@ -62,7 +62,7 @@ class Encode extends \Com\Tecnick\Barcode\Type\Square\HanXin\Compaction
      *
      * @var array<int, string>
      */
-    protected const FEATURE = ['1010111', '1110101'];
+    protected const array FEATURE = ['1010111', '1110101'];
 
     /**
      * Symbol version, from 1 to 84.

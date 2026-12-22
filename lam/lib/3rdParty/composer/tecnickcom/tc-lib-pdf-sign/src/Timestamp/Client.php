@@ -56,13 +56,13 @@ final class Client
     /**
      * id-kp-timeStamping, the purpose a TSA certificate must carry.
      */
-    private const OID_TIME_STAMPING = '1.3.6.1.5.5.7.3.8';
+    private const string OID_TIME_STAMPING = '1.3.6.1.5.5.7.3.8';
 
     /**
      * Default clock skew tolerated between the token's genTime and the moment of
      * use, in seconds. Ltv\Crl reads the same value.
      */
-    public const CLOCK_SKEW = OcspClient::CLOCK_SKEW;
+    public const int CLOCK_SKEW = OcspClient::CLOCK_SKEW;
 
     private Asn1 $asn1;
 

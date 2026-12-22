@@ -562,6 +562,7 @@ class TypeOne extends \Com\Tecnick\Pdf\Font\Import\Core
      * @throws FileException
      * @throws FontException
      */
+    #[\Override]
     protected function process(): void
     {
         $this->storeFontData();

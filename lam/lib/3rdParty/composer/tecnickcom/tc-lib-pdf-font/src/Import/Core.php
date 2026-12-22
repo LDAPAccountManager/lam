@@ -44,7 +44,7 @@ class Core implements ProcessorInterface
      *
      * @var array<string, int>
      */
-    private const GLYPH_UNICODE = [
+    private const array GLYPH_UNICODE = [
         'A' => 0x0041,
         'AE' => 0x00C6,
         'Aacute' => 0x00C1,
@@ -371,7 +371,7 @@ class Core implements ProcessorInterface
      *
      * @var array<string, bool>
      */
-    private const TEXT_ENCODING_SCHEMES = [
+    private const array TEXT_ENCODING_SCHEMES = [
         '' => true,
         'adobestandardencoding' => true,
         'extendedroman' => true,
@@ -435,6 +435,7 @@ class Core implements ProcessorInterface
      *
      * @return TFontData
      */
+    #[\Override]
     public function getFontMetrics(): array
     {
         return $this->fdt;

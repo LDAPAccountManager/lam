@@ -42,7 +42,7 @@ abstract class Region extends \Com\Tecnick\Pdf\Page\Settings
     /**
      * Maximum number of horizontal slices buildWritableRegions() may cut the content area into.
      */
-    public const MAX_BANDS = 1000;
+    public const int MAX_BANDS = 1000;
 
     /**
      * Stored no-write areas per page, used to (re)build the writable regions.

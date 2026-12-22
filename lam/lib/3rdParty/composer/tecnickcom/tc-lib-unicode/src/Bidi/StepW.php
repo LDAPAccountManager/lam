@@ -79,6 +79,7 @@ class StepW extends \Com\Tecnick\Unicode\Bidi\StepBase
      * Process W steps
      * Resolving Weak Types
      */
+    #[\Override]
     protected function process(): void
     {
         $this->processStep($this->processW1(...));

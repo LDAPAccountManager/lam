@@ -46,6 +46,7 @@ class AsciiEightFive implements \Com\Tecnick\Pdf\Filter\Type\Template
      *
      * @SuppressWarnings("PHPMD.CyclomaticComplexity")
      */
+    #[\Override]
     public function decode(string $data, array $params = []): string
     {
         if ($data === '') {

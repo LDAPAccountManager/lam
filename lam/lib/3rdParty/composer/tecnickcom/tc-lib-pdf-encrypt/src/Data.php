@@ -36,7 +36,7 @@ abstract class Data extends \Com\Tecnick\Pdf\Encrypt\Output
      *
      * @var string
      */
-    protected const ENCPAD =
+    protected const string ENCPAD =
         "\x28\xBF\x4E\x5E\x4E\x75\x8A\x41\x64\x00"
             . "\x4E\x56\xFF\xFA\x01\x08\x2E\x2E\x00\xB6"
             . "\xD0\x68\x3E\x80\x2F\x0C\xA9\xFE\x64\x53"
@@ -51,14 +51,14 @@ abstract class Data extends \Com\Tecnick\Pdf\Encrypt\Output
      *
      * @var int
      */
-    protected const PERMDEFAULT = -4;
+    protected const int PERMDEFAULT = -4;
 
     /**
      * Permission set applied when the caller does not choose one.
      *
      * @var array<string>
      */
-    public const DEFAULTPERMS = [
+    public const array DEFAULTPERMS = [
         'print',
         'modify',
         'copy',
@@ -74,7 +74,7 @@ abstract class Data extends \Com\Tecnick\Pdf\Encrypt\Output
      *
      * @var array<string, int>
      */
-    protected const PERMBITS = [
+    protected const array PERMBITS = [
         // bit 2 -- inverted logic: cleared by default
         // When set permits change of encryption and enables all other permissions.
         'owner' => 2,
@@ -136,7 +136,7 @@ abstract class Data extends \Com\Tecnick\Pdf\Encrypt\Output
      *       'Recipients': array<string, string>,
      *      }>
      */
-    protected const ENCRYPT_SETTINGS = [
+    protected const array ENCRYPT_SETTINGS = [
         0 => [
             // RC4 40 bit
             'V' => 1,
@@ -207,7 +207,7 @@ abstract class Data extends \Com\Tecnick\Pdf\Encrypt\Output
      *
      * @var array<int|string, string>
      */
-    protected const ENCMAP = [
+    protected const array ENCMAP = [
         0 => 'RCFourFive', // RC4-40
         1 => 'RCFourSixteen', // RC4-128
         2 => 'AESSixteen', // AES-128

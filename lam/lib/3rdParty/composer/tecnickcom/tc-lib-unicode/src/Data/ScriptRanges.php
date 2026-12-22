@@ -39,40 +39,40 @@ final class ScriptRanges
      *
      * @var array{int, int}
      */
-    public const THAI = [0x0E00, 0x0E7F];
+    public const array THAI = [0x0E00, 0x0E7F];
 
     /**
      * Devanagari block: U+0900-U+097F
      *
      * @var array{int, int}
      */
-    public const DEVANAGARI = [0x0900, 0x097F];
+    public const array DEVANAGARI = [0x0900, 0x097F];
 
     /**
      * Bengali block: U+0980-U+09FF
      *
      * @var array{int, int}
      */
-    public const BENGALI = [0x0980, 0x09FF];
+    public const array BENGALI = [0x0980, 0x09FF];
 
     /**
      * Hangul Jamo block: U+1100-U+11FF
      *
      * @var array{int, int}
      */
-    public const HANGUL_JAMO = [0x1100, 0x11FF];
+    public const array HANGUL_JAMO = [0x1100, 0x11FF];
 
     /**
      * Hangul Jamo Extended-A block: U+A960-U+A97F
      *
      * @var array{int, int}
      */
-    public const HANGUL_JAMO_EXT_A = [0xA960, 0xA97F];
+    public const array HANGUL_JAMO_EXT_A = [0xA960, 0xA97F];
 
     /**
      * Hangul Jamo Extended-B block: U+D7B0-U+D7FF
      *
      * @var array{int, int}
      */
-    public const HANGUL_JAMO_EXT_B = [0xD7B0, 0xD7FF];
+    public const array HANGUL_JAMO_EXT_B = [0xD7B0, 0xD7FF];
 }

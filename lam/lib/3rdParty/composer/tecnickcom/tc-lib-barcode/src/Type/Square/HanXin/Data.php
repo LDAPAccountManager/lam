@@ -36,35 +36,35 @@ class Data
      *
      * @var int
      */
-    public const VERSION_MAX = 84;
+    public const int VERSION_MAX = 84;
 
     /**
      * Number of modules of the side of the version 1 symbol.
      *
      * @var int
      */
-    public const SIZE_BASE = 23;
+    public const int SIZE_BASE = 23;
 
     /**
      * Number of modules each version adds to the side of the symbol.
      *
      * @var int
      */
-    public const SIZE_STEP = 2;
+    public const int SIZE_STEP = 2;
 
     /**
      * Value added to the version number in the function information.
      *
      * @var int
      */
-    public const VERSION_OFFSET = 20;
+    public const int VERSION_OFFSET = 20;
 
     /**
      * Number of codewords of a data placement group.
      *
      * @var int
      */
-    public const GROUP_SIZE = 13;
+    public const int GROUP_SIZE = 13;
 
     /**
      * Primitive polynomial of the GF(256) of the data error correction:
@@ -72,84 +72,84 @@ class Data
      *
      * @var int
      */
-    public const GF_DATA = 355;
+    public const int GF_DATA = 355;
 
     /**
      * Number of function information bits before the error correction.
      *
      * @var int
      */
-    public const INFO_DATA_BITS = 12;
+    public const int INFO_DATA_BITS = 12;
 
     /**
      * Number of modules of each of the four function information areas.
      *
      * @var int
      */
-    public const INFO_AREA_MODULES = 17;
+    public const int INFO_AREA_MODULES = 17;
 
     /**
      * Numeric mode indicator.
      *
      * @var string
      */
-    public const MODE_NUMERIC = '0001';
+    public const string MODE_NUMERIC = '0001';
 
     /**
      * Text mode indicator.
      *
      * @var string
      */
-    public const MODE_TEXT = '0010';
+    public const string MODE_TEXT = '0010';
 
     /**
      * Binary byte mode indicator.
      *
      * @var string
      */
-    public const MODE_BINARY = '0011';
+    public const string MODE_BINARY = '0011';
 
     /**
      * Common Chinese character region one mode indicator.
      *
      * @var string
      */
-    public const MODE_HANZI_ONE = '0100';
+    public const string MODE_HANZI_ONE = '0100';
 
     /**
      * Common Chinese character region two mode indicator.
      *
      * @var string
      */
-    public const MODE_HANZI_TWO = '0101';
+    public const string MODE_HANZI_TWO = '0101';
 
     /**
      * GB 18030 two byte region mode indicator.
      *
      * @var string
      */
-    public const MODE_GB_TWO = '0110';
+    public const string MODE_GB_TWO = '0110';
 
     /**
      * GB 18030 four byte region mode indicator.
      *
      * @var string
      */
-    public const MODE_GB_FOUR = '0111';
+    public const string MODE_GB_FOUR = '0111';
 
     /**
      * Number of bits of the binary byte mode character count indicator.
      *
      * @var int
      */
-    public const BINARY_COUNT_BITS = 13;
+    public const int BINARY_COUNT_BITS = 13;
 
     /**
      * Numeric mode terminator by the number of digits of the last group.
      *
      * @var array<int, string>
      */
-    public const NUMERIC_TERMINATOR = [
+    public const array NUMERIC_TERMINATOR = [
         1 => '1111111101',
         2 => '1111111110',
         3 => '1111111111',
@@ -160,35 +160,35 @@ class Data
      *
      * @var string
      */
-    public const TEXT_SWITCH = '111110';
+    public const string TEXT_SWITCH = '111110';
 
     /**
      * Text mode terminator.
      *
      * @var string
      */
-    public const TEXT_TERMINATOR = '111111';
+    public const string TEXT_TERMINATOR = '111111';
 
     /**
      * Switch between the two common Chinese character region modes.
      *
      * @var string
      */
-    public const HANZI_SWITCH = '111111111110';
+    public const string HANZI_SWITCH = '111111111110';
 
     /**
      * Common Chinese character region mode terminator.
      *
      * @var string
      */
-    public const HANZI_TERMINATOR = '111111111111';
+    public const string HANZI_TERMINATOR = '111111111111';
 
     /**
      * GB 18030 two byte region mode terminator.
      *
      * @var string
      */
-    public const GB_TWO_TERMINATOR = '111111111111111';
+    public const string GB_TWO_TERMINATOR = '111111111111111';
 
     /**
      * Byte value ranges of the Text2 sub mode, as low byte, high byte and the
@@ -199,7 +199,7 @@ class Data
      *
      * @var array<int, array{int, int, int}>
      */
-    public const TEXT_TWO_RANGES = [
+    public const array TEXT_TWO_RANGES = [
         [0x00, 0x1B, 0],
         [0x20, 0x2F, 4],
         [0x3A, 0x40, 14],
@@ -215,7 +215,7 @@ class Data
      *
      * @var array<int, array{int, int, int}>
      */
-    public const ALIGNMENT = [
+    public const array ALIGNMENT = [
         4 => [15, 14, 1],
         5 => [15, 16, 1],
         6 => [17, 16, 1],
@@ -306,7 +306,7 @@ class Data
      *
      * @var array<int, array<int, list<array{int, int, int}>>>
      */
-    public const BLOCKS = [
+    public const array BLOCKS = [
         1 => [
             1 => [[1, 25, 21]],
             2 => [[1, 25, 17]],

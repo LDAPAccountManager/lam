@@ -58,6 +58,7 @@ class Lzw implements \Com\Tecnick\Pdf\Filter\Type\Template
      *
      * @throws PPException
      */
+    #[\Override]
     public function decode(string $data, array $params = []): string
     {
         if ($data === '') {

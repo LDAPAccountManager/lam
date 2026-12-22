@@ -46,99 +46,99 @@ class CodeFourNine extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'C49';
+    protected const string FORMAT = 'C49';
 
     /**
      * Number of symbol characters of a row
      */
-    protected const ROW_SYMBOLS = 4;
+    protected const int ROW_SYMBOLS = 4;
 
     /**
      * Number of code characters of a row, the last of which is the row check character
      */
-    protected const ROW_CHARS = 8;
+    protected const int ROW_CHARS = 8;
 
     /**
      * Smallest and largest number of rows
      */
-    protected const MIN_ROWS = 2;
+    protected const int MIN_ROWS = 2;
 
-    protected const MAX_ROWS = 8;
+    protected const int MAX_ROWS = 8;
 
     /**
      * Largest number of rows that carries two symbol check characters.
      * A larger symbol carries a third one.
      */
-    protected const TWO_CHECKS_ROWS = 6;
+    protected const int TWO_CHECKS_ROWS = 6;
 
     /**
      * Number of symbol characters of the last row that may be check characters
      */
-    protected const CHECK_SYMBOLS = 3;
+    protected const int CHECK_SYMBOLS = 3;
 
     /**
      * Number of elements of the encodation pattern of a symbol character
      */
-    protected const PATTERN_LENGTH = 8;
+    protected const int PATTERN_LENGTH = 8;
 
     /**
      * Modulus of the code characters and radix of a symbol character
      */
-    protected const MODULUS = 49;
+    protected const int MODULUS = 49;
 
     /**
      * Modulus of the symbol check characters
      */
-    protected const SYMBOL_MODULUS = 2401;
+    protected const int SYMBOL_MODULUS = 2401;
 
     /**
      * Radix of the numeric encodation
      */
-    protected const NUMERIC_RADIX = 48;
+    protected const int NUMERIC_RADIX = 48;
 
     /**
      * Offset added to the four digit groups of the numeric encodation
      */
-    protected const NUMERIC_OFFSET = 100_000;
+    protected const int NUMERIC_OFFSET = 100_000;
 
     /**
      * Starting mode of a symbol that begins with alphanumeric encodation
      */
-    protected const MODE_ALPHANUMERIC = 0;
+    protected const int MODE_ALPHANUMERIC = 0;
 
     /**
      * Starting mode of a symbol that begins with numeric encodation
      */
-    protected const MODE_NUMERIC = 2;
+    protected const int MODE_NUMERIC = 2;
 
     /**
      * Number of starting modes, the radix of the row count and mode character
      */
-    protected const MODES = 7;
+    protected const int MODES = 7;
 
     /**
      * Start pattern, a bar and a space
      *
      * @var string
      */
-    protected const START_PATTERN = '11';
+    protected const string START_PATTERN = '11';
 
     /**
      * Stop pattern, a bar
      *
      * @var string
      */
-    protected const STOP_PATTERN = '4';
+    protected const string STOP_PATTERN = '4';
 
     /**
      * Height in modules of a row
      */
-    protected const ROW_HEIGHT = 8;
+    protected const int ROW_HEIGHT = 8;
 
     /**
      * Height in modules of a separator bar
      */
-    protected const SEPARATOR = 1;
+    protected const int SEPARATOR = 1;
 
     /**
      * Starting mode of the symbol
@@ -150,6 +150,7 @@ class CodeFourNine extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         if (\strlen($this->code) === 0) {

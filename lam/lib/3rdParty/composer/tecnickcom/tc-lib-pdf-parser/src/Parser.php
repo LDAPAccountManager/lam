@@ -43,12 +43,12 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
     /**
      * Default maximum size in bytes of a single decoded stream (32MB).
      */
-    public const DEFAULT_MAX_STREAM_SIZE = 33_554_432;
+    public const int DEFAULT_MAX_STREAM_SIZE = 33_554_432;
 
     /**
      * Maximum number of indirect object resolutions that may be in flight at once.
      */
-    protected const MAX_RESOLUTION_DEPTH = 64;
+    protected const int MAX_RESOLUTION_DEPTH = 64;
 
     /**
      * Header of an indirect object, anchored at the offset the match starts from.
@@ -56,17 +56,17 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
      * The object number, the generation number and the "obj" keyword are separated by
      * any non-empty run of the white-space characters of PDF 32000-1 Table 1.
      */
-    protected const OBJECT_HEADER = '/\G([0-9]+)[\x00\x09\x0a\x0c\x0d\x20]+([0-9]+)[\x00\x09\x0a\x0c\x0d\x20]+obj/';
+    protected const string OBJECT_HEADER = '/\G([0-9]+)[\x00\x09\x0a\x0c\x0d\x20]+([0-9]+)[\x00\x09\x0a\x0c\x0d\x20]+obj/';
 
     /**
      * Limit event kind: the resolution depth limit left a reference unresolved.
      */
-    public const LIMIT_RESOLUTION_DEPTH = 'resolution_depth';
+    public const string LIMIT_RESOLUTION_DEPTH = 'resolution_depth';
 
     /**
      * Limit event kind: a reference cycle left a reference unresolved.
      */
-    public const LIMIT_REFERENCE_CYCLE = 'reference_cycle';
+    public const string LIMIT_REFERENCE_CYCLE = 'reference_cycle';
 
     /**
      * Maximum size in bytes of a single decoded stream, 0 means unlimited.
@@ -251,6 +251,7 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
      *
      * @throws \Com\Tecnick\Pdf\Parser\Exception
      */
+    #[\Override]
     protected function getIndirectObject(string $obj_ref, int $offset = 0, bool $decoding = true): array
     {
         $obj = \explode('_', $obj_ref);

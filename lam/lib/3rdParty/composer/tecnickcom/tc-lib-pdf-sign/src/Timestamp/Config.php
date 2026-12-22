@@ -46,7 +46,7 @@ final class Config
      *
      * @var list<string>
      */
-    public const HASH_ALGORITHMS = [
+    public const array HASH_ALGORITHMS = [
         DigestAlgorithm::Sha256->value,
         DigestAlgorithm::Sha384->value,
         DigestAlgorithm::Sha512->value,
@@ -62,7 +62,7 @@ final class Config
      * It gates the TSA endpoint a host supplies and the OCSP and CRL URLs
      * Ltv\ValidationMaterial reads out of a certificate extension.
      */
-    public const URL_PATTERN = '~^[Hh][Tt][Tt][Pp][Ss]?://[^\x00-\x20\x7F/?#]+(?:[/?#][^\x00-\x20\x7F]*)?\z~';
+    public const string URL_PATTERN = '~^[Hh][Tt][Tt][Pp][Ss]?://[^\x00-\x20\x7F/?#]+(?:[/?#][^\x00-\x20\x7F]*)?\z~';
 
     /**
      * Selected message-imprint digest algorithm (one of the DigestAlgorithm

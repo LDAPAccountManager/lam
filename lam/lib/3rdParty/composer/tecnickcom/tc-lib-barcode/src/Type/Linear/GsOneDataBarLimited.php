@@ -52,12 +52,12 @@ class GsOneDataBarLimited extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBar
      *
      * @var string
      */
-    protected const FORMAT = 'DATABARLIMITED';
+    protected const string FORMAT = 'DATABARLIMITED';
 
     /**
      * Number of values of a (26,7) data character
      */
-    protected const CHARACTER_VALUES = 2_013_571;
+    protected const int CHARACTER_VALUES = 2_013_571;
 
     /**
      * Offset added to the symbol value when the linkage flag is set.
@@ -66,22 +66,22 @@ class GsOneDataBarLimited extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBar
      *
      * @var numeric-string
      */
-    protected const LINKAGE_OFFSET = '2015133531096';
+    protected const string LINKAGE_OFFSET = '2015133531096';
 
     /**
      * Checksum modulus
      */
-    protected const CHECKSUM_MODULUS = 89;
+    protected const int CHECKSUM_MODULUS = 89;
 
     /**
      * Symbol height in modules
      */
-    protected const SYMBOL_HEIGHT = 10;
+    protected const int SYMBOL_HEIGHT = 10;
 
     /**
      * Highest Indicator digit that GS1 DataBar Limited can encode
      */
-    protected const MAX_INDICATOR = 1;
+    protected const int MAX_INDICATOR = 1;
 
     /**
      * Characteristics of the (26,7) data characters, one row per group: sum of
@@ -90,7 +90,7 @@ class GsOneDataBarLimited extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBar
      *
      * @var array<int, array{int, int, int, int, int, int, int}>
      */
-    protected const CHARACTER = [
+    protected const array CHARACTER = [
         [0,         17, 9,  6, 3, 6_538,  28],
         [183_064,   13, 13, 5, 4, 875,    728],
         [820_064,   9,  17, 3, 6, 28,     6_454],
@@ -106,6 +106,7 @@ class GsOneDataBarLimited extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBar
      *
      * @throws BarcodeException if the code cannot be encoded
      */
+    #[\Override]
     protected function formatCode(): void
     {
         parent::formatCode();
@@ -128,6 +129,7 @@ class GsOneDataBarLimited extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBar
      *
      * @return numeric-string
      */
+    #[\Override]
     protected function getSymbolValue(): string
     {
         /** @var numeric-string $value */
@@ -178,6 +180,7 @@ class GsOneDataBarLimited extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBar
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->formatCode();

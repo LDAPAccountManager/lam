@@ -43,7 +43,7 @@ class Subset
      *
      * @var array<string, bool>
      */
-    protected const TABLENAMES = [
+    protected const array TABLENAMES = [
         'head' => true,
         'hhea' => true,
         'hmtx' => true,
@@ -61,7 +61,7 @@ class Subset
      * The entries are stored halved as 16-bit values, so the last one they reach is
      * 0xFFFF * 2.
      */
-    protected const MAX_SHORT_LOCA_OFFSET = 131_070;
+    protected const int MAX_SHORT_LOCA_OFFSET = 131_070;
 
     /**
      * Content of the input font file

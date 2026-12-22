@@ -44,14 +44,14 @@ class MsiCheck extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'MSI+';
+    protected const string FORMAT = 'MSI+';
 
     /**
      * Map characters to barcodes
      *
      * @var array<int|string, string>
      */
-    protected const CHBAR = [
+    protected const array CHBAR = [
         '0' => '100100100100',
         '1' => '100100100110',
         '2' => '100100110100',
@@ -143,6 +143,7 @@ class MsiCheck extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->formatCode();

@@ -111,7 +111,7 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
     /**
      * Default font size in points
      */
-    public const DEFAULT_SIZE = 10;
+    public const int DEFAULT_SIZE = 10;
 
     /**
      * Codepoints that take no horizontal space.
@@ -122,7 +122,7 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
      *
      * @var array<int, bool>
      */
-    protected const ZERO_WIDTH = [
+    protected const array ZERO_WIDTH = [
         173 => true,
         8203 => true,
         8288 => true,
@@ -147,7 +147,7 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
      *
      * Each entry holds the glyph width and bounding box maps of the font scaled to one size.
      */
-    protected const METRIC_CACHE_SIZE = 16;
+    protected const int METRIC_CACHE_SIZE = 16;
 
     /**
      * Array containing font metrics for each fontkey-size combination.
@@ -192,7 +192,7 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
     /**
      * Number of entries of $fontkeys.
      */
-    protected const FONT_KEYS_CACHE_SIZE = 64;
+    protected const int FONT_KEYS_CACHE_SIZE = 64;
 
     /**
      * Insert a font into the stack

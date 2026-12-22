@@ -44,17 +44,17 @@ class GsOneOneFour extends \Com\Tecnick\Barcode\Type\Linear\SsccOneEight
      *
      * @var string
      */
-    protected const FORMAT = 'GS114';
+    protected const string FORMAT = 'GS114';
 
     /**
      * Application Identifier of the element string
      *
      * @var string
      */
-    protected const APPID = '01';
+    protected const string APPID = '01';
 
     /**
      * Fixed code length, check digit included
      */
-    protected const CODE_LENGTH = 14;
+    protected const int CODE_LENGTH = 14;
 }

@@ -37,14 +37,14 @@ class Barcode
      * Maximum accepted length in bytes of the barcode payload.
      * Longer payloads are rejected by getBarcodeObj().
      */
-    public const MAX_CODE_LENGTH = 30_000;
+    public const int MAX_CODE_LENGTH = 30_000;
 
     /**
      * List of supported Barcode Types with description.
      *
      * @var array<string, string>
      */
-    public const BARCODETYPES = [
+    public const array BARCODETYPES = [
         'AUSPOST' => 'Australia Post 4-State Customer Barcode',
         'C128' => 'CODE 128',
         'C128A' => 'CODE 128 A',

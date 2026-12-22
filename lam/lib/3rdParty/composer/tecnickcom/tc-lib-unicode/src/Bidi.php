@@ -51,24 +51,24 @@ class Bidi
     /**
      * The input contains strong right-to-left characters (bidi class R, AL or AN)
      */
-    public const CONTAINS_RTL = 1;
+    public const int CONTAINS_RTL = 1;
 
     /**
      * The input contains Arabic characters (bidi class AL or AN)
      */
-    public const CONTAINS_ARABIC = 2;
+    public const int CONTAINS_ARABIC = 2;
 
     /**
      * The input contains explicit formatting characters
      * (LRE, RLE, PDF, LRO, RLO, LRI, RLI, FSI, PDI)
      */
-    public const CONTAINS_FORMATTING = 4;
+    public const int CONTAINS_FORMATTING = 4;
 
     /**
      * The input contains characters of bidi class BN, which rule X9 removes
      * (ZWJ, ZWNJ, ZWNBSP, SOFT HYPHEN and most of the control characters)
      */
-    public const CONTAINS_REMOVED = 8;
+    public const int CONTAINS_REMOVED = 8;
 
     /**
      * Characters of bidi class BN that control line breaking and that are kept in the
@@ -77,7 +77,7 @@ class Bidi
      *
      * @var array<int, true>
      */
-    public const LINE_BREAK_CONTROLS = [
+    public const array LINE_BREAK_CONTROLS = [
         0x00AD => true,
         0x200B => true,
         0x2060 => true,
@@ -88,14 +88,14 @@ class Bidi
      * Codepoints below LOW_LIMIT have no bidi class R, AL or AN and are not explicit
      * formatting characters.
      */
-    public const LOW_LIMIT = 0x0590;
+    public const int LOW_LIMIT = 0x0590;
 
     /**
      * Codepoints of bidi class BN below LOW_LIMIT.
      *
      * @var array<int, true>
      */
-    public const LOW_BN = [
+    public const array LOW_BN = [
         0x0000 => true,
         0x0001 => true,
         0x0002 => true,

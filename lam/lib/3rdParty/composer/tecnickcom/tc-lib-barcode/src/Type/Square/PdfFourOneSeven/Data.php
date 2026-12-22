@@ -38,21 +38,21 @@ abstract class Data
      *
      * @var string
      */
-    public const START_PATTERN = '11111111010101000';
+    public const string START_PATTERN = '11111111010101000';
 
     /**
      * Stop pattern
      *
      * @var string
      */
-    public const STOP_PATTERN = '111111101000101001';
+    public const string STOP_PATTERN = '111111101000101001';
 
     /**
      * Array of text Compaction Sub-Modes (values 0xFB - 0xFF are used for submode changers)
      *
      * @var array<array<int>>
      */
-    public const TEXT_SUB_MODES = [
+    public const array TEXT_SUB_MODES = [
         [
             // Alpha
             0x41,
@@ -192,7 +192,7 @@ abstract class Data
      *
      * @var array<int|string, array<int>>
      */
-    public const TEXT_LATCH = [
+    public const array TEXT_LATCH = [
         '01' => [27],
         '02' => [28],
         '03' => [28, 25],
@@ -230,7 +230,7 @@ abstract class Data
      *
      * @var array<array<int>>
      */
-    public const CLUSTERS = [
+    public const array CLUSTERS = [
         [
             // cluster 0 -----------------------------------------------------------------------
             0x1_d5c0,
@@ -3311,7 +3311,7 @@ abstract class Data
      *
      * @var array<array<int>>
      */
-    public const RS_FACTORS = [
+    public const array RS_FACTORS = [
         [
             // ECL 0 (2 factors) -------------------------------------------------------------------------------
             0x01b,

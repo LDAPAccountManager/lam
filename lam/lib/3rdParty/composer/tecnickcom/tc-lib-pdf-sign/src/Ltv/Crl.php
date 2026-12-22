@@ -53,22 +53,22 @@ final class Crl
      * Default clock skew tolerated when checking the validity interval, in seconds.
      * Ocsp\Client and Timestamp\Client read the same value.
      */
-    public const CLOCK_SKEW = OcspClient::CLOCK_SKEW;
+    public const int CLOCK_SKEW = OcspClient::CLOCK_SKEW;
 
     /**
      * Default age limit applied to thisUpdate, in seconds.
      */
-    public const DEFAULT_MAX_AGE = OcspClient::DEFAULT_MAX_AGE;
+    public const int DEFAULT_MAX_AGE = OcspClient::DEFAULT_MAX_AGE;
 
     /**
      * id-ce-deltaCRLIndicator, marking a list of the changes since a base CRL.
      */
-    private const OID_DELTA_CRL_INDICATOR = '2.5.29.27';
+    private const string OID_DELTA_CRL_INDICATOR = '2.5.29.27';
 
     /**
      * id-ce-issuingDistributionPoint, describing what a CRL covers.
      */
-    private const OID_ISSUING_DISTRIBUTION_POINT = '2.5.29.28';
+    private const string OID_ISSUING_DISTRIBUTION_POINT = '2.5.29.28';
 
     /**
      * Extension types this reader understands well enough to accept when critical.
@@ -79,7 +79,7 @@ final class Crl
      *
      * @var list<string>
      */
-    private const KNOWN_EXTENSIONS = [
+    private const array KNOWN_EXTENSIONS = [
         '2.5.29.20', // id-ce-cRLNumber
         '2.5.29.35', // id-ce-authorityKeyIdentifier
     ];
@@ -94,7 +94,7 @@ final class Crl
      *
      * @var list<string>
      */
-    private const KNOWN_ENTRY_EXTENSIONS = [
+    private const array KNOWN_ENTRY_EXTENSIONS = [
         '2.5.29.21', // id-ce-cRLReason
         '2.5.29.24', // id-ce-invalidityDate
     ];

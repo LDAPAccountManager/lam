@@ -40,14 +40,14 @@ abstract class Convert
      *
      * @var string
      */
-    protected const TYPE = '';
+    protected const string TYPE = '';
 
     /**
      * Barcode format
      *
      * @var string
      */
-    protected const FORMAT = '';
+    protected const string FORMAT = '';
 
     /**
      * Array containing extra parameters for the specified barcode type

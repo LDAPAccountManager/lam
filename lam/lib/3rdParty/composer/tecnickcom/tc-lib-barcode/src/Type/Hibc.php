@@ -49,28 +49,28 @@ class Hibc
      *
      * @var string
      */
-    public const CHARSET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/+%';
+    public const string CHARSET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/+%';
 
     /**
      * Characters of a data field
      *
      * @var string
      */
-    protected const ALPHANUM = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    protected const string ALPHANUM = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
     /**
      * Characters of a flag field
      *
      * @var string
      */
-    protected const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    protected const string LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
     /**
      * Characters of a numeric field
      *
      * @var string
      */
-    protected const DIGITS = '0123456789';
+    protected const string DIGITS = '0123456789';
 
     /**
      * Characters of the Lot/Batch or Serial Number field. The minus sign and
@@ -78,39 +78,39 @@ class Hibc
      *
      * @var string
      */
-    protected const LOTCHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-.';
+    protected const string LOTCHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-.';
 
     /**
      * Flag character of a HIBC data structure
      *
      * @var string
      */
-    protected const FLAG = '+';
+    protected const string FLAG = '+';
 
     /**
      * Length of the Labeler Identification Code
      */
-    protected const LIC_LENGTH = 4;
+    protected const int LIC_LENGTH = 4;
 
     /**
      * Maximum length of the Product or Catalog Number
      */
-    protected const MAX_PCN = 18;
+    protected const int MAX_PCN = 18;
 
     /**
      * Maximum length of the Lot/Batch or Serial Number field
      */
-    protected const MAX_LOT = 18;
+    protected const int MAX_LOT = 18;
 
     /**
      * Maximum length of the data field of a Provider Applications field
      */
-    protected const MAX_PAS_DATA = 15;
+    protected const int MAX_PAS_DATA = 15;
 
     /**
      * Length of the five digit Julian date of the superseded secondary format
      */
-    protected const JULIAN_LENGTH = 5;
+    protected const int JULIAN_LENGTH = 5;
 
     /**
      * Number of characters of the expiry date field, keyed by the date format
@@ -119,7 +119,7 @@ class Hibc
      *
      * @var array<int|string, int>
      */
-    protected const DATE_LENGTH = [
+    protected const array DATE_LENGTH = [
         '0' => 4, // MMYY
         '1' => 4, // MMYY
         '2' => 7, // MMDDYY
@@ -136,7 +136,7 @@ class Hibc
      *
      * @var array<string, array{int, int, bool}>
      */
-    protected const SUPPLEMENTAL = [
+    protected const array SUPPLEMENTAL = [
         '14D' => [8, 8, true], // expiry date, YYYYMMDD
         '16D' => [8, 8, true], // production date, YYYYMMDD
         'S' => [1, 18, false], // serial number

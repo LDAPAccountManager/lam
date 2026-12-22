@@ -42,7 +42,7 @@ class Output extends \Com\Tecnick\Pdf\Font\OutFont
      * The trailing version segment invalidates the cached subsets when
      * the subsetting algorithm or the key format changes.
      */
-    protected const SUBSET_CACHE_KEY_PREFIX = 'tc-lib-pdf-font:subset:v3:';
+    protected const string SUBSET_CACHE_KEY_PREFIX = 'tc-lib-pdf-font:subset:v3:';
 
     /**
      * Array of character subsets for each font file

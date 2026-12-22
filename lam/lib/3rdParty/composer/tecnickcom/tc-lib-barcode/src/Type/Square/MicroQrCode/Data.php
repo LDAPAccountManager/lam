@@ -36,28 +36,28 @@ class Data
      *
      * @var int
      */
-    public const MODE_NUMERIC = 0;
+    public const int MODE_NUMERIC = 0;
 
     /**
      * Alphanumeric encodation mode.
      *
      * @var int
      */
-    public const MODE_ALPHANUM = 1;
+    public const int MODE_ALPHANUM = 1;
 
     /**
      * Byte encodation mode.
      *
      * @var int
      */
-    public const MODE_BYTE = 2;
+    public const int MODE_BYTE = 2;
 
     /**
      * Symbol size in modules, by version.
      *
      * @var array<int, int>
      */
-    public const SIZE = [
+    public const array SIZE = [
         1 => 11,
         2 => 13,
         3 => 15,
@@ -70,7 +70,7 @@ class Data
      *
      * @var array<int, int>
      */
-    public const MODE_BITS = [
+    public const array MODE_BITS = [
         1 => 0,
         2 => 1,
         3 => 2,
@@ -82,7 +82,7 @@ class Data
      *
      * @var array<int, int>
      */
-    public const TERMINATOR_BITS = [
+    public const array TERMINATOR_BITS = [
         1 => 3,
         2 => 5,
         3 => 7,
@@ -95,7 +95,7 @@ class Data
      *
      * @var array<int, array<int, int>>
      */
-    public const COUNT_BITS = [
+    public const array COUNT_BITS = [
         1 => [3, -1, -1],
         2 => [4, 3, -1],
         3 => [5, 4, 4],
@@ -110,7 +110,7 @@ class Data
      *
      * @var array<int, array{int, string, int, int, int}>
      */
-    public const SYMBOLS = [
+    public const array SYMBOLS = [
         0 => [1, '', 3, 20, 2],
         1 => [2, 'L', 5, 40, 5],
         2 => [2, 'M', 4, 32, 6],
@@ -126,26 +126,26 @@ class Data
      *
      * @var array<int, int>
      */
-    public const NUMERIC_REMAINDER_BITS = [0, 4, 7];
+    public const array NUMERIC_REMAINDER_BITS = [0, 4, 7];
 
     /**
      * Pad codewords, applied in turn to fill the data capacity.
      *
      * @var array<int, int>
      */
-    public const PAD_CODEWORDS = [0xEC, 0x11];
+    public const array PAD_CODEWORDS = [0xEC, 0x11];
 
     /**
      * Generator polynomial of the BCH (15, 5) code of the format information.
      *
      * @var int
      */
-    public const FORMAT_GENERATOR = 0b101_0011_0111;
+    public const int FORMAT_GENERATOR = 0b101_0011_0111;
 
     /**
      * Mask applied to the format information.
      *
      * @var int
      */
-    public const FORMAT_MASK = 0b100_0100_0100_0101;
+    public const int FORMAT_MASK = 0b100_0100_0100_0101;
 }

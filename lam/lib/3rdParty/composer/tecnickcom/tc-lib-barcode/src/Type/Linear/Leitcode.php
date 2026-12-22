@@ -42,10 +42,10 @@ class Leitcode extends \Com\Tecnick\Barcode\Type\Linear\DeutschePost
      *
      * @var string
      */
-    protected const FORMAT = 'LEITCODE';
+    protected const string FORMAT = 'LEITCODE';
 
     /**
      * Total number of digits, including the check digit
      */
-    protected const CODE_LENGTH = 14;
+    protected const int CODE_LENGTH = 14;
 }

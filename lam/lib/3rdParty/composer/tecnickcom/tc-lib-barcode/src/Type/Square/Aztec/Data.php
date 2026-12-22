@@ -36,49 +36,49 @@ class Data
      *
      * @var int
      */
-    public const MODE_UPPER = 0;
+    public const int MODE_UPPER = 0;
 
     /**
      * Code character encoding mode for lowercase letters.
      *
      * @var int
      */
-    public const MODE_LOWER = 1;
+    public const int MODE_LOWER = 1;
 
     /**
      * Code character encoding mode for digits.
      *
      * @var int
      */
-    public const MODE_DIGIT = 2;
+    public const int MODE_DIGIT = 2;
 
     /**
      * Code character encoding mode for mixed cases.
      *
      * @var int
      */
-    public const MODE_MIXED = 3;
+    public const int MODE_MIXED = 3;
 
     /**
      * Code character encoding mode for punctuation.
      *
      * @var int
      */
-    public const MODE_PUNCT = 4;
+    public const int MODE_PUNCT = 4;
 
     /**
      * Code character encoding mode for binary.
      *
      * @var int
      */
-    public const MODE_BINARY = 5;
+    public const int MODE_BINARY = 5;
 
     /**
      * Number of bits for each character encoding mode.
      *
      * @var array{int, int, int, int, int, int}
      */
-    public const MODE_BITS = [
+    public const array MODE_BITS = [
         5, // 0 = MODE_UPPER
         5, // 1 = MODE_LOWER
         4, // 2 = MODE_DIGIT
@@ -92,7 +92,7 @@ class Data
      *
      * @var array<int, array<int>>
      */
-    public const CHAR_ENC = [
+    public const array CHAR_ENC = [
         // MODE_UPPER (initial mode)
         0 => [
             32 => 1, // ' ' (SP)
@@ -241,7 +241,7 @@ class Data
      *
      * @var array<int>
      */
-    public const CHAR_MODES = [
+    public const array CHAR_MODES = [
         1 => 3, // '^A' (SOH)
         2 => 3, // '^B' (STX)
         3 => 3, // '^C' (ETX)
@@ -364,7 +364,7 @@ class Data
      *
      * @var array<int, array<int, array<array{int, int}>>>
      */
-    public const LATCH_MAP = [
+    public const array LATCH_MAP = [
         // MODE_UPPER
         0 => [
             1 => [[5, 28]], // -> LOWER
@@ -408,7 +408,7 @@ class Data
      *
      * @var array<int, array<int, array<array{int, int}>>>
      */
-    public const SHIFT_MAP = [
+    public const array SHIFT_MAP = [
         // MODE_UPPER
         0 => [
             1 => [],
@@ -456,7 +456,7 @@ class Data
      *
      * @var array<int, string>
      */
-    public const ECI = [
+    public const array ECI = [
         0 => 'FNC1', // Function 1 character
         2 => 'Cp437', // Code page 437
         3 => 'ISO-8859-1', // ISO/IEC 8859-1 - Latin-1 (Default encoding)
@@ -500,7 +500,7 @@ class Data
      *
      * @var array<int, array{int, int, int, int, int, int, int}>
      */
-    public const SIZE_COMPACT = [
+    public const array SIZE_COMPACT = [
         1 => [15, 17, 6, 102, 13, 12, 6],
         2 => [19, 40, 6, 240, 40, 33, 19],
         3 => [23, 51, 8, 408, 70, 57, 33],
@@ -520,7 +520,7 @@ class Data
      *
      * @var array<int, array{int, int, int, int, int, int, int}>
      */
-    public const SIZE_FULL = [
+    public const array SIZE_FULL = [
         1 => [19, 21, 6, 126, 18, 15, 8],
         2 => [23, 48, 6, 288, 49, 40, 24],
         3 => [27, 60, 8, 480, 84, 68, 40],

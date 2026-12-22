@@ -63,7 +63,7 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
      *
      * @var XrefData
      */
-    protected const XREF_EMPTY = [
+    protected const array XREF_EMPTY = [
         'trailer' => [
             'id' => [],
             'info' => '',
@@ -76,29 +76,29 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
     /**
      * Maximum number of chained xref sections followed via /Prev.
      */
-    protected const MAX_XREF_CHAIN = 1024;
+    protected const int MAX_XREF_CHAIN = 1024;
 
     /**
      * Number of xref stream rows decoded per batch.
      */
-    protected const XREF_ROW_BATCH = 4096;
+    protected const int XREF_ROW_BATCH = 4096;
 
     /**
      * Largest /Colors value the filter layer accepts.
      */
-    protected const MAX_PREDICTOR_COLORS = 0xFFFF;
+    protected const int MAX_PREDICTOR_COLORS = 0xFFFF;
 
     /**
      * Largest /Columns value the filter layer accepts.
      */
-    protected const MAX_PREDICTOR_COLUMNS = 0x7FFF_FFFF;
+    protected const int MAX_PREDICTOR_COLUMNS = 0x7FFF_FFFF;
 
     /**
      * /BitsPerComponent values the filter layer accepts.
      *
      * @var array<int, int>
      */
-    protected const PREDICTOR_BITS = [1, 2, 4, 8, 16];
+    protected const array PREDICTOR_BITS = [1, 2, 4, 8, 16];
 
     /**
      * XREF data.

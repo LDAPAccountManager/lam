@@ -41,7 +41,7 @@ class RCFour
      *
      * @var array<string>
      */
-    public const VALID_CIPHERS = [
+    public const array VALID_CIPHERS = [
         'RC4',
         'RC4-40',
     ];
@@ -51,7 +51,7 @@ class RCFour
      *
      * @var int
      */
-    protected const CHUNKSIZE = 8192;
+    protected const int CHUNKSIZE = 8192;
 
     /**
      * Encrypt the data using the RC4 (Rivest Cipher 4, also known as ARC4 or ARCFOUR) algorithm.

@@ -45,19 +45,19 @@ abstract class Buffer
     /**
      * Size in bytes of a CIDToGIDMap table: 65536 big-endian 16-bit glyph indices.
      */
-    protected const CTG_TABLE_SIZE = 131_072; // (256 * 256 * 2)
+    protected const int CTG_TABLE_SIZE = 131_072; // (256 * 256 * 2)
 
     /**
      * Number of CIDToGIDMap tables kept in memory.
      *
      * Each table is CTG_TABLE_SIZE bytes, so the cache is bounded to one megabyte.
      */
-    protected const CTG_CACHE_SIZE = 8;
+    protected const int CTG_CACHE_SIZE = 8;
 
     /**
      * Highest glyph index an sfnt program can address, as a 16-bit value.
      */
-    protected const MAX_GID = 0xFFFF;
+    protected const int MAX_GID = 0xFFFF;
 
     /**
      * Array containing all fonts data

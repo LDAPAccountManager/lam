@@ -44,7 +44,7 @@ final class Substitution
      * Lowest codepoint of the scripts handled by replaceChars(): the start of the
      * Devanagari block.
      */
-    public const MIN_HANDLED = 0x0900;
+    public const int MIN_HANDLED = 0x0900;
 
     /**
      * Applies script-specific character substitutions to the codepoint array.

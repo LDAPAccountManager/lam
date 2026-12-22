@@ -36,98 +36,98 @@ abstract class Compaction
      *
      * @var int
      */
-    protected const UNIT_DIGIT = 0;
+    protected const int UNIT_DIGIT = 0;
 
     /**
      * Character of the Text1 or Text2 sub mode.
      *
      * @var int
      */
-    protected const UNIT_TEXT = 1;
+    protected const int UNIT_TEXT = 1;
 
     /**
      * Character of the common Chinese character region one.
      *
      * @var int
      */
-    protected const UNIT_HANZI_ONE = 2;
+    protected const int UNIT_HANZI_ONE = 2;
 
     /**
      * Character of the common Chinese character region two.
      *
      * @var int
      */
-    protected const UNIT_HANZI_TWO = 3;
+    protected const int UNIT_HANZI_TWO = 3;
 
     /**
      * Character of the GB 18030 two byte region outside the two common regions.
      *
      * @var int
      */
-    protected const UNIT_GB_TWO = 4;
+    protected const int UNIT_GB_TWO = 4;
 
     /**
      * Character of the GB 18030 four byte region.
      *
      * @var int
      */
-    protected const UNIT_GB_FOUR = 5;
+    protected const int UNIT_GB_FOUR = 5;
 
     /**
      * Byte no other mode can represent.
      *
      * @var int
      */
-    protected const UNIT_BYTE = 6;
+    protected const int UNIT_BYTE = 6;
 
     /**
      * State of the shortest path with no open segment.
      *
      * @var int
      */
-    protected const STATE_NONE = 0;
+    protected const int STATE_NONE = 0;
 
     /**
      * State of an open Text segment left in the Text1 sub mode.
      *
      * @var int
      */
-    protected const STATE_TEXT_ONE = 1;
+    protected const int STATE_TEXT_ONE = 1;
 
     /**
      * State of an open Text segment left in the Text2 sub mode.
      *
      * @var int
      */
-    protected const STATE_TEXT_TWO = 2;
+    protected const int STATE_TEXT_TWO = 2;
 
     /**
      * State of an open binary byte segment.
      *
      * @var int
      */
-    protected const STATE_BINARY = 3;
+    protected const int STATE_BINARY = 3;
 
     /**
      * State of an open GB 18030 two byte region segment.
      *
      * @var int
      */
-    protected const STATE_GB_TWO = 4;
+    protected const int STATE_GB_TWO = 4;
 
     /**
      * Number of bits of the terminator of the open segment, by state.
      *
      * @var array<int, int>
      */
-    protected const STATE_TERMINATOR = [0, 6, 6, 0, 15];
+    protected const array STATE_TERMINATOR = [0, 6, 6, 0, 15];
 
     /**
      * Number of bits of a mode indicator.
      *
      * @var int
      */
-    protected const MODE_BITS = 4;
+    protected const int MODE_BITS = 4;
 
     /**
      * Returns the information bit stream of the code.

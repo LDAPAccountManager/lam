@@ -42,28 +42,28 @@ abstract class FourState extends \Com\Tecnick\Barcode\Type\Linear
     /**
      * Number of rows of a four state symbol
      */
-    protected const ROWS = 3;
+    protected const int ROWS = 3;
 
     /**
      * Bar identifier of the ascender, the tracker and the descender
      *
      * @var string
      */
-    protected const FULL = '';
+    protected const string FULL = '';
 
     /**
      * Bar identifier of the ascender and the tracker
      *
      * @var string
      */
-    protected const ASCENDER = '';
+    protected const string ASCENDER = '';
 
     /**
      * Bar identifier of the tracker and the descender
      *
      * @var string
      */
-    protected const DESCENDER = '';
+    protected const string DESCENDER = '';
 
     /**
      * Append one bar and advance to the next bar position.

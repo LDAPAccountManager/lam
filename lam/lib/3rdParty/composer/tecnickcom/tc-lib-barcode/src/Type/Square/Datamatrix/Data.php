@@ -47,63 +47,63 @@ class Data
      *
      * @var int
      */
-    public const ENC_ASCII = 0;
+    public const int ENC_ASCII = 0;
 
     /**
      * C40 encoding: Upper-case alphanumeric (3/2 bytes per CW)
      *
      * @var int
      */
-    public const ENC_C40 = 1;
+    public const int ENC_C40 = 1;
 
     /**
      * TEXT encoding: Lower-case alphanumeric (3/2 bytes per CW)
      *
      * @var int
      */
-    public const ENC_TXT = 2;
+    public const int ENC_TXT = 2;
 
     /**
      * X12 encoding: ANSI X12 (3/2 byte per CW)
      *
      * @var int
      */
-    public const ENC_X12 = 3;
+    public const int ENC_X12 = 3;
 
     /**
      * EDIFACT encoding: ASCII character 32 to 94 (4/3 bytes per CW)
      *
      * @var int
      */
-    public const ENC_EDF = 4;
+    public const int ENC_EDF = 4;
 
     /**
      * BASE 256 encoding: ASCII character 0 to 255 (1 byte per CW)
      *
      * @var int
      */
-    public const ENC_BASE256 = 5;
+    public const int ENC_BASE256 = 5;
 
     /**
      * ASCII extended encoding: ASCII character 128 to 255 (1/2 byte per CW)
      *
      * @var int
      */
-    public const ENC_ASCII_EXT = 6;
+    public const int ENC_ASCII_EXT = 6;
 
     /**
      * ASCII number encoding: ASCII digits (2 bytes per CW)
      *
      * @var int
      */
-    public const ENC_ASCII_NUM = 7;
+    public const int ENC_ASCII_NUM = 7;
 
     /**
      * Encoding options that can be specified as input parameter.
      *
      * @var array<string, int>
      */
-    public const ENCOPTS = [
+    public const array ENCOPTS = [
         'ASCII' => Data::ENC_ASCII,
         'C40' => Data::ENC_C40,
         'TXT' => Data::ENC_TXT,
@@ -117,7 +117,7 @@ class Data
      *
      * @var array<int, int>
      */
-    public const SWITCHCDW = [
+    public const array SWITCHCDW = [
         Data::ENC_ASCII => 254,
         Data::ENC_C40 => 230,
         Data::ENC_TXT => 239,
@@ -152,7 +152,7 @@ class Data
      *
      * @var array<string, array<array{int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int}>>
      */
-    public const SYMBATTR = [
+    public const array SYMBATTR = [
         'S' => [
             // square form
             // 10x10
@@ -1082,7 +1082,7 @@ class Data
      *
      * @var array<int, string>
      */
-    public const CHSET_ID = [
+    public const array CHSET_ID = [
         self::ENC_C40 => 'C40',
         self::ENC_TXT => 'TXT',
         self::ENC_X12 => 'X12',
@@ -1093,7 +1093,7 @@ class Data
      *
      * @var array<string, array<int|string, int>>
      */
-    public const CHSET = [
+    public const array CHSET = [
         'C40' => [
             // Basic set for C40
             'S1' => 0x00,

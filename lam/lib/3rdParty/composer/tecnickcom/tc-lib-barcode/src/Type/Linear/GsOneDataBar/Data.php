@@ -46,7 +46,7 @@ class Data
      *
      * @var array<int, array<int, int>>
      */
-    public const EXPANDED_FINDER = [
+    public const array EXPANDED_FINDER = [
         [1, 8, 4, 1, 1],
         [1, 1, 4, 8, 1],
         [3, 6, 4, 1, 1],
@@ -70,7 +70,7 @@ class Data
      *
      * @var array<int, array<int, int>>
      */
-    public const EXPANDED_SEQUENCE = [
+    public const array EXPANDED_SEQUENCE = [
         4 => [0, 1],
         5 => [0, 3, 2],
         6 => [0, 3, 2],
@@ -92,7 +92,7 @@ class Data
         22 => [0, 1, 2, 3, 4, 7, 6, 9, 8, 11, 10],
     ];
 
-    public const LIMITED_CHECK = [
+    public const array LIMITED_CHECK = [
         [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 1, 1],
         [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 3, 2, 1, 1],
         [1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 1, 1, 1],

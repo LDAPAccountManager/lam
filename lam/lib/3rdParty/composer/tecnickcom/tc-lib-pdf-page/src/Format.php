@@ -37,7 +37,7 @@ abstract class Format
      *
      * @var array<string, float>
      */
-    public const UNITRATIO = [
+    public const array UNITRATIO = [
         '' => 1.0, // default to points
         'px' => 1.0,
         'pt' => 1.0,
@@ -56,7 +56,7 @@ abstract class Format
      *
      * @var array<string, array{0:float, 1:float}>
      */
-    public const FORMAT = [
+    public const array FORMAT = [
         // ISO 216 A Series + 2 SIS 014711 extensions
         'A0' => [2383.937, 3370.394], // = (  841 x 1189 ) mm  = ( 33.11 x 46.81 ) in
         'A1' => [1683.780, 2383.937], // = (  594 x 841  ) mm  = ( 23.39 x 33.11 ) in

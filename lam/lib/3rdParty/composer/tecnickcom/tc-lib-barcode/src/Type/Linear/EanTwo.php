@@ -58,7 +58,7 @@ class EanTwo extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'EAN2';
+    protected const string FORMAT = 'EAN2';
 
     /**
      * Fixed code length
@@ -70,7 +70,7 @@ class EanTwo extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var array<string, array<int|string, string>>
      */
-    protected const CHBAR = [
+    protected const array CHBAR = [
         'A' => [
             // left odd parity
             '0' => '0001101',
@@ -104,7 +104,7 @@ class EanTwo extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var array<int|string, array<string>>
      */
-    protected const PARITIES = [
+    protected const array PARITIES = [
         '0' => ['A', 'A'],
         '1' => ['A', 'B'],
         '2' => ['B', 'A'],
@@ -161,6 +161,7 @@ class EanTwo extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->validateCode();

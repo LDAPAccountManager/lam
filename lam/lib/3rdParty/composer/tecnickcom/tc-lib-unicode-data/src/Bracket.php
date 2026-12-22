@@ -40,7 +40,7 @@ class Bracket
      *
      * @var array<int, int>
      */
-    public const OPEN = [
+    public const array OPEN = [
         0x0028 => 0x0029, // PARENTHESIS
         0x005B => 0x005D, // SQUARE BRACKET
         0x007B => 0x007D, // CURLY BRACKET
@@ -112,7 +112,7 @@ class Bracket
      *
      * @var array<int, int>
      */
-    public const CLOSE = [
+    public const array CLOSE = [
         0x0029 => 0x0028, // PARENTHESIS
         0x005D => 0x005B, // SQUARE BRACKET
         0x007D => 0x007B, // CURLY BRACKET

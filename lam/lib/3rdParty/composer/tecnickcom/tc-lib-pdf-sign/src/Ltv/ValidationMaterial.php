@@ -52,22 +52,22 @@ final class ValidationMaterial
     /**
      * id-pe-authorityInfoAccess (RFC 5280 section 4.2.2.1).
      */
-    private const OID_AUTHORITY_INFO_ACCESS = '1.3.6.1.5.5.7.1.1';
+    private const string OID_AUTHORITY_INFO_ACCESS = '1.3.6.1.5.5.7.1.1';
 
     /**
      * id-ad-ocsp, the accessMethod naming a responder.
      */
-    private const OID_AD_OCSP = '1.3.6.1.5.5.7.48.1';
+    private const string OID_AD_OCSP = '1.3.6.1.5.5.7.48.1';
 
     /**
      * id-ce-cRLDistributionPoints (RFC 5280 section 4.2.1.13).
      */
-    private const OID_CRL_DISTRIBUTION_POINTS = '2.5.29.31';
+    private const string OID_CRL_DISTRIBUTION_POINTS = '2.5.29.31';
 
     /**
      * GeneralName ::= CHOICE { ... uniformResourceIdentifier [6] IMPLICIT IA5String ... }.
      */
-    private const TAG_URI = 0x86;
+    private const int TAG_URI = 0x86;
 
     /**
      * Most revocation URLs taken from one certificate extension.
@@ -75,7 +75,7 @@ final class ValidationMaterial
      * Every URL becomes a call to the host's transport. The excess is reported
      * through $onSkip rather than dropped.
      */
-    public const MAX_URLS = 8;
+    public const int MAX_URLS = 8;
 
     private OcspClient $ocsp;
 

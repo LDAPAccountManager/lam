@@ -49,7 +49,7 @@ enum DatamatrixEncoding: string
      *
      * @var array<string, string>
      */
-    private const ALIASES = ['EDIFACT' => 'EDF'];
+    private const array ALIASES = ['EDIFACT' => 'EDF'];
 
     /**
      * Resolve a loose Data Matrix encoding value to the matching enum case.

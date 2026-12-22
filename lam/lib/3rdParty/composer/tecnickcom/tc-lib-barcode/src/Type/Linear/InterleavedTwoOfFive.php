@@ -37,11 +37,12 @@ class InterleavedTwoOfFive extends \Com\Tecnick\Barcode\Type\Linear\InterleavedT
      *
      * @var string
      */
-    protected const FORMAT = 'I25';
+    protected const string FORMAT = 'I25';
 
     /**
      * Format code
      */
+    #[\Override]
     protected function formatCode(): void
     {
         $this->extcode = $this->code;

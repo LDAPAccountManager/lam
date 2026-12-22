@@ -37,19 +37,19 @@ class Lab extends \Com\Tecnick\Color\Model
      * The three LINEAR_WHITE_* values normalize the matrix rows so that the
      * reference white maps back to exactly (1, 1, 1).
      */
-    private const LINEAR_WHITE_R =
+    private const float LINEAR_WHITE_R =
         (3.240_454_2 * self::REF_WHITE_X) - (1.537_138_5 * self::REF_WHITE_Y) - (0.498_531_4 * self::REF_WHITE_Z);
 
     /**
      * Linear green response of the XYZ to sRGB matrix for the reference white.
      */
-    private const LINEAR_WHITE_G =
+    private const float LINEAR_WHITE_G =
         (1.876_010_8 * self::REF_WHITE_Y) - (0.969_266_0 * self::REF_WHITE_X) + (0.041_556_0 * self::REF_WHITE_Z);
 
     /**
      * Linear blue response of the XYZ to sRGB matrix for the reference white.
      */
-    private const LINEAR_WHITE_B =
+    private const float LINEAR_WHITE_B =
         (0.055_643_4 * self::REF_WHITE_X) - (0.204_025_9 * self::REF_WHITE_Y) + (1.057_225_2 * self::REF_WHITE_Z);
 
     /**
@@ -95,6 +95,7 @@ class Lab extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('L', 'a', 'b', 'A')
      */
+    #[\Override]
     public function getArray(): array
     {
         return [
@@ -115,6 +116,7 @@ class Lab extends \Com\Tecnick\Color\Model
      *
      * @return array<float> DeviceRGB color components ('R', 'G', 'B')
      */
+    #[\Override]
     public function getPDFacArray(): array
     {
         $rgb = $this->toRgbArray();
@@ -136,6 +138,7 @@ class Lab extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('L', 'a', 'b', 'A')
      */
+    #[\Override]
     public function getNormalizedArray(int $max): array
     {
         return [
@@ -151,6 +154,7 @@ class Lab extends \Com\Tecnick\Color\Model
      *
      * Components are emitted in fixed notation with up to 4 decimals.
      */
+    #[\Override]
     public function getCssColor(): string
     {
         $color =
@@ -171,6 +175,7 @@ class Lab extends \Com\Tecnick\Color\Model
      * Get the color format used in Acrobat JavaScript
      * NOTE: the alpha channel is omitted from this representation unless it is 0 = transparent
      */
+    #[\Override]
     public function getJsPdfColor(): string
     {
         if ($this->cmp_alpha === 0.0) {
@@ -184,6 +189,7 @@ class Lab extends \Com\Tecnick\Color\Model
     /**
      * Get a space separated string with Lab component values.
      */
+    #[\Override]
     public function getComponentsString(): string
     {
         return \sprintf('%F %F %F', $this->cmp_lstar, $this->cmp_astar, $this->cmp_bstar);
@@ -195,6 +201,7 @@ class Lab extends \Com\Tecnick\Color\Model
      *
      * @param bool $stroke True for stroking (lines, drawing) and false for non-stroking (text and area filling).
      */
+    #[\Override]
     public function getPdfColor(bool $stroke = false): string
     {
         return self::rgbPdfColor($this->toRgbArray(), $stroke);
@@ -205,6 +212,7 @@ class Lab extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('gray', 'alpha')
      */
+    #[\Override]
     public function toGrayArray(): array
     {
         return self::rgbToGray($this->toRgbArray());
@@ -215,6 +223,7 @@ class Lab extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('red', 'green', 'blue', 'alpha')
      */
+    #[\Override]
     public function toRgbArray(): array
     {
         $fyn = ($this->cmp_lstar + 16.0) / 116.0;
@@ -246,6 +255,7 @@ class Lab extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('hue', 'saturation', 'lightness', 'alpha')
      */
+    #[\Override]
     public function toHslArray(): array
     {
         return self::rgbToHsl($this->toRgbArray());
@@ -256,6 +266,7 @@ class Lab extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('cyan', 'magenta', 'yellow', 'key', 'alpha')
      */
+    #[\Override]
     public function toCmykArray(): array
     {
         return self::rgbToCmyk($this->toRgbArray());
@@ -266,6 +277,7 @@ class Lab extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('lstar', 'astar', 'bstar', 'alpha')
      */
+    #[\Override]
     public function toLabArray(): array
     {
         return [
@@ -279,6 +291,7 @@ class Lab extends \Com\Tecnick\Color\Model
     /**
      * Invert the color.
      */
+    #[\Override]
     public function invertColor(): static
     {
         $lab = self::rgbToLab(self::invertRgb($this->toRgbArray()));

@@ -47,7 +47,7 @@ abstract class Style extends \Com\Tecnick\Pdf\Graph\Base
      *
      * @var array<int|string, int>
      */
-    protected const LINECAPMAP = [
+    protected const array LINECAPMAP = [
         0 => 0,
         1 => 1,
         2 => 2,
@@ -61,7 +61,7 @@ abstract class Style extends \Com\Tecnick\Pdf\Graph\Base
      *
      * @var array<int|string, int>
      */
-    protected const LINEJOINMAP = [
+    protected const array LINEJOINMAP = [
         0 => 0,
         1 => 1,
         2 => 2,
@@ -75,7 +75,7 @@ abstract class Style extends \Com\Tecnick\Pdf\Graph\Base
      *
      * @var array<string, string>
      */
-    protected const PPOPMAP = [
+    protected const array PPOPMAP = [
         'S' => 'S',
         'D' => 'S',
         's' => 's',
@@ -114,7 +114,7 @@ abstract class Style extends \Com\Tecnick\Pdf\Graph\Base
      *
      * @var array<string, bool>
      */
-    protected const MODEFILLING = [
+    protected const array MODEFILLING = [
         'f' => true,
         'h f' => true,
         'f*' => true,
@@ -130,7 +130,7 @@ abstract class Style extends \Com\Tecnick\Pdf\Graph\Base
      *
      * @var array<string, bool>
      */
-    protected const MODESTROKING = [
+    protected const array MODESTROKING = [
         'S' => true,
         's' => true,
         'B' => true,
@@ -144,7 +144,7 @@ abstract class Style extends \Com\Tecnick\Pdf\Graph\Base
      *
      * @var array<string, bool>
      */
-    protected const MODECLOSING = [
+    protected const array MODECLOSING = [
         'b' => true,
         'b*' => true,
         's' => true,
@@ -158,7 +158,7 @@ abstract class Style extends \Com\Tecnick\Pdf\Graph\Base
      *
      * @var array<string, bool>
      */
-    protected const MODECLIPPING = [
+    protected const array MODECLIPPING = [
         'CEO' => true,
         'CNZ' => true,
         'W n' => true,
@@ -170,7 +170,7 @@ abstract class Style extends \Com\Tecnick\Pdf\Graph\Base
      *
      * @var array<string, string>
      */
-    protected const MODETONOCLOSE = [
+    protected const array MODETONOCLOSE = [
         's' => 'S',
         'b' => 'B',
         'b*' => 'B*',
@@ -184,7 +184,7 @@ abstract class Style extends \Com\Tecnick\Pdf\Graph\Base
      *
      * @var array<string, string>
      */
-    protected const MODETOCLOSE = [
+    protected const array MODETOCLOSE = [
         'S' => 's',
         'B' => 'b',
         'B*' => 'b*',
@@ -195,7 +195,7 @@ abstract class Style extends \Com\Tecnick\Pdf\Graph\Base
      *
      * @var array<string, string>
      */
-    protected const MODETONOFILL = [
+    protected const array MODETONOFILL = [
         'f' => '',
         'h f' => 'h',
         'f*' => '',
@@ -211,7 +211,7 @@ abstract class Style extends \Com\Tecnick\Pdf\Graph\Base
      *
      * @var array<string, string>
      */
-    protected const MODETONOSTROKE = [
+    protected const array MODETONOSTROKE = [
         'S' => '',
         's' => 'h',
         'B' => 'f',

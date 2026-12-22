@@ -47,50 +47,50 @@ class Telepen extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'TELEPEN';
+    protected const string FORMAT = 'TELEPEN';
 
     /**
      * Start character, ASCII underscore
      */
-    protected const START = 95;
+    protected const int START = 95;
 
     /**
      * Stop character, ASCII lower case z
      */
-    protected const STOP = 122;
+    protected const int STOP = 122;
 
     /**
      * Modulus of the check character
      */
-    protected const MODULUS = 127;
+    protected const int MODULUS = 127;
 
     /**
      * Narrow bar followed by a narrow space
      *
      * @var string
      */
-    protected const NARROW_NARROW = '10';
+    protected const string NARROW_NARROW = '10';
 
     /**
      * Wide bar followed by a narrow space
      *
      * @var string
      */
-    protected const WIDE_NARROW = '1110';
+    protected const string WIDE_NARROW = '1110';
 
     /**
      * Wide bar followed by a wide space
      *
      * @var string
      */
-    protected const WIDE_WIDE = '111000';
+    protected const string WIDE_WIDE = '111000';
 
     /**
      * Narrow bar followed by a wide space
      *
      * @var string
      */
-    protected const NARROW_WIDE = '1000';
+    protected const string NARROW_WIDE = '1000';
 
     /**
      * Get the eight bits of a character, even parity and least significant bit first
@@ -188,6 +188,7 @@ class Telepen extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->validateCode();

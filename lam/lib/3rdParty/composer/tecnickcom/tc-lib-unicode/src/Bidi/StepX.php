@@ -47,7 +47,7 @@ class StepX
     /**
      * Maximum embedding level
      */
-    public const MAX_DEPTH = 125;
+    public const int MAX_DEPTH = 125;
 
     /**
      * Directional Status Stack

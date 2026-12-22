@@ -40,7 +40,7 @@ class Encode extends \Com\Tecnick\Barcode\Type\Square\QrCode\Compaction
      *
      * @var int
      */
-    public const MASKS = 8;
+    public const int MASKS = 8;
 
     /**
      * Highest number of characters any version and mode can carry, which is the
@@ -48,7 +48,7 @@ class Encode extends \Com\Tecnick\Barcode\Type\Square\QrCode\Compaction
      *
      * @var int
      */
-    public const MAX_CHARACTERS = 7089;
+    public const int MAX_CHARACTERS = 7089;
 
     /**
      * Module sequence of the 1:1:3:1:1 ratio pattern of Table 11 of
@@ -56,7 +56,7 @@ class Encode extends \Com\Tecnick\Barcode\Type\Square\QrCode\Compaction
      *
      * @var string
      */
-    protected const FINDER_PATTERN = '1011101';
+    protected const string FINDER_PATTERN = '1011101';
 
     /**
      * Module sequence of the light area Table 11 of ISO/IEC 18004 requires
@@ -64,7 +64,7 @@ class Encode extends \Com\Tecnick\Barcode\Type\Square\QrCode\Compaction
      *
      * @var string
      */
-    protected const FINDER_LIGHT = '0000';
+    protected const string FINDER_LIGHT = '0000';
 
     /**
      * Number of modules of the encoding region by version, filled in as versions

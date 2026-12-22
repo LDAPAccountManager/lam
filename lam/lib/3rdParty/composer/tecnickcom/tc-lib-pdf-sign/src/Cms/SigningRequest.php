@@ -47,7 +47,7 @@ final class SigningRequest
     /**
      * Latest signing time a DER Time value can carry: 9999-12-31T23:59:59Z.
      */
-    public const MAX_SIGNING_TIME = 253_402_300_799;
+    public const int MAX_SIGNING_TIME = 253_402_300_799;
 
     /**
      * Selected CMS digest algorithm (one of the DigestAlgorithm backing values).

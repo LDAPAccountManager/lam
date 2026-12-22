@@ -49,8 +49,11 @@
 
 ## Requirements
 
-- PHP 8.2 or later
+- PHP 8.3 or later
 - Composer
+
+Support for a PHP version is dropped when it reaches its End of Life (EOL), the date its official security support ends.
+See [PHP Supported Versions](https://www.php.net/supported-versions.php).
 
 ---
 
@@ -198,8 +201,7 @@ exactly.
 
 This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 A change that alters a public signature, the bytes a method emits, or whether an
-input parses, goes in a major release. See
-[CHANGELOG.md](https://github.com/tecnickcom/tc-lib-color/blob/main/CHANGELOG.md).
+input parses, goes in a major release.
 
 ---
 

@@ -459,6 +459,27 @@ trait Estimate
     }
 
     /**
+     * Returns true while an HTML render pass discards its output.
+     */
+    protected function isDiscardedOutput(): bool
+    {
+        return $this->htmlDiscardDepth > 0;
+    }
+
+    /**
+     * Adds a destination set by a template placement inside an HTML cell to the
+     * destinations moved by the layout shifts of the cell.
+     */
+    protected function logPlacedDestination(string $ename): void
+    {
+        if ($this->htmlCellDepth === 0) {
+            return;
+        }
+
+        $this->htmlDestLog[] = $ename;
+    }
+
+    /**
      * Measure the actual rendered height consumed by an HTML cell fragment.
      *
      * Follows the getHTMLCell() rendering flow and discards the output, so

@@ -35,6 +35,8 @@ use Com\Tecnick\Pdf\Font\Exception as FontException;
  * @link      https://github.com/tecnickcom/tc-lib-pdf
  *
  * @phpstan-require-extends \Com\Tecnick\Pdf\Output
+ *
+ * @phpstan-import-type TXOBject from \Com\Tecnick\Pdf\Base
  */
 trait Resources
 {
@@ -54,6 +56,10 @@ trait Resources
     /**
      * Returns the PDF XObjects entry.
      *
+     * The templates of newXObjectTemplate() are always written, also when empty,
+     * and use the document resource dictionary. Other entries with no content are
+     * written by their owner (e.g. the importer) and are skipped.
+     *
      * @throws ColorException
      * @throws EncryptException
      * @throws FontException
@@ -63,7 +69,8 @@ trait Resources
     {
         $out = '';
         foreach ($this->xobjects as $data) {
-            if ($data['outdata'] === '') {
+            $doctpl = $data['doctpl'] ?? false;
+            if ($data['outdata'] === '' && !$doctpl) {
                 continue;
             }
 
@@ -84,6 +91,14 @@ trait Resources
                 $this->toPoints($data['w'] + $data['x']),
                 $this->toPoints($data['h'] - $data['y']),
             );
+
+            if ($doctpl) {
+                $out .= ' /Matrix [1 0 0 1 0 0] /Resources ' . $this->page->getResourceDictObjID() . ' 0 R';
+                $out .= $this->getOutXObjectGroup($data);
+                $stream = $this->encrypt->encryptString($stream, $data['n']);
+                $out .= $this->getOutStreamObjectEnd($stream);
+                continue;
+            }
 
             $out .= ' /Matrix [1 0 0 1 0 0] /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]';
 
@@ -122,21 +137,36 @@ trait Resources
             }
 
             $out .= ' >>'; // end of /Resources.
-
-            if (($data['transparency'] ?? null) !== null && $this->isTransparencyAllowed()) {
-                // set transparency group
-                $out .= ' /Group << /Type /Group /S /Transparency';
-                $out .= ' /CS /' . $data['transparency']['CS'];
-                $out .= ' /I ' . ($data['transparency']['I'] ? 'true' : 'false');
-                $out .= ' /K ' . ($data['transparency']['K'] ? 'true' : 'false');
-                $out .= ' >>';
-            }
-
+            $out .= $this->getOutXObjectGroup($data);
             $stream = $this->encrypt->encryptString($stream, $data['n']);
             $out .= $this->getOutStreamObjectEnd($stream);
         }
 
         return $out;
+    }
+
+    /**
+     * Returns the transparency group entry of an XObject, or an empty string.
+     *
+     * @param TXOBject $data XObject data.
+     */
+    protected function getOutXObjectGroup(array $data): string
+    {
+        $group = $data['transparency'] ?? null;
+        if ($group === null || !$this->isTransparencyAllowed()) {
+            return '';
+        }
+
+        return (
+            ' /Group << /Type /Group /S /Transparency'
+            . ' /CS /'
+            . $group['CS']
+            . ' /I '
+            . ($group['I'] ? 'true' : 'false')
+            . ' /K '
+            . ($group['K'] ? 'true' : 'false')
+            . ' >>'
+        );
     }
 
     /**

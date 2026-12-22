@@ -50,7 +50,7 @@ class MicroQrCode extends \Com\Tecnick\Barcode\Type\Square
      *
      * @var string
      */
-    protected const FORMAT = 'MICROQR';
+    protected const string FORMAT = 'MICROQR';
 
     /**
      * Error correction level: L, M, Q, or an empty string to select the
@@ -76,6 +76,7 @@ class MicroQrCode extends \Com\Tecnick\Barcode\Type\Square
      *     2: VERSION - symbol version: 1 to 4 for M1 to M4, or 0 for automatic
      *     3: HINT    - encodation mode: NM=numeric, AN=alphanumeric, 8B=8bit, or empty for automatic
      */
+    #[\Override]
     protected function setParameters(): void
     {
         parent::setParameters();
@@ -102,6 +103,7 @@ class MicroQrCode extends \Com\Tecnick\Barcode\Type\Square
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         if (\strlen($this->code) === 0) {

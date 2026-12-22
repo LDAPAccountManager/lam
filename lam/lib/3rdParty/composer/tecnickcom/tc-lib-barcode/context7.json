@@ -20,7 +20,7 @@
     "composer.lock"
   ],
   "rules": [
-    "The Composer package is tecnickcom/tc-lib-barcode, the namespace is \\Com\\Tecnick\\Barcode and the entry class is \\Com\\Tecnick\\Barcode\\Barcode. It requires PHP 8.2 or later and the gd extension.",
+    "The Composer package is tecnickcom/tc-lib-barcode, the namespace is \\Com\\Tecnick\\Barcode and the entry class is \\Com\\Tecnick\\Barcode\\Barcode. It requires PHP 8.3 or later and the gd extension.",
     "Every format uses the same API: (new \\Com\\Tecnick\\Barcode\\Barcode())->getBarcodeObj(type, code, width, height, color, padding) returns a Model object, and the same output methods work for all 73 types.",
     "Output methods on the returned object: getInlineSvgCode(), getSvgCode(), getSvg(), getPngData(), getPng(), getGd(), getHtmlDiv(), getGrid(), getArray(), getBarsArrayXYXY(), getBarsArrayXYWH(), setSize(), setColor(), setBackgroundColor().",
     "The type argument is the format code, optionally followed by comma-separated extra parameters, for example 'QRCODE,H', 'C39+' or 'PDF417,2,4'.",

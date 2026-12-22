@@ -40,7 +40,7 @@ final class DocTimeStamp
     /**
      * SubFilter for an RFC 3161 document timestamp.
      */
-    public const SUB_FILTER = 'ETSI.RFC3161';
+    public const string SUB_FILTER = 'ETSI.RFC3161';
 
     /**
      * Emit the /DocTimeStamp value object.

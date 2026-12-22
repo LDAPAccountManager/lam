@@ -39,7 +39,7 @@ class Pdf extends \Com\Tecnick\Color\Spot implements PdfColorWriterInterface
     /**
      * Array of valid JavaScript color names to be used in PDF documents
      */
-    public const JSCOLOR = [
+    public const array JSCOLOR = [
         'transparent',
         'black',
         'white',
@@ -63,6 +63,7 @@ class Pdf extends \Com\Tecnick\Color\Spot implements PdfColorWriterInterface
      *
      * @param string $color color name or color object
      */
+    #[\Override]
     final public function getJsColorString(string $color): string
     {
         if (\in_array($color, self::JSCOLOR, strict: true)) {
@@ -101,6 +102,7 @@ class Pdf extends \Com\Tecnick\Color\Spot implements PdfColorWriterInterface
      * @param string $color     HTML, CSS or Spot color to parse
      * @param bool   $allowSpot True to resolve spot colors, false to force a device color.
      */
+    #[\Override]
     public function getColorObject(string $color, bool $allowSpot = true): ?\Com\Tecnick\Color\Model
     {
         if ($allowSpot) {
@@ -147,6 +149,7 @@ class Pdf extends \Com\Tecnick\Color\Spot implements PdfColorWriterInterface
      * @param float  $tint      Intensity of the color (from 0 to 1; 1 = full intensity). Spot colors only.
      * @param bool   $allowSpot True to resolve (and register) spot colors, false to force a device color.
      */
+    #[\Override]
     public function getPdfColor(string $color, bool $stroke = false, float $tint = 1, bool $allowSpot = true): string
     {
         if ($allowSpot) {
@@ -182,6 +185,7 @@ class Pdf extends \Com\Tecnick\Color\Spot implements PdfColorWriterInterface
      * @param float  $tint      Intensity of the color (from 0 to 1; 1 = full intensity). Spot colors only.
      * @param bool   $allowSpot True to resolve (and register) spot colors, false to force a device color.
      */
+    #[\Override]
     final public function getPdfStrokeColor(string $color, float $tint = 1, bool $allowSpot = true): string
     {
         return $this->getPdfColor($color, true, $tint, $allowSpot);
@@ -194,6 +198,7 @@ class Pdf extends \Com\Tecnick\Color\Spot implements PdfColorWriterInterface
      * @param float  $tint      Intensity of the color (from 0 to 1; 1 = full intensity). Spot colors only.
      * @param bool   $allowSpot True to resolve (and register) spot colors, false to force a device color.
      */
+    #[\Override]
     final public function getPdfFillColor(string $color, float $tint = 1, bool $allowSpot = true): string
     {
         return $this->getPdfColor($color, false, $tint, $allowSpot);
@@ -207,6 +212,7 @@ class Pdf extends \Com\Tecnick\Color\Spot implements PdfColorWriterInterface
      * @param string $color     HTML, CSS or Spot color to parse
      * @param bool   $allowSpot True to resolve spot colors, false to force a device color.
      */
+    #[\Override]
     final public function getPdfRgbComponents(string $color, bool $allowSpot = true): string
     {
         $model = $this->getColorObject($color, $allowSpot);
@@ -226,6 +232,7 @@ class Pdf extends \Com\Tecnick\Color\Spot implements PdfColorWriterInterface
      * @param string $color     HTML, CSS or Spot color to parse
      * @param bool   $allowSpot True to resolve spot colors, false to force a device color.
      */
+    #[\Override]
     final public function getPdfCmykComponents(string $color, bool $allowSpot = true): string
     {
         $model = $this->getColorObject($color, $allowSpot);

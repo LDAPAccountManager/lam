@@ -40,7 +40,7 @@ class Geometry
      *
      * @var string
      */
-    public const INFO = 'I';
+    public const string INFO = 'I';
 
     /**
      * Symbol size in modules.

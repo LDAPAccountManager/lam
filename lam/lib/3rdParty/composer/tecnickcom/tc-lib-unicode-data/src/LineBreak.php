@@ -38,29 +38,29 @@ class LineBreak
     /**
      * Version of the Unicode Character Database the table is derived from.
      */
-    public const UNICODE_VERSION = '17.0.0';
+    public const string UNICODE_VERSION = '17.0.0';
 
     /**
      * Line_Break classes returned by getClass().
      *
      * @var array<int, string>
      */
-    public const CLASSES = ['ID', 'H2', 'H3', 'CJ', 'NS', 'OP', 'CL', 'CP', 'EX', 'IS', 'QU', 'IN', 'B2'];
+    public const array CLASSES = ['ID', 'H2', 'H3', 'CJ', 'NS', 'OP', 'CL', 'CP', 'EX', 'IS', 'QU', 'IN', 'B2'];
 
     /**
      * First Hangul syllable.
      */
-    public const HANGUL_FIRST = 0xAC00;
+    public const int HANGUL_FIRST = 0xAC00;
 
     /**
      * Last Hangul syllable.
      */
-    public const HANGUL_LAST = 0xD7A3;
+    public const int HANGUL_LAST = 0xD7A3;
 
     /**
      * Number of Hangul syllables sharing the same leading consonant and vowel.
      */
-    public const HANGUL_T_COUNT = 28;
+    public const int HANGUL_T_COUNT = 28;
 
     /**
      * Line_Break class of the code points outside the Hangul syllables, as
@@ -68,7 +68,7 @@ class LineBreak
      *
      * @var array<int, array{int, int, string}>
      */
-    public const RANGES = [
+    public const array RANGES = [
         [0x0021,   0x0021,   'EX'],
         [0x0022,   0x0022,   'QU'],
         [0x0027,   0x0027,   'QU'],

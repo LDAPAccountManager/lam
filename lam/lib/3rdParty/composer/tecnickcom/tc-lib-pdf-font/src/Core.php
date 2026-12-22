@@ -34,7 +34,7 @@ class Core
      *
      * @var array<string, string>
      */
-    public const FONT = [
+    public const array FONT = [
         'courier' => 'Courier',
         'courierB' => 'Courier-Bold',
         'courierI' => 'Courier-Oblique',

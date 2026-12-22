@@ -121,19 +121,19 @@ class Import extends \Com\Tecnick\Pdf\Image\Output
      * Namespace and schema version prefix for external cache keys.
      * The version changes with the ImageRawData shape.
      */
-    private const CACHE_PREFIX = 'tc-lib-pdf-image:v5:';
+    private const string CACHE_PREFIX = 'tc-lib-pdf-image:v5:';
 
     /**
      * Maximum number of pixels of an image handed over to the GD extension.
      */
-    protected const MAX_PIXELS = 64_000_000;
+    protected const int MAX_PIXELS = 64_000_000;
 
     /**
      * Native image types and the class that imports them.
      *
      * @var array<int, string>
      */
-    private const NATIVE = [
+    private const array NATIVE = [
         IMAGETYPE_PNG => 'Png',
         IMAGETYPE_JPEG => 'Jpeg',
     ];
@@ -146,7 +146,7 @@ class Import extends \Com\Tecnick\Pdf\Image\Output
      *
      * @var array<int>
      */
-    protected const LOSSLESS = [
+    protected const array LOSSLESS = [
         1, // IMAGETYPE_GIF
         3, // IMAGETYPE_PNG
         5, // IMAGETYPE_PSD
@@ -167,7 +167,7 @@ class Import extends \Com\Tecnick\Pdf\Image\Output
      *
      * @var array<int, string>
      */
-    protected const COLSPACEMAP = [
+    protected const array COLSPACEMAP = [
         1 => 'DeviceGray',
         3 => 'DeviceRGB',
         4 => 'DeviceCMYK',

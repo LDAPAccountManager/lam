@@ -48,19 +48,19 @@ class ItfOneFour extends \Com\Tecnick\Barcode\Type\Linear\InterleavedTwoOfFiveCh
      *
      * @var string
      */
-    protected const FORMAT = 'ITF14';
+    protected const string FORMAT = 'ITF14';
 
     /**
      * Fixed code length (GTIN-14)
      */
-    protected const CODE_LENGTH = 14;
+    protected const int CODE_LENGTH = 14;
 
     /**
      * Element width in modules, keyed by the narrow (1) and wide (2) markers used by CHBAR
      *
      * @var array<int|string, int>
      */
-    protected const ELEMENT = [
+    protected const array ELEMENT = [
         '1' => 2,
         '2' => 5,
     ];
@@ -68,17 +68,17 @@ class ItfOneFour extends \Com\Tecnick\Barcode\Type\Linear\InterleavedTwoOfFiveCh
     /**
      * Quiet zone width in modules (10X)
      */
-    protected const QUIET_ZONE = 20;
+    protected const int QUIET_ZONE = 20;
 
     /**
      * Bearer bar thickness in modules (5X, 5.08 mm at the 1.016 mm target X-dimension)
      */
-    protected const BEARER = 10;
+    protected const int BEARER = 10;
 
     /**
      * Bar height in modules (32.00 mm at the 1.016 mm target X-dimension)
      */
-    protected const BAR_HEIGHT = 63;
+    protected const int BAR_HEIGHT = 63;
 
     /**
      * Get the width in modules of a narrow (1) or wide (2) element
@@ -118,6 +118,7 @@ class ItfOneFour extends \Com\Tecnick\Barcode\Type\Linear\InterleavedTwoOfFiveCh
      *
      * @param string $code Data digits without the check digit
      */
+    #[\Override]
     protected function getCheckDigit(string $code): int
     {
         return $this->getChecksum($code);
@@ -130,6 +131,7 @@ class ItfOneFour extends \Com\Tecnick\Barcode\Type\Linear\InterleavedTwoOfFiveCh
      *
      * @throws BarcodeException if the supplied check digit is wrong
      */
+    #[\Override]
     protected function formatCode(): void
     {
         $this->extcode = $this->getCheckedCode($this->code, $this::CODE_LENGTH);
@@ -167,6 +169,7 @@ class ItfOneFour extends \Com\Tecnick\Barcode\Type\Linear\InterleavedTwoOfFiveCh
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->validateCode();

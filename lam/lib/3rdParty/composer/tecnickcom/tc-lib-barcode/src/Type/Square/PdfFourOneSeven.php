@@ -59,7 +59,7 @@ class PdfFourOneSeven extends \Com\Tecnick\Barcode\Type\Square\PdfFourOneSeven\C
      *
      * @var string
      */
-    protected const FORMAT = 'PDF417';
+    protected const string FORMAT = 'PDF417';
 
     /**
      * Truncated symbol: the right row indicator and the stop pattern are
@@ -105,6 +105,7 @@ class PdfFourOneSeven extends \Com\Tecnick\Barcode\Type\Square\PdfFourOneSeven\C
      *
      * @throws BarcodeException in case of invalid macro control block fields
      */
+    #[\Override]
     protected function setParameters(): void
     {
         parent::setParameters();
@@ -132,28 +133,28 @@ class PdfFourOneSeven extends \Com\Tecnick\Barcode\Type\Square\PdfFourOneSeven\C
      *
      * @var string
      */
-    protected const TEXT_COMPACTION_CHARS = '/^[\x09\x0a\x0d\x20-\x7e]*$/';
+    protected const string TEXT_COMPACTION_CHARS = '/^[\x09\x0a\x0d\x20-\x7e]*$/';
 
     /**
      * Compaction mode of each optional macro field: 900 = text, 902 = numeric.
      *
      * @var array<int, int>
      */
-    protected const MACRO_OPTION_MODES = [900, 902, 902, 900, 900, 902, 902];
+    protected const array MACRO_OPTION_MODES = [900, 902, 902, 900, 900, 902, 902];
 
     /**
      * Maximum value of each optional macro field, for the numeric ones with a fixed size.
      *
      * @var array<int, int>
      */
-    protected const MACRO_OPTION_MAX = [1 => 99_999, 2 => 9_999_999_999, 6 => 99_999];
+    protected const array MACRO_OPTION_MAX = [1 => 99_999, 2 => 9_999_999_999, 6 => 99_999];
 
     /**
      * Highest value of the fixed two-codeword segment index field.
      *
      * @var int
      */
-    protected const MACRO_MAX_SEGMENT = 99_999;
+    protected const int MACRO_MAX_SEGMENT = 99_999;
 
     /**
      * Validate a macro control block field.
@@ -230,6 +231,7 @@ class PdfFourOneSeven extends \Com\Tecnick\Barcode\Type\Square\PdfFourOneSeven\C
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         if (\strlen($this->code) === 0) {

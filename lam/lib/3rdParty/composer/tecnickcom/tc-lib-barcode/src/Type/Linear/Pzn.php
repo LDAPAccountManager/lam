@@ -47,19 +47,19 @@ class Pzn extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNine
      *
      * @var string
      */
-    protected const FORMAT = 'PZN';
+    protected const string FORMAT = 'PZN';
 
     /**
      * Fixed code length, check digit included
      */
-    protected const CODE_LENGTH = 8;
+    protected const int CODE_LENGTH = 8;
 
     /**
      * Data identifier of the PZN
      *
      * @var string
      */
-    protected const IDENTIFIER = '-';
+    protected const string IDENTIFIER = '-';
 
     /**
      * Check that the input code is a digit string that fits the fixed length.
@@ -96,6 +96,7 @@ class Pzn extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNine
      *
      * @throws BarcodeException if the digit sequence has no check digit
      */
+    #[\Override]
     protected function getCheckDigit(string $code): int
     {
         $sum = 0;
@@ -119,6 +120,7 @@ class Pzn extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNine
      *
      * @throws BarcodeException if the supplied check digit is wrong
      */
+    #[\Override]
     protected function formatCode(): void
     {
         $this->validateCode();

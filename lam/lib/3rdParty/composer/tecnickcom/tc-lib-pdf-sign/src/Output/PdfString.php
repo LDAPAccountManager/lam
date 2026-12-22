@@ -46,7 +46,7 @@ final class PdfString
      *
      * @var array<string, string>
      */
-    private const ESCAPES = [
+    private const array ESCAPES = [
         '\\' => '\\\\',
         '(' => '\\(',
         ')' => '\\)',
@@ -123,7 +123,7 @@ final class PdfString
      *
      * @var array<int, array{int, int, int, int}> [low lead, high lead, low second, high second]
      */
-    private const SEQUENCES = [
+    private const array SEQUENCES = [
         [0xC2, 0xDF, 0x80, 0xBF], // 2 bytes
         [0xE0, 0xE0, 0xA0, 0xBF], // 3 bytes, no overlong
         [0xE1, 0xEC, 0x80, 0xBF], // 3 bytes

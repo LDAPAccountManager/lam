@@ -39,7 +39,7 @@ class CodeOneTwoEightB extends \Com\Tecnick\Barcode\Type\Linear\CodeOneTwoEight
      *
      * @var string
      */
-    protected const FORMAT = 'C128B';
+    protected const string FORMAT = 'C128B';
 
     /**
      * Get the code point array
@@ -48,6 +48,7 @@ class CodeOneTwoEightB extends \Com\Tecnick\Barcode\Type\Linear\CodeOneTwoEight
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function getCodeData(): array
     {
         $code = $this->code;

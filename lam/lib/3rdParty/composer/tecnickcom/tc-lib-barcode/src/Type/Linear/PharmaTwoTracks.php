@@ -41,27 +41,28 @@ class PharmaTwoTracks extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'PHARMA2T';
+    protected const string FORMAT = 'PHARMA2T';
 
     /**
      * Lowest encodable value (2 tracks).
      *
      * @var int
      */
-    protected const MIN_VALUE = 4;
+    protected const int MIN_VALUE = 4;
 
     /**
      * Highest encodable value (16 tracks).
      *
      * @var int
      */
-    protected const MAX_VALUE = 64_570_080;
+    protected const int MAX_VALUE = 64_570_080;
 
     /**
      * Set the bars array.
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         if (

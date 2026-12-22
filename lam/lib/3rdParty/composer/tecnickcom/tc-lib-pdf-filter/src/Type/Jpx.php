@@ -45,6 +45,7 @@ class Jpx implements \Com\Tecnick\Pdf\Filter\Type\Template
      *
      * @throws PPException if the Imagick extension is not loaded or decoding fails.
      */
+    #[\Override]
     public function decode(string $data, array $params = []): string
     {
         if ($data === '') {

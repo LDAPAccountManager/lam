@@ -45,13 +45,14 @@ class AztecRune extends \Com\Tecnick\Barcode\Type\Square
      *
      * @var string
      */
-    protected const FORMAT = 'AZTECRUNE';
+    protected const string FORMAT = 'AZTECRUNE';
 
     /**
      * Get the bars array
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         if (\preg_match('/^[0-9]{1,3}\z/', $this->code) !== 1 || (int) $this->code > 255) {

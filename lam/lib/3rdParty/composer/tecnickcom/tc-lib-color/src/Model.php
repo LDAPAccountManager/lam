@@ -39,17 +39,17 @@ abstract class Model implements \Com\Tecnick\Color\Model\Template
      * The three REF_WHITE_* values are the row sums of the sRGB to XYZ matrix
      * used by rgbToLab(), so that white maps to exactly (1, 1, 1).
      */
-    protected const REF_WHITE_X = 0.950_470_0;
+    protected const float REF_WHITE_X = 0.950_470_0;
 
     /**
      * Y tristimulus value of the D65 reference white.
      */
-    protected const REF_WHITE_Y = 1.000_000_1;
+    protected const float REF_WHITE_Y = 1.000_000_1;
 
     /**
      * Z tristimulus value of the D65 reference white.
      */
-    protected const REF_WHITE_Z = 1.088_830_0;
+    protected const float REF_WHITE_Z = 1.088_830_0;
 
     /**
      * Color Model type (GRAY, RGB, HSL, CMYK, LAB)
@@ -421,6 +421,7 @@ abstract class Model implements \Com\Tecnick\Color\Model\Template
      *
      * The receiver is left untouched, unlike invertColor().
      */
+    #[\Override]
     public function withInvertedColor(): static
     {
         return (clone $this)->invertColor();

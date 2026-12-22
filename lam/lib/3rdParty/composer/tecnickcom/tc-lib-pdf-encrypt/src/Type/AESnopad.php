@@ -39,21 +39,21 @@ class AESnopad
      *
      * @var int
      */
-    public const BLOCKSIZE = 16;
+    public const int BLOCKSIZE = 16;
 
     /**
      * Initialization Vector (16 bytes)
      *
      * @var string
      */
-    public const IVECT = "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00";
+    public const string IVECT = "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00";
 
     /**
      * List of valid openssl cyphers for AES encryption.
      *
      * @var array<string>
      */
-    public const VALID_CIPHERS = [
+    public const array VALID_CIPHERS = [
         'aes-128-cbc',
         'aes-256-cbc',
     ];

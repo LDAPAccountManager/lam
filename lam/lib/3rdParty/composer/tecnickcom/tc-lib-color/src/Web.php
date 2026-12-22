@@ -54,7 +54,7 @@ class Web extends \Com\Tecnick\Color\Css implements ColorParserInterface
      *
      * @var array<string, string>
      */
-    public const WEBHEX = [
+    public const array WEBHEX = [
         'aliceblue' => 'f0f8ffff',
         'antiquewhite' => 'faebd7ff',
         'aqua' => '00ffffff',
@@ -219,6 +219,7 @@ class Web extends \Com\Tecnick\Color\Css implements ColorParserInterface
      *
      * @throws ColorException if the color is not found
      */
+    #[\Override]
     final public function getHexFromName(string $name): string
     {
         $name = \strtolower($name);
@@ -244,6 +245,7 @@ class Web extends \Com\Tecnick\Color\Css implements ColorParserInterface
      *
      * @throws ColorException if the color is not found
      */
+    #[\Override]
     final public function getNameFromHex(string $hex): string
     {
         $name = \array_search($this->extractHexCode($hex), self::WEBHEX, true);
@@ -386,6 +388,7 @@ class Web extends \Com\Tecnick\Color\Css implements ColorParserInterface
      *                        color function is unsupported or its syntax is
      *                        invalid, or the expression cannot be evaluated
      */
+    #[\Override]
     public function getColorObj(string $color): ?\Com\Tecnick\Color\Model
     {
         $col = [];
@@ -422,6 +425,7 @@ class Web extends \Com\Tecnick\Color\Css implements ColorParserInterface
      *
      * @param string $color String containing web color definition
      */
+    #[\Override]
     final public function tryGetColorObj(string $color): ?\Com\Tecnick\Color\Model
     {
         try {

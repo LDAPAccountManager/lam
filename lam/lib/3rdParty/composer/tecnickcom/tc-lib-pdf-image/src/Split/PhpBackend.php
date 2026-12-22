@@ -48,14 +48,14 @@ final class PhpBackend implements BackendInterface
     /**
      * PNG file signature.
      */
-    private const SIGNATURE = "\x89PNG\r\n\x1a\n";
+    private const string SIGNATURE = "\x89PNG\r\n\x1a\n";
 
     /**
      * Number of channels of each supported colour type, by bit depth.
      *
      * @var array<int, array<int, int>>
      */
-    private const CHANNELS = [
+    private const array CHANNELS = [
         3 => [1 => 1, 2 => 1, 4 => 1, 8 => 1],
         4 => [8 => 2, 16 => 2],
         6 => [8 => 4, 16 => 4],

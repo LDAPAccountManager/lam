@@ -39,14 +39,14 @@ class CodeThreeNineExtCheck extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'C39E+';
+    protected const string FORMAT = 'C39E+';
 
     /**
      * Map characters to barcodes
      *
      * @var array<int|string, string>
      */
-    protected const CHBAR = [
+    protected const array CHBAR = [
         '0' => '111331311',
         '1' => '311311113',
         '2' => '113311113',
@@ -98,7 +98,7 @@ class CodeThreeNineExtCheck extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var array<string>
      */
-    protected const EXTCODES = [
+    protected const array EXTCODES = [
         '%U',
         '$A',
         '$B',
@@ -234,7 +234,7 @@ class CodeThreeNineExtCheck extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var array<string>
      */
-    protected const CHKSUM = [
+    protected const array CHKSUM = [
         '0',
         '1',
         '2',
@@ -372,6 +372,7 @@ class CodeThreeNineExtCheck extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->ncols = 0;

@@ -48,24 +48,24 @@ class CodeThreeTwo extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNine
      *
      * @var string
      */
-    protected const FORMAT = 'C32';
+    protected const string FORMAT = 'C32';
 
     /**
      * Fixed code length, check digit included
      */
-    protected const CODE_LENGTH = 9;
+    protected const int CODE_LENGTH = 9;
 
     /**
      * Number of base 32 characters of the encoded value
      */
-    protected const ENCODED_LENGTH = 6;
+    protected const int ENCODED_LENGTH = 6;
 
     /**
      * Base 32 alphabet: the ten digits followed by the consonants
      *
      * @var string
      */
-    protected const ALPHABET = '0123456789BCDFGHJKLMNPQRSTUVWXYZ';
+    protected const string ALPHABET = '0123456789BCDFGHJKLMNPQRSTUVWXYZ';
 
     /**
      * Check that the input code is a digit string that fits the fixed length.
@@ -98,6 +98,7 @@ class CodeThreeTwo extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNine
      *
      * @param string $code Data digits without the check digit.
      */
+    #[\Override]
     protected function getCheckDigit(string $code): int
     {
         $sum = 0;
@@ -141,6 +142,7 @@ class CodeThreeTwo extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNine
      *
      * @throws BarcodeException if the supplied check digit is wrong
      */
+    #[\Override]
     protected function formatCode(): void
     {
         $this->validateCode();
