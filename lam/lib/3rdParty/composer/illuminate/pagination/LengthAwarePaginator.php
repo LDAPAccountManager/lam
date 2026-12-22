@@ -11,6 +11,9 @@ use Illuminate\Support\Collection;
 use IteratorAggregate;
 use JsonSerializable;
 
+use function function_exists;
+use function is_array;
+
 /**
  * @template TKey of array-key
  *
@@ -58,7 +61,7 @@ class LengthAwarePaginator extends AbstractPaginator implements Arrayable, Array
 
         $this->total = $total;
         $this->perPage = (int) $perPage;
-        $this->lastPage = max((int) ceil($total / $perPage), 1);
+        $this->lastPage = max((int) ceil($total / max($this->perPage, 1)), 1);
         $this->path = $this->path !== '/' ? rtrim($this->path, '/') : $this->path;
         $this->currentPage = $this->setCurrentPage($currentPage, $this->pageName);
         $this->items = $items instanceof Collection ? $items : new Collection($items);
@@ -67,7 +70,7 @@ class LengthAwarePaginator extends AbstractPaginator implements Arrayable, Array
     /**
      * Get the current page for the request.
      *
-     * @param  int  $currentPage
+     * @param  int|null  $currentPage
      * @param  string  $pageName
      * @return int
      */
@@ -117,7 +120,7 @@ class LengthAwarePaginator extends AbstractPaginator implements Arrayable, Array
                 return [['url' => null, 'label' => '...', 'active' => false]];
             }
 
-            return (new Collection($item))->map(function ($url, $page) {
+            return (new Collection($item))->map(function ($url, $page): array {
                 return [
                     'url' => $url,
                     'label' => (string) $page,
@@ -224,8 +227,6 @@ class LengthAwarePaginator extends AbstractPaginator implements Arrayable, Array
 
     /**
      * Convert the object into something JSON serializable.
-     *
-     * @return array
      */
     public function jsonSerialize(): array
     {
@@ -245,8 +246,6 @@ class LengthAwarePaginator extends AbstractPaginator implements Arrayable, Array
 
     /**
      * Convert the object to pretty print formatted JSON.
-     *
-     * @params int $options
      *
      * @return string
      */

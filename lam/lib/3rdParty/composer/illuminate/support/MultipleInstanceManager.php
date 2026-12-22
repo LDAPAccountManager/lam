@@ -4,10 +4,16 @@ namespace Illuminate\Support;
 
 use Closure;
 use InvalidArgumentException;
+use ReflectionException;
 use RuntimeException;
+
+use function array_key_exists;
+use function is_null;
 
 abstract class MultipleInstanceManager
 {
+    use RebindsCallbacksToSelf;
+
     /**
      * The application instance.
      *
@@ -146,7 +152,6 @@ abstract class MultipleInstanceManager
     /**
      * Call a custom instance creator.
      *
-     * @param  array  $config
      * @return mixed
      */
     protected function callCustomCreator(array $config)
@@ -190,7 +195,6 @@ abstract class MultipleInstanceManager
      * Register a custom instance creator Closure.
      *
      * @param  string  $name
-     * @param  \Closure  $callback
      *
      * @param-closure-this  $this  $callback
      *
@@ -198,7 +202,13 @@ abstract class MultipleInstanceManager
      */
     public function extend($name, Closure $callback)
     {
-        $this->customCreators[$name] = $callback->bindTo($this, $this);
+        try {
+            $callback = $this->bindCallbackToSelf($callback) ?? throw new RuntimeException('Unable to bind custom driver callback');
+        } catch (ReflectionException $e) {
+            throw new RuntimeException('Unable to bind custom driver callback', previous: $e);
+        }
+
+        $this->customCreators[$name] = $callback;
 
         return $this;
     }

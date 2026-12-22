@@ -7,7 +7,7 @@ use Illuminate\Filesystem\Filesystem;
 use function Illuminate\Support\enum_value;
 
 /**
- * @method static \Illuminate\Contracts\Filesystem\Filesystem drive(string|null $name = null)
+ * @method static \Illuminate\Contracts\Filesystem\Filesystem drive(\UnitEnum|string|null $name = null)
  * @method static \Illuminate\Contracts\Filesystem\Filesystem disk(\UnitEnum|string|null $name = null)
  * @method static \Illuminate\Contracts\Filesystem\Cloud cloud()
  * @method static \Illuminate\Contracts\Filesystem\Filesystem build(string|array $config)
@@ -15,12 +15,13 @@ use function Illuminate\Support\enum_value;
  * @method static \Illuminate\Contracts\Filesystem\Filesystem createFtpDriver(array $config)
  * @method static \Illuminate\Contracts\Filesystem\Filesystem createSftpDriver(array $config)
  * @method static \Illuminate\Contracts\Filesystem\Cloud createS3Driver(array $config)
+ * @method static \Illuminate\Contracts\Filesystem\Filesystem createReadThroughDriver(array $config, string $name = 'read-through')
  * @method static \Illuminate\Contracts\Filesystem\Filesystem createScopedDriver(array $config)
- * @method static \Illuminate\Filesystem\FilesystemManager set(string $name, mixed $disk)
+ * @method static \Illuminate\Filesystem\FilesystemManager set(\UnitEnum|string $name, mixed $disk)
  * @method static string getDefaultDriver()
  * @method static string getDefaultCloudDriver()
- * @method static \Illuminate\Filesystem\FilesystemManager forgetDisk(array|string $disk)
- * @method static void purge(string|null $name = null)
+ * @method static \Illuminate\Filesystem\FilesystemManager forgetDisk(array|\UnitEnum|string $disk)
+ * @method static void purge(\UnitEnum|string|null $name = null)
  * @method static \Illuminate\Filesystem\FilesystemManager extend(string $driver, \Closure $callback)
  * @method static \Illuminate\Filesystem\FilesystemManager setApplication(\Illuminate\Contracts\Foundation\Application $app)
  * @method static string path(string $path)
@@ -50,6 +51,7 @@ use function Illuminate\Support\enum_value;
  * @method static \Illuminate\Filesystem\FilesystemAdapter assertCount(string $path, int $count, bool $recursive = false)
  * @method static \Illuminate\Filesystem\FilesystemAdapter assertMissing(string|array $path)
  * @method static \Illuminate\Filesystem\FilesystemAdapter assertDirectoryEmpty(string $path)
+ * @method static \Illuminate\Filesystem\FilesystemAdapter assertEmpty()
  * @method static bool missing(string $path)
  * @method static bool fileExists(string $path)
  * @method static bool fileMissing(string $path)
@@ -59,6 +61,9 @@ use function Illuminate\Support\enum_value;
  * @method static \Symfony\Component\HttpFoundation\StreamedResponse response(string $path, string|null $name = null, array $headers = [], string|null $disposition = 'inline')
  * @method static \Symfony\Component\HttpFoundation\StreamedResponse serve(\Illuminate\Http\Request $request, string $path, string|null $name = null, array $headers = [])
  * @method static \Symfony\Component\HttpFoundation\StreamedResponse download(string $path, string|null $name = null, array $headers = [])
+ * @method static \Illuminate\Image\Image image(string $path)
+ * @method static bool copyToDisk(\UnitEnum|string|\Illuminate\Contracts\Filesystem\Filesystem $disk, string $from, string|null $to = null, mixed $options = [])
+ * @method static bool moveToDisk(\UnitEnum|string|\Illuminate\Contracts\Filesystem\Filesystem $disk, string $from, string|null $to = null, mixed $options = [])
  * @method static string|false checksum(string $path, array $options = [])
  * @method static string|false mimeType(string $path)
  * @method static string url(string $path)
@@ -95,7 +100,6 @@ class Storage extends Facade
      * Replace the given disk with a local testing disk.
      *
      * @param  \UnitEnum|string|null  $disk
-     * @param  array  $config
      * @return \Illuminate\Filesystem\LocalFilesystemAdapter
      */
     public static function fake($disk = null, array $config = [])
@@ -112,12 +116,12 @@ class Storage extends Facade
             self::buildDiskConfiguration($disk, $config, root: $root)
         ));
 
-        return tap($fake, function ($fake) {
+        return tap($fake, function ($fake): void {
             $fake->buildTemporaryUrlsUsing(function ($path, $expiration) {
                 return URL::to($path.'?expiration='.$expiration->getTimestamp());
             });
 
-            $fake->buildTemporaryUploadUrlsUsing(function ($path, $expiration) {
+            $fake->buildTemporaryUploadUrlsUsing(function ($path, $expiration): array {
                 return ['url' => URL::to($path.'?expiration='.$expiration->getTimestamp()), 'headers' => []];
             });
         });
@@ -127,7 +131,6 @@ class Storage extends Facade
      * Replace the given disk with a persistent local testing disk.
      *
      * @param  \UnitEnum|string|null  $disk
-     * @param  array  $config
      * @return \Illuminate\Filesystem\LocalFilesystemAdapter
      */
     public static function persistentFake($disk = null, array $config = [])
@@ -143,9 +146,6 @@ class Storage extends Facade
 
     /**
      * Get the root path of the given disk.
-     *
-     * @param  string  $disk
-     * @return string
      */
     protected static function getRootPath(string $disk): string
     {
@@ -154,11 +154,6 @@ class Storage extends Facade
 
     /**
      * Assemble the configuration of the given disk.
-     *
-     * @param  string  $disk
-     * @param  array  $config
-     * @param  string  $root
-     * @return array
      */
     protected static function buildDiskConfiguration(string $disk, array $config, string $root): array
     {

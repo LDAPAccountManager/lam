@@ -1,0 +1,58 @@
+<?php
+
+namespace Illuminate\Support;
+
+use Illuminate\Support\Contracts\NodePackageManager as NodePackageManagerContract;
+
+class NodePackageManager
+{
+    /**
+     * Create a new NodePackageManager manager instance.
+     */
+    public function __construct(protected ?NodePackageManagerContract $packageManager = null)
+    {
+        //
+    }
+
+    /**
+     * Get the command to execute a package using the detected package manager.
+     */
+    public function getExecCommand(string $command): string
+    {
+        return $this->packageManager()->getExecCommand($command);
+    }
+
+    /**
+     * Get the command to run a script using the detected package manager.
+     */
+    public function getRunCommand(string $command): string
+    {
+        return $this->packageManager()->getRunCommand($command);
+    }
+
+    /**
+     * Get the Node package manager in use.
+     */
+    public function packageManager(): NodePackageManagerContract
+    {
+        return $this->packageManager ??= $this->detect();
+    }
+
+    /**
+     * Detect the current package manager.
+     */
+    protected function detect(): NodePackageManagerContract
+    {
+        foreach ([
+            NodePackageManagers\Bun::class,
+            NodePackageManagers\Pnpm::class,
+            NodePackageManagers\Yarn::class,
+        ] as $packageManager) {
+            if ($packageManager::matches()) {
+                return new $packageManager;
+            }
+        }
+
+        return new NodePackageManagers\Npm;
+    }
+}

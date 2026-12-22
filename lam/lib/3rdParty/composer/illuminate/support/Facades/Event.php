@@ -5,6 +5,8 @@ namespace Illuminate\Support\Facades;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Testing\Fakes\EventFake;
 
+use function in_array;
+
 /**
  * @method static void listen(\Illuminate\Events\QueuedClosure|callable|array|string $events, \Illuminate\Events\QueuedClosure|callable|array|string|null $listener = null)
  * @method static bool hasListeners(string $eventName)
@@ -27,14 +29,16 @@ use Illuminate\Support\Testing\Fakes\EventFake;
  * @method static void mixin(object $mixin, bool $replace = true)
  * @method static bool hasMacro(string $name)
  * @method static void flushMacros()
+ * @method static string|null resolveConnectionFromQueueRoute(object $queueable)
+ * @method static string|null resolveQueueFromQueueRoute(object $queueable)
  * @method static \Illuminate\Support\Testing\Fakes\EventFake except(array|string $eventsToDispatch)
  * @method static void assertListening(string $expectedEvent, string|array $expectedListener)
- * @method static void assertDispatched(string|\Closure $event, callable|int|null $callback = null)
+ * @method static void assertDispatched(string|\Closure $event, callable|array|int|null $callback = null)
  * @method static void assertDispatchedOnce(string $event)
  * @method static void assertDispatchedTimes(string $event, int $times = 1)
- * @method static void assertNotDispatched(string|\Closure $event, callable|null $callback = null)
+ * @method static void assertNotDispatched(string|\Closure $event, callable|array|null $callback = null)
  * @method static void assertNothingDispatched()
- * @method static \Illuminate\Support\Collection dispatched(string $event, callable|null $callback = null)
+ * @method static \Illuminate\Support\Collection dispatched(string $event, callable|array|null $callback = null)
  * @method static bool hasDispatched(string $event)
  * @method static array dispatchedEvents()
  *
@@ -55,7 +59,7 @@ class Event extends Facade
             ? static::getFacadeRoot()->dispatcher
             : static::getFacadeRoot();
 
-        return tap(new EventFake($actualDispatcher, $eventsToFake), function ($fake) {
+        return tap(new EventFake($actualDispatcher, $eventsToFake), function ($fake): void {
             static::swap($fake);
 
             Model::setEventDispatcher($fake);
@@ -72,7 +76,7 @@ class Event extends Facade
     public static function fakeExcept($eventsToAllow)
     {
         return static::fake([
-            function ($eventName) use ($eventsToAllow) {
+            function ($eventName) use ($eventsToAllow): bool {
                 return ! in_array($eventName, (array) $eventsToAllow);
             },
         ]);
@@ -81,8 +85,6 @@ class Event extends Facade
     /**
      * Replace the bound instance with a fake during the given callable's execution.
      *
-     * @param  callable  $callable
-     * @param  array  $eventsToFake
      * @return mixed
      */
     public static function fakeFor(callable $callable, array $eventsToFake = [])
@@ -104,8 +106,6 @@ class Event extends Facade
     /**
      * Replace the bound instance with a fake during the given callable's execution.
      *
-     * @param  callable  $callable
-     * @param  array  $eventsToAllow
      * @return mixed
      */
     public static function fakeExceptFor(callable $callable, array $eventsToAllow = [])

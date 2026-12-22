@@ -9,6 +9,12 @@ use Illuminate\Filesystem\Filesystem;
 use PhpOption\Option;
 use RuntimeException;
 
+use function array_slice;
+use function count;
+use function in_array;
+use function is_null;
+use function is_string;
+
 class Env
 {
     /**
@@ -120,10 +126,7 @@ class Env
     /**
      * Write an array of key-value pairs to the environment file.
      *
-     * @param  array  $variables
-     * @param  string  $pathToFile
-     * @param  bool  $overwrite
-     * @return void
+     * @param  array<string, mixed>  $variables
      *
      * @throws \RuntimeException
      * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
@@ -148,12 +151,6 @@ class Env
     /**
      * Write a single key-value pair to the environment file.
      *
-     * @param  string  $key
-     * @param  mixed  $value
-     * @param  string  $pathToFile
-     * @param  bool  $overwrite
-     * @return void
-     *
      * @throws \RuntimeException
      * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
@@ -176,11 +173,8 @@ class Env
     /**
      * Add a variable to the environment file contents.
      *
-     * @param  string  $key
-     * @param  mixed  $value
-     * @param  array  $envLines
-     * @param  bool  $overwrite
-     * @return array
+     * @param  array<int, string>  $envLines
+     * @return array<int, string>
      */
     protected static function addVariableToEnvContents(string $key, mixed $value, array $envLines, bool $overwrite): array
     {
@@ -279,7 +273,6 @@ class Env
     /**
      * Wrap a string in quotes, choosing double or single quotes.
      *
-     * @param  string  $input
      * @return string
      */
     protected static function prepareQuotedValue(string $input)
@@ -292,8 +285,7 @@ class Env
     /**
      * Escape a string using addslashes, excluding the specified characters from being escaped.
      *
-     * @param  string  $value
-     * @param  array  $except
+     * @param  array<string>  $except
      * @return string
      */
     protected static function addSlashesExceptFor(string $value, array $except = [])
