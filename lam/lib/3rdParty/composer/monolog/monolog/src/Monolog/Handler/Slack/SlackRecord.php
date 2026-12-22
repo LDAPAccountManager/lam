@@ -56,7 +56,7 @@ class SlackRecord
     private bool $useAttachment;
 
     /**
-     * Whether the the context/extra messages added to Slack as attachments are in a short style
+     * Whether the context/extra messages added to Slack as attachments are in a short style
      */
     private bool $useShortAttachment;
 
@@ -365,7 +365,7 @@ class SlackRecord
             $node = &$recordData;
             $lastKey = end($keys);
             foreach ($keys as $key) {
-                if (!isset($node[$key])) {
+                if (!\is_array($node) || !isset($node[$key])) {
                     break;
                 }
                 if ($lastKey === $key) {

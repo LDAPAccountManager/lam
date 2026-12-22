@@ -36,8 +36,9 @@ final class DistributedParser extends AbstractClaims implements DistributedParse
         ?AlgorithmManager $algorithmManager = null,
         ?JWSVerifier $JWSVerifier = null,
         ?JWSSerializer $serializer = null,
+        bool $allowUnsecuredClaimSources = false,
     ) {
-        parent::__construct($issuerBuilder, $algorithmManager, $JWSVerifier, $serializer);
+        parent::__construct($issuerBuilder, $algorithmManager, $JWSVerifier, $serializer, $allowUnsecuredClaimSources);
 
         $this->client = $client ?? Psr18ClientDiscovery::find();
         $this->requestFactory = $requestFactory ?? Psr17FactoryDiscovery::findRequestFactory();

@@ -34,6 +34,8 @@ class NormalizerFormatter implements FormatterInterface
 
     protected string $basePath = '';
 
+    protected bool $useRfc5424Level = false;
+
     /**
      * @param string|null $dateFormat The format of the timestamp: one supported by DateTime::format
      */
@@ -158,6 +160,23 @@ class NormalizerFormatter implements FormatterInterface
     }
 
     /**
+     * Write the RFC 5424 severity (0-7) in the record's `level` field
+     * instead of the internal Monolog value (100-600).
+     *
+     * Off by default. Internal Level values and handler filtering are unchanged.
+     * Subclasses that do not output the `level` field (e.g. HtmlFormatter) ignore it.
+     * SyslogFormatter and GelfMessageFormatter already emit RFC 5424 severities.
+     *
+     * @return $this
+     */
+    public function useRfc5424Level(bool $use = true): self
+    {
+        $this->useRfc5424Level = $use;
+
+        return $this;
+    }
+
+    /**
      * Setting a base path will hide the base path from exception and stack trace file names to shorten them
      * @return $this
      */
@@ -184,6 +203,10 @@ class NormalizerFormatter implements FormatterInterface
     {
         /** @var array<mixed[]|scalar|null> $normalized */
         $normalized = $this->normalize($record->toArray());
+
+        if ($this->useRfc5424Level) {
+            $normalized['level'] = $record->level->toRFC5424Level();
+        }
 
         return $normalized;
     }
@@ -238,9 +261,11 @@ class NormalizerFormatter implements FormatterInterface
             if ($data instanceof \JsonSerializable) {
                 /** @var null|scalar|array<mixed[]|scalar|null> $value */
                 $value = $data->jsonSerialize();
+            } elseif ($data instanceof \UnitEnum && !$data instanceof \BackedEnum) {
+                // json_encode() fails on enums without a backing value, use the case name like PsrLogMessageProcessor
+                $value = $data->name;
             } elseif (\get_class($data) === '__PHP_Incomplete_Class') {
-                $accessor = new \ArrayObject($data);
-                $value = (string) $accessor['__PHP_Incomplete_Class_Name'];
+                $value = (string) get_object_vars($data)['__PHP_Incomplete_Class_Name'];
             } elseif (method_exists($data, '__toString')) {
                 try {
                     /** @var string $value */
