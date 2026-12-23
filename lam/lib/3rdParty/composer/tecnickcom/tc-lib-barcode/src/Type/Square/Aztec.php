@@ -42,7 +42,7 @@ class Aztec extends \Com\Tecnick\Barcode\Type\Square
      *
      * @var string
      */
-    protected const FORMAT = 'AZTEC';
+    protected const string FORMAT = 'AZTEC';
 
     /**
      * Error correction code percentage of error check words.
@@ -83,6 +83,7 @@ class Aztec extends \Com\Tecnick\Barcode\Type\Square
      * @SuppressWarnings("PHPMD.CyclomaticComplexity")
      * @SuppressWarnings("PHPMD.NPathComplexity")
      */
+    #[\Override]
     protected function setParameters(): void
     {
         parent::setParameters();
@@ -135,6 +136,7 @@ class Aztec extends \Com\Tecnick\Barcode\Type\Square
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $code = $this->getEncodedPayload();

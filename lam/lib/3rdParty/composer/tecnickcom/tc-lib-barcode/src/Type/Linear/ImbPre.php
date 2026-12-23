@@ -42,13 +42,14 @@ class ImbPre extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'IMBPRE';
+    protected const string FORMAT = 'IMBPRE';
 
     /**
      * Set the bars array.
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $code = \strtolower($this->code);

@@ -45,7 +45,7 @@ class Encoding
      *
      * @var array<string, true>
      */
-    protected const DEPRECATED_ALIAS_LOOKUP = [
+    protected const array DEPRECATED_ALIAS_LOOKUP = [
         'BASE64' => true,
         'HTML-ENTITIES' => true,
         'Quoted-Printable' => true,

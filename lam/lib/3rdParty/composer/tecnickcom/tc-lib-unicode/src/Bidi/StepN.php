@@ -45,7 +45,7 @@ class StepN extends \Com\Tecnick\Unicode\Bidi\StepBase
     /**
      * Maximum number of entries of the BD16 bracket stack
      */
-    public const MAX_PAIRING_DEPTH = 63;
+    public const int MAX_PAIRING_DEPTH = 63;
 
     /**
      * Stack used to store bracket positions
@@ -68,7 +68,7 @@ class StepN extends \Com\Tecnick\Unicode\Bidi\StepBase
      *
      * @var array<string, string>
      */
-    protected const ISOLATE_FORMATTING = [
+    protected const array ISOLATE_FORMATTING = [
         'FSI' => 'FSI',
         'LRI' => 'LRI',
         'RLI' => 'RLI',
@@ -120,6 +120,7 @@ class StepN extends \Com\Tecnick\Unicode\Bidi\StepBase
      * X6. The current bidirectional character type may also have changed under a previous iteration of the for loop in
      * N0 in the case of nested bracket pairs.
      */
+    #[\Override]
     protected function process(): void
     {
         $this->processStep($this->getBracketPairs(...));

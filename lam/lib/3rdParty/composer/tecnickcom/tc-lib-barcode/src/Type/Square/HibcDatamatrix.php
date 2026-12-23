@@ -50,13 +50,14 @@ class HibcDatamatrix extends \Com\Tecnick\Barcode\Type\Square\Datamatrix
      *
      * @var string
      */
-    protected const FORMAT = 'HIBCDM';
+    protected const string FORMAT = 'HIBCDM';
 
     /**
      * Get the bars array
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->extcode = $this->getHibcExtendedCode($this->code);

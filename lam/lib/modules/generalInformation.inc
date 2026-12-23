@@ -37,11 +37,11 @@ use LAM\TYPES\TypeManager;
 class generalInformation extends baseModule {
 
 	/** display groups with DN */
-	private const DISPLAY_DN = 'dn';
+	private const string DISPLAY_DN = 'dn';
 	/** display groups with cn */
-	private const DISPLAY_CN = 'cn';
+	private const string DISPLAY_CN = 'cn';
 	/** display groups with cn+dn */
-	private const DISPLAY_CN_DN = 'cn_dn';
+	private const string DISPLAY_CN_DN = 'cn_dn';
 
 	/**
 	 * {@inheritDoc}

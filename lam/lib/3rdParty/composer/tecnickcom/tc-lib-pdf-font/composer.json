@@ -27,14 +27,14 @@
     }
   ],
   "require": {
-    "php": "^8.2",
+    "php": "^8.3",
     "ext-hash": "*",
     "ext-json": "*",
     "ext-pcre": "*",
     "ext-zlib": "*",
-    "tecnickcom/tc-lib-file": "~3.9.18",
-    "tecnickcom/tc-lib-unicode-data": "~3.1.10",
-    "tecnickcom/tc-lib-pdf-encrypt": "~2.12.9"
+    "tecnickcom/tc-lib-file": "~3.10.0",
+    "tecnickcom/tc-lib-unicode-data": "~3.2.0",
+    "tecnickcom/tc-lib-pdf-encrypt": "~2.13.0"
   },
   "suggest": {
     "ext-iconv": "Decodes legacy Macintosh (MacRoman) TrueType name strings",
@@ -43,9 +43,9 @@
   "minimum-stability": "stable",
   "prefer-stable": true,
   "require-dev": {
-    "carthage-software/mago": "1.67.0",
+    "carthage-software/mago": "1.68.0",
     "pdepend/pdepend": "~3.1.0",
-    "phpunit/phpunit": "~11.5.58 || ~12.5.50 || ~13.5.4"
+    "phpunit/phpunit": "~12.5.50 || ~13.5.4"
   },
   "autoload": {
     "psr-4": {

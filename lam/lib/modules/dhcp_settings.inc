@@ -70,17 +70,17 @@ if (!function_exists('check_ip')) {
  */
 class dhcp_settings extends baseModule {
 
-	private const UNKNOWN_CLIENTS = 'unknown-clients';
-	private const DEFAULT_LEASE_TIME = 'default-lease-time';
-	private const MAX_LEASE_TIME = 'max-lease-time';
-	private const AUTHORITATIVE = 'authoritative';
-	private const DOMAIN_SEARCH = 'domain-search';
-	private const DOMAIN_NAME = 'domain-name';
-	private const DOMAIN_NAME_SERVERS = 'domain-name-servers';
-	private const ROUTERS = 'routers';
-	private const NETBIOS_NAME_SERVERS = 'netbios-name-servers';
-	private const NETBIOS_NODE_TYPE = 'netbios-node-type';
-	private const SUBNET_MASK = 'subnet-mask';
+	private const string UNKNOWN_CLIENTS = 'unknown-clients';
+	private const string DEFAULT_LEASE_TIME = 'default-lease-time';
+	private const string MAX_LEASE_TIME = 'max-lease-time';
+	private const string AUTHORITATIVE = 'authoritative';
+	private const string DOMAIN_SEARCH = 'domain-search';
+	private const string DOMAIN_NAME = 'domain-name';
+	private const string DOMAIN_NAME_SERVERS = 'domain-name-servers';
+	private const string ROUTERS = 'routers';
+	private const string NETBIOS_NAME_SERVERS = 'netbios-name-servers';
+	private const string NETBIOS_NODE_TYPE = 'netbios-node-type';
+	private const string SUBNET_MASK = 'subnet-mask';
 
 	/** @var array<string|int, string> $all_netbios_node_types all netbios node types */
 	private array $all_netbios_node_types;

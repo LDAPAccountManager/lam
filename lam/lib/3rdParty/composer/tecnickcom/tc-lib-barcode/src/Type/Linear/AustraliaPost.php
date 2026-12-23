@@ -45,56 +45,56 @@ class AustraliaPost extends \Com\Tecnick\Barcode\Type\Linear\FourState
      *
      * @var string
      */
-    protected const FULL = '0';
+    protected const string FULL = '0';
 
     /**
      * Bar identifier of the ascender
      *
      * @var string
      */
-    protected const ASCENDER = '1';
+    protected const string ASCENDER = '1';
 
     /**
      * Bar identifier of the descender
      *
      * @var string
      */
-    protected const DESCENDER = '2';
+    protected const string DESCENDER = '2';
 
     /**
      * Barcode format
      *
      * @var string
      */
-    protected const FORMAT = 'AUSPOST';
+    protected const string FORMAT = 'AUSPOST';
 
     /**
      * Start bars
      *
      * @var string
      */
-    protected const START = '13';
+    protected const string START = '13';
 
     /**
      * Stop bars
      *
      * @var string
      */
-    protected const STOP = '13';
+    protected const string STOP = '13';
 
     /**
      * Filler bar, a tracker
      *
      * @var string
      */
-    protected const FILLER = '3';
+    protected const string FILLER = '3';
 
     /**
      * Number of bars of the Customer Information field, by Format Control Code
      *
      * @var array<int|string, int>
      */
-    protected const FORMAT_CONTROL_CODE = [
+    protected const array FORMAT_CONTROL_CODE = [
         '00' => 1,
         '11' => 1,
         '59' => 16,
@@ -104,29 +104,29 @@ class AustraliaPost extends \Com\Tecnick\Barcode\Type\Linear\FourState
     /**
      * Number of digits of the sorting code, the Delivery Point Identifier
      */
-    protected const SORTING_CODE_LENGTH = 8;
+    protected const int SORTING_CODE_LENGTH = 8;
 
     /**
      * Number of Reed Solomon check symbols
      */
-    protected const CHECK_SYMBOLS = 4;
+    protected const int CHECK_SYMBOLS = 4;
 
     /**
      * Number of bars of a Reed Solomon symbol
      */
-    protected const SYMBOL_BARS = 3;
+    protected const int SYMBOL_BARS = 3;
 
     /**
      * Word size in bits of the Reed Solomon code over GF(64)
      */
-    protected const WORD_SIZE = 6;
+    protected const int WORD_SIZE = 6;
 
     /**
      * N Encoding Table, two bars per digit
      *
      * @var array<int|string, string>
      */
-    protected const N_TABLE = [
+    protected const array N_TABLE = [
         '0' => '00',
         '1' => '01',
         '2' => '02',
@@ -144,7 +144,7 @@ class AustraliaPost extends \Com\Tecnick\Barcode\Type\Linear\FourState
      *
      * @var array<int|string, string>
      */
-    protected const C_TABLE = [
+    protected const array C_TABLE = [
         'A' => '000',
         'B' => '001',
         'C' => '002',
@@ -219,6 +219,7 @@ class AustraliaPost extends \Com\Tecnick\Barcode\Type\Linear\FourState
     /**
      * Set the encoding table of the Customer Information field
      */
+    #[\Override]
     protected function setParameters(): void
     {
         $table = \strtoupper((string) ($this->params[0] ?? 'C'));
@@ -345,6 +346,7 @@ class AustraliaPost extends \Com\Tecnick\Barcode\Type\Linear\FourState
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->setStateBars($this->getBarValues());

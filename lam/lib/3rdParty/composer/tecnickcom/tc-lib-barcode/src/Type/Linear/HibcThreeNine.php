@@ -50,13 +50,14 @@ class HibcThreeNine extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNine
      *
      * @var string
      */
-    protected const FORMAT = 'HIBC39';
+    protected const string FORMAT = 'HIBC39';
 
     /**
      * Format code
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function formatCode(): void
     {
         $this->extcode = $this->getHibcExtendedCode($this->code);

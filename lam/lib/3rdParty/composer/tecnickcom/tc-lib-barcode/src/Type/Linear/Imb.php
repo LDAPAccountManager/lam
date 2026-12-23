@@ -51,14 +51,14 @@ class Imb extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'IMB';
+    protected const string FORMAT = 'IMB';
 
     /**
      * ASC characters
      *
      * @var array<int>
      */
-    protected const ASC_CHR = [
+    protected const array ASC_CHR = [
         4,
         0,
         2,
@@ -131,7 +131,7 @@ class Imb extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var array<int>
      */
-    protected const DSC_CHR = [
+    protected const array DSC_CHR = [
         7,
         1,
         9,
@@ -204,7 +204,7 @@ class Imb extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var array<int>
      */
-    protected const ASC_POS = [
+    protected const array ASC_POS = [
         3,
         0,
         8,
@@ -277,7 +277,7 @@ class Imb extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var array<int>
      */
-    protected const DSC_POS = [
+    protected const array DSC_POS = [
         2,
         10,
         12,
@@ -629,6 +629,7 @@ class Imb extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $chars = $this->getCharsArray();

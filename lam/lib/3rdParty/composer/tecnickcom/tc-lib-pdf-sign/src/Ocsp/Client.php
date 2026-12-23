@@ -53,17 +53,17 @@ final class Client
     /**
      * id-pkix-ocsp-basic, the only response type this codec accepts.
      */
-    private const OID_BASIC_RESPONSE = '1.3.6.1.5.5.7.48.1.1';
+    private const string OID_BASIC_RESPONSE = '1.3.6.1.5.5.7.48.1.1';
 
     /**
      * id-sha1, the CertID digest RFC 6960 responders are required to support.
      */
-    private const OID_SHA1 = '1.3.14.3.2.26';
+    private const string OID_SHA1 = '1.3.14.3.2.26';
 
     /**
      * id-kp-OCSPSigning, the purpose a delegated responder certificate must carry.
      */
-    private const OID_OCSP_SIGNING = '1.3.6.1.5.5.7.3.9';
+    private const string OID_OCSP_SIGNING = '1.3.6.1.5.5.7.3.9';
 
     /**
      * Extension types this codec understands well enough to accept when critical.
@@ -75,7 +75,7 @@ final class Client
      *
      * @var list<string>
      */
-    private const KNOWN_EXTENSIONS = [
+    private const array KNOWN_EXTENSIONS = [
         '1.3.6.1.5.5.7.48.1.2', // id-pkix-ocsp-nonce, { id-pkix-ocsp 2 }
         '1.3.6.1.5.5.7.48.1.6', // id-pkix-ocsp-archive-cutoff, { id-pkix-ocsp 6 }
     ];
@@ -85,7 +85,7 @@ final class Client
      *
      * @var array<int, string>
      */
-    private const RESPONSE_STATUS = [
+    private const array RESPONSE_STATUS = [
         1 => 'malformedRequest',
         2 => 'internalError',
         3 => 'tryLater',
@@ -97,12 +97,12 @@ final class Client
      * Default clock skew tolerated when checking the response validity interval,
      * in seconds. Timestamp\Client and Ltv\Crl read the same value.
      */
-    public const CLOCK_SKEW = 300;
+    public const int CLOCK_SKEW = 300;
 
     /**
      * Default age limit applied to thisUpdate, in seconds.
      */
-    public const DEFAULT_MAX_AGE = 604_800;
+    public const int DEFAULT_MAX_AGE = 604_800;
 
     /**
      * Most certificates accepted in the certs [0] bag of a response.
@@ -110,7 +110,7 @@ final class Client
      * Read from Cms\Certificate, as Signer::MAX_PATH_CERTIFICATES is, so every
      * unauthenticated certificate bag is held to the same bound.
      */
-    public const MAX_RESPONDER_CERTIFICATES = Certificate::MAX_EMBEDDED_CERTIFICATES;
+    public const int MAX_RESPONDER_CERTIFICATES = Certificate::MAX_EMBEDDED_CERTIFICATES;
 
     private Asn1 $asn1;
 

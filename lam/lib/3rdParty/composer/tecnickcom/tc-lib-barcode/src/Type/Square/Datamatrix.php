@@ -43,14 +43,14 @@ class Datamatrix extends \Com\Tecnick\Barcode\Type\Square
      *
      * @var string
      */
-    protected const FORMAT = 'DATAMATRIX';
+    protected const string FORMAT = 'DATAMATRIX';
 
     /**
      * Number of data codewords of the largest symbol of the shape.
      *
      * @var int
      */
-    protected const MAXCDW = 1558;
+    protected const int MAXCDW = 1558;
 
     /**
      * Array of codewords.
@@ -98,6 +98,7 @@ class Datamatrix extends \Com\Tecnick\Barcode\Type\Square
      *     2: MODE: N=default, GS1 = the FNC1 codeword is added in the first position of Data Matrix ECC 200 version.
      *     3: ENCODING: ASCII (default), C40, TXT, X12, EDIFACT, BASE256.
      */
+    #[\Override]
     protected function setParameters(): void
     {
         parent::setParameters();
@@ -389,6 +390,7 @@ class Datamatrix extends \Com\Tecnick\Barcode\Type\Square
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->dmx = new Encode($this->shape, $this->gsonemode, $this->size);

@@ -39,14 +39,14 @@ class Type
     /**
      * Version of the Unicode Character Database the tables are derived from.
      */
-    public const UNICODE_VERSION = '17.0.0';
+    public const string UNICODE_VERSION = '17.0.0';
 
     /**
      * Array of Strong bidirectional character types.
      *
      * @var array<string, string>
      */
-    public const STRONG = [
+    public const array STRONG = [
         'L' => 'L', // Left-to-Right
         'R' => 'R', // Right-to-Left
         'AL' => 'AL', // Right-to-Left Arabic
@@ -57,7 +57,7 @@ class Type
      *
      * @var array<string, string>
      */
-    public const WEAK = [
+    public const array WEAK = [
         'EN' => 'EN', // European Number
         'ES' => 'ES', // European Number Separator
         'ET' => 'ET', // European Number Terminator
@@ -72,7 +72,7 @@ class Type
      *
      * @var array<string, string>
      */
-    public const NEUTRAL = [
+    public const array NEUTRAL = [
         'B' => 'B', // Paragraph Separator
         'S' => 'S', // Segment Separator
         'WS' => 'WS', // Whitespace
@@ -84,7 +84,7 @@ class Type
      *
      * @var array<string, int>
      */
-    public const EXPLICIT_FORMATTING = [
+    public const array EXPLICIT_FORMATTING = [
         'LRE' => 0x202A, // Left-to-Right Embedding
         'LRO' => 0x202D, // Left-to-Right Override
         'RLE' => 0x202B, // Right-to-Left Embedding
@@ -102,7 +102,7 @@ class Type
      *
      * @var array<int, string>
      */
-    public const UNI = [
+    public const array UNI = [
         0x0000 => 'BN',
         0x0001 => 'BN',
         0x0002 => 'BN',
@@ -16488,7 +16488,7 @@ class Type
      *
      * @var array<int, array{int, int, string}>
      */
-    public const DEFAULT_RANGES = [
+    public const array DEFAULT_RANGES = [
         [0x0590,   0x05FF,   'R'],
         [0x0600,   0x07BF,   'AL'],
         [0x07C0,   0x085F,   'R'],

@@ -153,10 +153,13 @@ Width, height, padding, foreground and background color are set per barcode.
 
 ## Requirements
 
-- PHP 8.2 or later
+- PHP 8.3 or later
 - Extensions: `ctype`, `pcre`
 - Optional extensions: `gd` (required by `getGd()`, and by `getPngData()` and `getPng()` when `imagick` is not used), `imagick` (alternative PNG renderer), `bcmath` (speeds up the arbitrary precision arithmetic used by the IMB and PDF417 types, a pure-PHP implementation is used when it is missing)
 - Composer
+
+Support for a PHP version is dropped when it reaches its End of Life (EOL), the date its official security support ends.
+See [PHP Supported Versions](https://www.php.net/supported-versions.php).
 
 ---
 

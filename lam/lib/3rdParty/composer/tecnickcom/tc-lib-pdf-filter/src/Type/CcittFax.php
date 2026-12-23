@@ -143,6 +143,7 @@ class CcittFax implements \Com\Tecnick\Pdf\Filter\Type\Template
      *
      * @throws PPException if Imagick is not available or decoding fails.
      */
+    #[\Override]
     public function decode(string $data, array $params = []): string
     {
         if ($data === '') {

@@ -42,7 +42,7 @@ class PdfFourOneSevenCompact extends \Com\Tecnick\Barcode\Type\Square\PdfFourOne
      *
      * @var string
      */
-    protected const FORMAT = 'PDF417C';
+    protected const string FORMAT = 'PDF417C';
 
     /**
      * Truncated symbol: the right row indicator and the stop pattern are

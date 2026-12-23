@@ -52,25 +52,25 @@ include_once __DIR__ . "/pdf.inc";
 class lamList {
 
 	/** ID for config option to show account status */
-	private const ACCOUNT_STATUS_OPTION_NAME = "LU_AS";
+	private const string ACCOUNT_STATUS_OPTION_NAME = "LU_AS";
 
 	/** virtual attribute name for account status column */
-	private const ATTR_ACCOUNT_STATUS = 'lam_virtual_account_status';
+	private const string ATTR_ACCOUNT_STATUS = 'lam_virtual_account_status';
 
 	/** filter value for expired accounts */
-	private const FILTER_EXPIRED = 1;
+	private const int FILTER_EXPIRED = 1;
 	/** filter value for locked accounts */
-	private const FILTER_LOCKED = 2;
+	private const int FILTER_LOCKED = 2;
 	/** filter value for partially locked accounts */
-	private const FILTER_SEMILOCKED = 3;
+	private const int FILTER_SEMILOCKED = 3;
 	/** filter value for unlocked accounts */
-	private const FILTER_UNLOCKED = 4;
+	private const int FILTER_UNLOCKED = 4;
 
 	/** ID for list size config option */
-	private const LIST_SIZE_OPTION_NAME = "L_SIZE";
+	private const string LIST_SIZE_OPTION_NAME = "L_SIZE";
 
 	/** prefix for virtual (non-LDAP) attributes */
-	private const VIRTUAL_ATTRIBUTE_PREFIX = 'lam_virtual_';
+	private const string VIRTUAL_ATTRIBUTE_PREFIX = 'lam_virtual_';
 
 	/** Controls if the account status is shown */
 	protected bool $showAccountStatus = false;

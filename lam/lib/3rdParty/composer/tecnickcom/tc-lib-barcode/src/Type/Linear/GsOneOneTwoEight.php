@@ -50,19 +50,19 @@ class GsOneOneTwoEight extends \Com\Tecnick\Barcode\Type\Linear\CodeOneTwoEight
      *
      * @var string
      */
-    protected const FORMAT = 'GS1128';
+    protected const string FORMAT = 'GS1128';
 
     /**
      * Function 1 Symbol Character, as accepted by the CODE 128 encoder
      *
      * @var string
      */
-    protected const FNC1 = "\xF1";
+    protected const string FNC1 = "\xF1";
 
     /**
      * Maximum number of data characters of a single symbol
      */
-    protected const MAX_DATA_CHARS = 48;
+    protected const int MAX_DATA_CHARS = 48;
 
     /**
      * Character sequence handed to the CODE 128 encoder
@@ -78,6 +78,7 @@ class GsOneOneTwoEight extends \Com\Tecnick\Barcode\Type\Linear\CodeOneTwoEight
         return $this->code;
     }
 
+    #[\Override]
     protected function getEncodedPayload(): string
     {
         return $this->payload;
@@ -125,6 +126,7 @@ class GsOneOneTwoEight extends \Com\Tecnick\Barcode\Type\Linear\CodeOneTwoEight
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->formatCode();

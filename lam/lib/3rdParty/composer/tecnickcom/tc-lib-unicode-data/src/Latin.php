@@ -36,7 +36,7 @@ class Latin
      *
      * @var array<int, int>
      */
-    public const SUBSTITUTE = [
+    public const array SUBSTITUTE = [
         8364 => 128, // Euro1
         338 => 140, // OE
         352 => 138, // Scaron

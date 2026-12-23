@@ -44,45 +44,45 @@ class windowsUser extends baseModule implements passwordService, AccountStatusPr
 	/**
 	 * ID for locked password status.
 	 */
-	private const STATUS_PASSWORD_LOCKED = "WINDOWS_PASSWORD_LOCKED";
+	private const string STATUS_PASSWORD_LOCKED = "WINDOWS_PASSWORD_LOCKED";
 
 	/**
 	 * ID for locked account status.
 	 */
-	private const STATUS_ACCOUNT_LOCKED = "WINDOWS_ACCOUNT_LOCKED";
+	private const string STATUS_ACCOUNT_LOCKED = "WINDOWS_ACCOUNT_LOCKED";
 
 	/**
 	 * ID for expired account status.
 	 */
-	private const STATUS_ACCOUNT_EXPIRED = "WINDOWS_ACCOUNT_EXPIRED";
+	private const string STATUS_ACCOUNT_EXPIRED = "WINDOWS_ACCOUNT_EXPIRED";
 
 	/**
 	 * These attributes will be ignored by default if a new account is copied from an existing one.
 	 */
-	private const ATTRIBUTES_TO_IGNORE_ON_COPY = ['userPrincipalName', 'sAMAccountName', 'displayName',
+	private const array ATTRIBUTES_TO_IGNORE_ON_COPY = ['userPrincipalName', 'sAMAccountName', 'displayName',
 		'profilePath', 'scriptPath', 'pwdLastSet', 'otherMailbox', 'homeDirectory', 'msSFU30Name',
 		'pwdLastSet', 'lastLogonTimestamp', 'accountexpires', 'lockouttime', 'personaltitle', 'roomnumber',
 		'jpegPhoto', 'thumbnailphoto'];
 
 	/** HEX to binary conversion table */
-	private const HEX2BIT_STRING = ['0' => '0000', '1' => '0001', '2' => '0010', '3' => '0011', '4' => '0100',
+	private const array HEX2BIT_STRING = ['0' => '0000', '1' => '0001', '2' => '0010', '3' => '0011', '4' => '0100',
 		'5' => '0101', '6' => '0110', '7' => '0111', '8' => '1000', '9' => '1001', 'a' => '1010',
 		'b' => '1011', 'c' => '1100', 'd' => '1101', 'e' => '1110', 'f' => '1111'];
 
 	/** initial account flags */
-	private const DEFAULT_ACCOUNT_CONTROL = 0x00000200;
+	private const int DEFAULT_ACCOUNT_CONTROL = 0x00000200;
 	/** password never expires */
-	private const AC_PWD_NEVER_EXPIRES = 0x00010000;
+	private const int AC_PWD_NEVER_EXPIRES = 0x00010000;
 	/** login requires smartcard */
-	private const AC_SMARTCARD_REQUIRED = 0x00040000;
+	private const int AC_SMARTCARD_REQUIRED = 0x00040000;
 	/** account is disabled */
-	private const AC_ACCOUNT_DISABLED = 0x00000002;
+	private const int AC_ACCOUNT_DISABLED = 0x00000002;
 
 	/** display groups as dn */
-	private const DISPLAY_GROUPS_DN = 'DN';
+	private const string DISPLAY_GROUPS_DN = 'DN';
 	/** display groups as cn */
-	private const DISPLAY_GROUPS_CN = 'CN';
-	public const ACCOUNT_DOES_NOT_EXPIRE = '9223372036854775807';
+	private const string DISPLAY_GROUPS_CN = 'CN';
+	public const string ACCOUNT_DOES_NOT_EXPIRE = '9223372036854775807';
 
 	/** @var string[] $groupList current group list */
 	private array $groupList = [];
@@ -5080,11 +5080,11 @@ if (interface_exists('\LAM\JOB\Job', false)) {
 	 */
 	class WindowsManagedGroupsNotifyJob extends PasswordExpirationJob {
 
-		private const MANAGED_GROUPS = 'LAM_MANAGED_GROUPS';
-		private const PERIOD_MONTHLY = 'MONTHLY';
-		private const PERIOD_QUARTERLY = 'QUARTERLY';
-		private const PERIOD_HALF_YEARLY = 'HALF_YEARLY';
-		private const PERIOD_YEARLY = 'YEARLY';
+		private const string MANAGED_GROUPS = 'LAM_MANAGED_GROUPS';
+		private const string PERIOD_MONTHLY = 'MONTHLY';
+		private const string PERIOD_QUARTERLY = 'QUARTERLY';
+		private const string PERIOD_HALF_YEARLY = 'HALF_YEARLY';
+		private const string PERIOD_YEARLY = 'YEARLY';
 
 		/**
 		 * {@inheritDoc}

@@ -46,75 +46,75 @@ class CodeOneSixK extends \Com\Tecnick\Barcode\Type\Linear\CodeOneTwoEight
      *
      * @var string
      */
-    protected const FORMAT = 'C16K';
+    protected const string FORMAT = 'C16K';
 
     /**
      * Number of symbol characters of a row
      */
-    protected const ROW_CHARS = 5;
+    protected const int ROW_CHARS = 5;
 
     /**
      * Smallest and largest number of rows
      */
-    protected const MIN_ROWS = 2;
+    protected const int MIN_ROWS = 2;
 
-    protected const MAX_ROWS = 16;
+    protected const int MAX_ROWS = 16;
 
     /**
      * Number of check characters
      */
-    protected const CHECK_CHARS = 2;
+    protected const int CHECK_CHARS = 2;
 
     /**
      * Modulus of the check characters
      */
-    protected const MODULUS = 107;
+    protected const int MODULUS = 107;
 
     /**
      * Symbol character value of the pad character
      */
-    protected const PAD = 103;
+    protected const int PAD = 103;
 
     /**
      * Symbol character value of the triple shift, the only one CODE 128 does not share
      */
-    protected const TRIPLE_SHIFT = 106;
+    protected const int TRIPLE_SHIFT = 106;
 
     /**
      * Bar and space pattern of the triple shift
      *
      * @var string
      */
-    protected const TRIPLE_SHIFT_PATTERN = '211133';
+    protected const string TRIPLE_SHIFT_PATTERN = '211133';
 
     /**
      * Start patterns, bar space bar space
      *
      * @var array<int, string>
      */
-    protected const START_PATTERN = ['3211', '2221', '2122', '1411', '1132', '1231', '1114', '3112'];
+    protected const array START_PATTERN = ['3211', '2221', '2122', '1411', '1132', '1231', '1114', '3112'];
 
     /**
      * Width in modules of the guard bar that follows the start pattern
      */
-    protected const GUARD = 1;
+    protected const int GUARD = 1;
 
     /**
      * Height in modules of a row
      */
-    protected const ROW_HEIGHT = 8;
+    protected const int ROW_HEIGHT = 8;
 
     /**
      * Height in modules of a separator bar
      */
-    protected const SEPARATOR = 1;
+    protected const int SEPARATOR = 1;
 
     /**
      * Starting mode of each CODE 128 start character value
      *
      * @var array<int, int>
      */
-    protected const STARTING_MODE = [
+    protected const array STARTING_MODE = [
         103 => 0,
         104 => 1,
         105 => 2,
@@ -123,17 +123,17 @@ class CodeOneSixK extends \Com\Tecnick\Barcode\Type\Linear\CodeOneTwoEight
     /**
      * Number of starting modes, the radix of the starting symbol character
      */
-    protected const MODES = 7;
+    protected const int MODES = 7;
 
     /**
      * Symbol character value of the code set change to Code Set C
      */
-    protected const CODE_C = 99;
+    protected const int CODE_C = 99;
 
     /**
      * Symbol character value of FNC 1
      */
-    protected const FNC1 = 102;
+    protected const int FNC1 = 102;
 
     /**
      * Starting mode of the symbol
@@ -149,6 +149,7 @@ class CodeOneSixK extends \Com\Tecnick\Barcode\Type\Linear\CodeOneTwoEight
      *
      * @return array<int, int> Array of codepoints
      */
+    #[\Override]
     protected function finalizeCodeData(array $code_data, int $startid): array
     {
         $this->mode = $this::STARTING_MODE[$startid] ?? 0;
@@ -305,6 +306,7 @@ class CodeOneSixK extends \Com\Tecnick\Barcode\Type\Linear\CodeOneTwoEight
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $chars = $this->getSymbolChars();

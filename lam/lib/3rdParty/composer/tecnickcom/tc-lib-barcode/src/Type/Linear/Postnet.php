@@ -45,14 +45,14 @@ class Postnet extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'POSTNET';
+    protected const string FORMAT = 'POSTNET';
 
     /**
      * Map characters to barcodes
      *
      * @var array<int|string, string>
      */
-    protected const CHBAR = [
+    protected const array CHBAR = [
         '0' => '22111',
         '1' => '11122',
         '2' => '11212',
@@ -107,6 +107,7 @@ class Postnet extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->ncols = 0;

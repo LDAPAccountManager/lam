@@ -10,9 +10,9 @@ use Illuminate\Http\Client\Factory;
  * @method static \Illuminate\Http\Client\Factory globalResponseMiddleware(callable $middleware)
  * @method static \Illuminate\Http\Client\Factory globalOptions(\Closure|array $options)
  * @method static mixed withoutGlobalConfiguration(\Closure $callback)
- * @method static \GuzzleHttp\Promise\PromiseInterface response(array|string|null $body = null, int $status = 200, array $headers = [])
- * @method static \GuzzleHttp\Psr7\Response psr7Response(array|string|null $body = null, int $status = 200, array $headers = [])
- * @method static \Illuminate\Http\Client\RequestException failedRequest(array|string|null $body = null, int $status = 200, array $headers = [])
+ * @method static \GuzzleHttp\Promise\PromiseInterface response(\Psr\Http\Message\StreamInterface|array|string|resource|null $body = null, int $status = 200, array $headers = [])
+ * @method static \GuzzleHttp\Psr7\Response psr7Response(\Psr\Http\Message\StreamInterface|array|string|resource|null $body = null, int $status = 200, array $headers = [])
+ * @method static \Illuminate\Http\Client\RequestException failedRequest(\Psr\Http\Message\StreamInterface|array|string|resource|null $body = null, int $status = 200, array $headers = [])
  * @method static \Closure failedConnection(string|null $message = null)
  * @method static \Illuminate\Http\Client\ResponseSequence sequence(array $responses = [])
  * @method static bool preventingStrayRequests()
@@ -25,7 +25,7 @@ use Illuminate\Http\Client\Factory;
  * @method static void assertNothingSent()
  * @method static void assertSentCount(int $count)
  * @method static void assertSequencesAreEmpty()
- * @method static \Illuminate\Support\Collection recorded(\Closure|callable $callback = null)
+ * @method static \Illuminate\Support\Collection recorded(\Closure|callable|null $callback = null)
  * @method static \Illuminate\Http\Client\PendingRequest createPendingRequest()
  * @method static \Illuminate\Contracts\Events\Dispatcher|null getDispatcher()
  * @method static array getGlobalMiddleware()
@@ -68,7 +68,7 @@ use Illuminate\Http\Client\Factory;
  * @method static \Illuminate\Http\Client\PendingRequest withResponseMiddleware(callable $middleware)
  * @method static \Illuminate\Http\Client\PendingRequest withAttributes(array $attributes)
  * @method static \Illuminate\Http\Client\PendingRequest beforeSending(callable $callback)
- * @method static \Illuminate\Http\Client\PendingRequest afterResponse(callable|null $callback)
+ * @method static \Illuminate\Http\Client\PendingRequest afterResponse(callable $callback)
  * @method static \Illuminate\Http\Client\PendingRequest throw(callable|null $callback = null)
  * @method static \Illuminate\Http\Client\PendingRequest throwIf(callable|bool $condition)
  * @method static \Illuminate\Http\Client\PendingRequest throwUnless(callable|bool $condition)
@@ -76,11 +76,12 @@ use Illuminate\Http\Client\Factory;
  * @method static \Illuminate\Http\Client\PendingRequest dd()
  * @method static \Illuminate\Http\Client\Response|\GuzzleHttp\Promise\PromiseInterface get(string $url, array|string|null $query = null)
  * @method static \Illuminate\Http\Client\Response|\GuzzleHttp\Promise\PromiseInterface head(string $url, array|string|null $query = null)
+ * @method static \Illuminate\Http\Client\Response|\GuzzleHttp\Promise\PromiseInterface query(string $url, array|\JsonSerializable|\Illuminate\Contracts\Support\Arrayable $data = [])
  * @method static \Illuminate\Http\Client\Response|\GuzzleHttp\Promise\PromiseInterface post(string $url, array|\JsonSerializable|\Illuminate\Contracts\Support\Arrayable $data = [])
  * @method static \Illuminate\Http\Client\Response|\GuzzleHttp\Promise\PromiseInterface patch(string $url, array|\JsonSerializable|\Illuminate\Contracts\Support\Arrayable $data = [])
  * @method static \Illuminate\Http\Client\Response|\GuzzleHttp\Promise\PromiseInterface put(string $url, array|\JsonSerializable|\Illuminate\Contracts\Support\Arrayable $data = [])
  * @method static \Illuminate\Http\Client\Response|\GuzzleHttp\Promise\PromiseInterface delete(string $url, array|\JsonSerializable|\Illuminate\Contracts\Support\Arrayable $data = [])
- * @method static array pool(callable $callback, int|null $concurrency = null)
+ * @method static array pool(callable $callback, int|null $concurrency = 0)
  * @method static \Illuminate\Http\Client\Batch batch(callable $callback)
  * @method static \Illuminate\Http\Client\Response|\Illuminate\Http\Client\Promises\LazyPromise send(string $method, string $url, array $options = [])
  * @method static \GuzzleHttp\Client buildClient()
@@ -92,7 +93,7 @@ use Illuminate\Http\Client\Factory;
  * @method static \Closure buildStubHandler()
  * @method static \Psr\Http\Message\RequestInterface runBeforeSendingCallbacks(\Psr\Http\Message\RequestInterface $request, array $options)
  * @method static array mergeOptions(array ...$options)
- * @method static \Illuminate\Http\Client\PendingRequest stub(callable $callback)
+ * @method static \Illuminate\Http\Client\PendingRequest stub(callable|array|\Illuminate\Support\Collection $callback)
  * @method static bool isAllowedRequestUrl(string $url)
  * @method static \Illuminate\Http\Client\PendingRequest async(bool $async = true)
  * @method static \GuzzleHttp\Promise\PromiseInterface|null getPromise()
@@ -126,7 +127,7 @@ class Http extends Facade
      */
     public static function fake($callback = null)
     {
-        return tap(static::getFacadeRoot(), function ($fake) use ($callback) {
+        return tap(static::getFacadeRoot(), function ($fake) use ($callback): void {
             static::swap($fake->fake($callback));
         });
     }
@@ -134,12 +135,11 @@ class Http extends Facade
     /**
      * Register a response sequence for the given URL pattern.
      *
-     * @param  string  $urlPattern
      * @return \Illuminate\Http\Client\ResponseSequence
      */
     public static function fakeSequence(string $urlPattern = '*')
     {
-        $fake = tap(static::getFacadeRoot(), function ($fake) {
+        $fake = tap(static::getFacadeRoot(), function ($fake): void {
             static::swap($fake);
         });
 
@@ -154,7 +154,7 @@ class Http extends Facade
      */
     public static function preventStrayRequests($prevent = true)
     {
-        return tap(static::getFacadeRoot(), function ($fake) use ($prevent) {
+        return tap(static::getFacadeRoot(), function ($fake) use ($prevent): void {
             static::swap($fake->preventStrayRequests($prevent));
         });
     }
@@ -168,7 +168,7 @@ class Http extends Facade
      */
     public static function stubUrl($url, $callback)
     {
-        return tap(static::getFacadeRoot(), function ($fake) use ($url, $callback) {
+        return tap(static::getFacadeRoot(), function ($fake) use ($url, $callback): void {
             static::swap($fake->stubUrl($url, $callback));
         });
     }

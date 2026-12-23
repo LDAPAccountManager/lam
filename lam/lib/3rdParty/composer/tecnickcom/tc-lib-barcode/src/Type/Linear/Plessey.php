@@ -47,14 +47,14 @@ class Plessey extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'PLESSEY';
+    protected const string FORMAT = 'PLESSEY';
 
     /**
      * Forward start code, which opens the symbol
      *
      * @var string
      */
-    protected const START = '1101';
+    protected const string START = '1101';
 
     /**
      * Reverse start code, which closes the symbol with the elements of each bit
@@ -62,7 +62,7 @@ class Plessey extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const STOP = '0011';
+    protected const string STOP = '0011';
 
     /**
      * Termination bar, one full pitch of bar between the check code and the
@@ -70,14 +70,14 @@ class Plessey extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const TERMINATOR = '111111111111';
+    protected const string TERMINATOR = '111111111111';
 
     /**
      * Module widths of a bit whose bar precedes its space
      *
      * @var array<int|string, string>
      */
-    protected const FORWARD = [
+    protected const array FORWARD = [
         '0' => '110000000000',
         '1' => '111111100000',
     ];
@@ -87,7 +87,7 @@ class Plessey extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var array<int|string, string>
      */
-    protected const REVERSE = [
+    protected const array REVERSE = [
         '0' => '000000000011',
         '1' => '000001111111',
     ];
@@ -97,19 +97,19 @@ class Plessey extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var array<int, int>
      */
-    protected const POLYNOMIAL = [1, 1, 1, 1, 0, 1, 0, 0, 1];
+    protected const array POLYNOMIAL = [1, 1, 1, 1, 0, 1, 0, 0, 1];
 
     /**
      * Number of check bits
      */
-    protected const CHECK_BITS = 8;
+    protected const int CHECK_BITS = 8;
 
     /**
      * Encodable character set, in the order of their four bit values
      *
      * @var string
      */
-    protected const KEYS = '0123456789ABCDEF';
+    protected const string KEYS = '0123456789ABCDEF';
 
     /**
      * Get the four bits of a hexadecimal character, least significant first
@@ -187,6 +187,7 @@ class Plessey extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->formatCode();

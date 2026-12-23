@@ -70,7 +70,7 @@ class Spot extends \Com\Tecnick\Color\Web implements SpotRegistryInterface
      *       }
      *     }>
      */
-    public const DEFAULT_SPOT_COLORS = [
+    public const array DEFAULT_SPOT_COLORS = [
         'none' => [
             'name' => 'None',
             'color' => [
@@ -358,6 +358,7 @@ class Spot extends \Com\Tecnick\Color\Web implements SpotRegistryInterface
      *
      * @throws ColorException if the color is not found
      */
+    #[\Override]
     final public function getSpotColorObj(string $name): Cmyk
     {
         return clone $this->getSpotColor($name)['color'];
@@ -373,6 +374,7 @@ class Spot extends \Com\Tecnick\Color\Web implements SpotRegistryInterface
      *
      * @throws ColorException if the color is not found
      */
+    #[\Override]
     final public function getSpotLabColorObj(string $name): Lab
     {
         $spot = $this->getSpotColor($name);
@@ -419,6 +421,7 @@ class Spot extends \Com\Tecnick\Color\Web implements SpotRegistryInterface
      * @throws ColorException if the name is unusable or the color has already
      *                        been emitted by getPdfSpotObjects()
      */
+    #[\Override]
     final public function addSpotColor(string $name, Cmyk $cmyk): string
     {
         $num = $this->reserveSpotColorIndex($name);
@@ -481,6 +484,7 @@ class Spot extends \Com\Tecnick\Color\Web implements SpotRegistryInterface
      * @throws ColorException if the name is unusable or the color has already
      *                        been emitted by getPdfSpotObjects()
      */
+    #[\Override]
     final public function addSpotLabColor(
         string $name,
         float $lstar,
@@ -632,6 +636,7 @@ class Spot extends \Com\Tecnick\Color\Web implements SpotRegistryInterface
      *
      * @return string PDF command
      */
+    #[\Override]
     final public function getPdfSpotObjects(int &$pon): string
     {
         $out = '';
@@ -785,6 +790,7 @@ class Spot extends \Com\Tecnick\Color\Web implements SpotRegistryInterface
      *
      * @throws ColorException if a registered spot color has not been emitted
      */
+    #[\Override]
     final public function getPdfSpotResources(): string
     {
         return $this->getOutPdfSpotResources($this->spot_colors);
@@ -799,6 +805,7 @@ class Spot extends \Com\Tecnick\Color\Web implements SpotRegistryInterface
      *
      * @throws ColorException if a key is not registered or has not been emitted
      */
+    #[\Override]
     final public function getPdfSpotResourcesByKeys(array $keys): string
     {
         if ($keys === []) {

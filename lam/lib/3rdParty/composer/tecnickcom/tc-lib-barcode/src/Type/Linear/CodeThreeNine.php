@@ -39,13 +39,14 @@ class CodeThreeNine extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNineExtChe
      *
      * @var string
      */
-    protected const FORMAT = 'C39';
+    protected const string FORMAT = 'C39';
 
     /**
      * Format code
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function formatCode(): void
     {
         $this->validateNoStartStop($this->code);

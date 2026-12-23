@@ -52,7 +52,7 @@ class HanXin extends \Com\Tecnick\Barcode\Type\Square
      *
      * @var string
      */
-    protected const FORMAT = 'HANXIN';
+    protected const string FORMAT = 'HANXIN';
 
     /**
      * Error correction level, from 1 to 4, that is L1 to L4.
@@ -77,6 +77,7 @@ class HanXin extends \Com\Tecnick\Barcode\Type\Square
      *     2: VERSION - symbol version: 1 to 84, or 0 for automatic
      *     3: MASK    - mask pattern reference: 0 to 3, or empty for automatic
      */
+    #[\Override]
     protected function setParameters(): void
     {
         parent::setParameters();
@@ -107,6 +108,7 @@ class HanXin extends \Com\Tecnick\Barcode\Type\Square
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         if (\strlen($this->code) === 0) {

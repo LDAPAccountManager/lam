@@ -46,7 +46,7 @@ class Logmars extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNineCheck
      *
      * @var string
      */
-    protected const FORMAT = 'LOGMARS';
+    protected const string FORMAT = 'LOGMARS';
 
     /**
      * Format code
@@ -54,6 +54,7 @@ class Logmars extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNineCheck
      * @throws BarcodeException if the code is empty or contains a character
      *                          outside the CODE 39 character set
      */
+    #[\Override]
     protected function formatCode(): void
     {
         if ($this->code === '') {

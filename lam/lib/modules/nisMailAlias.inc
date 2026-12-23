@@ -40,7 +40,7 @@ class nisMailAlias extends baseModule {
 	/** @var string[]|null $cachedUserList user cache */
 	private ?array $cachedUserList = null;
 	/** display limit */
-	private const DISPLAY_LIMIT = 50;
+	private const int DISPLAY_LIMIT = 50;
 
 	/**
 	 * {@inheritDoc}

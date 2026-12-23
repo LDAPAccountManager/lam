@@ -39,13 +39,14 @@ class CodeThreeNineExt extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNineExt
      *
      * @var string
      */
-    protected const FORMAT = 'C39E';
+    protected const string FORMAT = 'C39E';
 
     /**
      * Format code
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function formatCode(): void
     {
         $this->extcode = '*' . $this->getExtendCode($this->code) . '*';

@@ -552,7 +552,7 @@ class SelfServicePersistenceStrategyPdo implements SelfServicePersistenceStrateg
 	 */
 	private $pdo;
 
-	private const TABLE_NAME = 'self_service_profiles';
+	private const string TABLE_NAME = 'self_service_profiles';
 
 	/**
 	 * Constructor

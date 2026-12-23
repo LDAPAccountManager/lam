@@ -50,13 +50,14 @@ class HibcOneTwoEight extends \Com\Tecnick\Barcode\Type\Linear\CodeOneTwoEight
      *
      * @var string
      */
-    protected const FORMAT = 'HIBC128';
+    protected const string FORMAT = 'HIBC128';
 
     /**
      * Set the bars array.
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->extcode = $this->getHibcExtendedCode($this->code);

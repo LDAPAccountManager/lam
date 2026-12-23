@@ -36,27 +36,27 @@ final class Config
     /**
      * Legacy ISO 32000-1 signature (/SubFilter /adbe.pkcs7.detached).
      */
-    public const PROFILE_LEGACY = SignatureProfile::Legacy->value;
+    public const string PROFILE_LEGACY = SignatureProfile::Legacy->value;
 
     /**
      * PAdES baseline B-B (CAdES-based, /SubFilter /ETSI.CAdES.detached).
      */
-    public const PROFILE_PADES_B_B = SignatureProfile::PadesBB->value;
+    public const string PROFILE_PADES_B_B = SignatureProfile::PadesBB->value;
 
     /**
      * PAdES baseline B-T (B-B plus a signature timestamp).
      */
-    public const PROFILE_PADES_B_T = SignatureProfile::PadesBT->value;
+    public const string PROFILE_PADES_B_T = SignatureProfile::PadesBT->value;
 
     /**
      * PAdES baseline B-LT (B-T plus a Document Security Store).
      */
-    public const PROFILE_PADES_B_LT = SignatureProfile::PadesBLT->value;
+    public const string PROFILE_PADES_B_LT = SignatureProfile::PadesBLT->value;
 
     /**
      * PAdES baseline B-LTA (B-LT plus a document timestamp).
      */
-    public const PROFILE_PADES_B_LTA = SignatureProfile::PadesBLTA->value;
+    public const string PROFILE_PADES_B_LTA = SignatureProfile::PadesBLTA->value;
 
     /**
      * Supported signature profiles.
@@ -66,7 +66,7 @@ final class Config
      *
      * @var list<string>
      */
-    public const PROFILES = [
+    public const array PROFILES = [
         SignatureProfile::Legacy->value,
         SignatureProfile::PadesBB->value,
         SignatureProfile::PadesBT->value,
@@ -81,7 +81,7 @@ final class Config
      *
      * @var list<string>
      */
-    public const DIGEST_ALGORITHMS = [
+    public const array DIGEST_ALGORITHMS = [
         DigestAlgorithm::Sha256->value,
         DigestAlgorithm::Sha384->value,
         DigestAlgorithm::Sha512->value,

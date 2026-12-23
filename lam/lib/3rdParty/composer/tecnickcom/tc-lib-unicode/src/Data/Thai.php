@@ -47,7 +47,7 @@ final class Thai
      *
      * @var array<int, true>
      */
-    public const LEADING_VOWELS = [
+    public const array LEADING_VOWELS = [
         0x0E40 => true,
         0x0E41 => true,
         0x0E42 => true,
@@ -66,7 +66,7 @@ final class Thai
      *
      * @var array<int, true>
      */
-    public const TONE_MARKS = [
+    public const array TONE_MARKS = [
         0x0E48 => true,
         0x0E49 => true,
         0x0E4A => true,
@@ -77,10 +77,10 @@ final class Thai
      * Thai base consonant range: U+0E01-U+0E2E
      * (THAI CHARACTER KO KAI through THAI CHARACTER HO NOKHUK)
      */
-    public const BASE_CONSONANT_FIRST = 0x0E01;
+    public const int BASE_CONSONANT_FIRST = 0x0E01;
 
     /**
      * Thai base consonant range upper bound: U+0E2E
      */
-    public const BASE_CONSONANT_LAST = 0x0E2E;
+    public const int BASE_CONSONANT_LAST = 0x0E2E;
 }

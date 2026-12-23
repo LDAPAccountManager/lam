@@ -17,7 +17,6 @@ interface Store
      *
      * Items not found in the cache will have a null value.
      *
-     * @param  array  $keys
      * @return array
      */
     public function many(array $keys);
@@ -35,7 +34,6 @@ interface Store
     /**
      * Store multiple items in the cache for a given number of seconds.
      *
-     * @param  array  $values
      * @param  int  $seconds
      * @return bool
      */
@@ -67,6 +65,15 @@ interface Store
      * @return bool
      */
     public function forever($key, $value);
+
+    /**
+     * Set the expiration of a cached item.
+     *
+     * @param  string  $key
+     * @param  int  $seconds
+     * @return bool
+     */
+    public function touch($key, $seconds);
 
     /**
      * Remove an item from the cache.

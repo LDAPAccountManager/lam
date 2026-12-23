@@ -36,7 +36,7 @@ class Seed
      *
      * @var int
      */
-    public const SEEDLEN = 64;
+    public const int SEEDLEN = 64;
 
     /**
      * Generate a random seed.

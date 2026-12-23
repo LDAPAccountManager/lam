@@ -48,6 +48,7 @@ class Crypt implements \Com\Tecnick\Pdf\Filter\Type\Template
      *
      * @throws PPException if a crypt filter other than Identity or None is requested.
      */
+    #[\Override]
     public function decode(string $data, array $params = []): string
     {
         if (!\array_key_exists('Name', $params)) {

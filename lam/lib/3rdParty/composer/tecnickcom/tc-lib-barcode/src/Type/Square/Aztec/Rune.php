@@ -37,33 +37,33 @@ class Rune
     /**
      * Symbol size in modules.
      */
-    protected const SIZE = 11;
+    protected const int SIZE = 11;
 
     /**
      * Radius of the outermost ring, the one carrying the mode message.
      */
-    protected const RING = 5;
+    protected const int RING = 5;
 
     /**
      * Number of bits in a mode message word.
      */
-    protected const WORD_BITS = 4;
+    protected const int WORD_BITS = 4;
 
     /**
      * Number of check words in the mode message.
      */
-    protected const CHECK_WORDS = 5;
+    protected const int CHECK_WORDS = 5;
 
     /**
      * Value combined by exclusive-or with each mode message word so that a rune
      * is not decoded as a compact Aztec Code symbol.
      */
-    protected const WORD_MASK = 0xA;
+    protected const int WORD_MASK = 0xA;
 
     /**
      * Number of mode message bits on each side of the symbol.
      */
-    protected const SIDE_BITS = 7;
+    protected const int SIDE_BITS = 7;
 
     /**
      * Bidimensional grid containing the encoded symbol.

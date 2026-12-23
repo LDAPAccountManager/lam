@@ -69,7 +69,7 @@ abstract class Bitstream extends \Com\Tecnick\Barcode\Type\Square\Aztec\Layers
      *
      * @var int
      */
-    protected const MAX_BINARY_RUN = 2048;
+    protected const int MAX_BINARY_RUN = 2048;
 
     /**
      * Forced binary encoding for the given characters.

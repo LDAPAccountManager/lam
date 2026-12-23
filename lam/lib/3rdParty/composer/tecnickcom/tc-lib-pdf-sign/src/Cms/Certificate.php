@@ -40,9 +40,9 @@ final class Certificate
     /**
      * The PEM armour a certificate body sits between.
      */
-    private const PEM_BEGIN = '-----BEGIN CERTIFICATE-----';
+    private const string PEM_BEGIN = '-----BEGIN CERTIFICATE-----';
 
-    private const PEM_END = '-----END CERTIFICATE-----';
+    private const string PEM_END = '-----END CERTIFICATE-----';
 
     /**
      * Most certificates accepted in an unauthenticated CMS CertificateSet.
@@ -50,27 +50,27 @@ final class Certificate
      * Ocsp\Client::MAX_RESPONDER_CERTIFICATES and Signer::MAX_PATH_CERTIFICATES
      * read it, so every certificate bag is held to the same bound.
      */
-    public const MAX_EMBEDDED_CERTIFICATES = 32;
+    public const int MAX_EMBEDDED_CERTIFICATES = 32;
 
     /**
      * id-ce-subjectKeyIdentifier (RFC 5280 section 4.2.1.2).
      */
-    private const OID_SUBJECT_KEY_IDENTIFIER = '2.5.29.14';
+    private const string OID_SUBJECT_KEY_IDENTIFIER = '2.5.29.14';
 
     /**
      * id-ce-keyUsage (RFC 5280 section 4.2.1.3).
      */
-    private const OID_KEY_USAGE = '2.5.29.15';
+    private const string OID_KEY_USAGE = '2.5.29.15';
 
     /**
      * id-ce-basicConstraints (RFC 5280 section 4.2.1.9).
      */
-    private const OID_BASIC_CONSTRAINTS = '2.5.29.19';
+    private const string OID_BASIC_CONSTRAINTS = '2.5.29.19';
 
     /**
      * id-ce-extKeyUsage (RFC 5280 section 4.2.1.12).
      */
-    private const OID_EXTENDED_KEY_USAGE = '2.5.29.37';
+    private const string OID_EXTENDED_KEY_USAGE = '2.5.29.37';
 
     /**
      * KeyUsage bit names by position, in the order RFC 5280 section 4.2.1.3
@@ -78,7 +78,7 @@ final class Certificate
      *
      * @var list<string>
      */
-    private const KEY_USAGE_BITS = [
+    private const array KEY_USAGE_BITS = [
         'digitalSignature',
         'nonRepudiation',
         'keyEncipherment',

@@ -45,14 +45,14 @@ class CodeOneOne extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'CODE11';
+    protected const string FORMAT = 'CODE11';
 
     /**
      * Map characters to barcodes
      *
      * @var array<int|string, string>
      */
-    protected const CHBAR = [
+    protected const array CHBAR = [
         '0' => '111121',
         '1' => '211121',
         '2' => '121121',
@@ -72,7 +72,7 @@ class CodeOneOne extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const START_STOP = 'S';
+    protected const string START_STOP = 'S';
 
     /**
      * Calculate the checksum.
@@ -146,6 +146,7 @@ class CodeOneOne extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->ncols = 0;

@@ -61,22 +61,22 @@ abstract class Arabic
     /**
      * Index of the isolated form in the substitution rows.
      */
-    protected const FORM_ISOLATED = 0;
+    protected const int FORM_ISOLATED = 0;
 
     /**
      * Index of the final form in the substitution rows.
      */
-    protected const FORM_FINAL = 1;
+    protected const int FORM_FINAL = 1;
 
     /**
      * Index of the initial form in the substitution rows.
      */
-    protected const FORM_INITIAL = 2;
+    protected const int FORM_INITIAL = 2;
 
     /**
      * Index of the medial form in the substitution rows.
      */
-    protected const FORM_MEDIAL = 3;
+    protected const int FORM_MEDIAL = 3;
 
     /**
      * Sequence to process and return

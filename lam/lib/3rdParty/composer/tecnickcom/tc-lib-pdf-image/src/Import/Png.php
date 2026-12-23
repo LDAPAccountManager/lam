@@ -38,34 +38,34 @@ class Png implements ImageImportInterface
      * Minimum number of bytes of a PNG data stream:
      * signature (8) + IHDR length and type (8) + IHDR payload (13) + CRC (4).
      */
-    private const MIN_LENGTH = 33;
+    private const int MIN_LENGTH = 33;
 
     /**
      * Number of bytes of a chunk header: length (4) + type (4).
      */
-    private const CHUNK_HEADER_LENGTH = 8;
+    private const int CHUNK_HEADER_LENGTH = 8;
 
     /**
      * Maximum accepted size of a decompressed ICC profile, in bytes.
      */
-    private const MAX_ICC_LENGTH = 16_777_216;
+    private const int MAX_ICC_LENGTH = 16_777_216;
 
     /**
      * Minimum size of an ICC profile: the 128-byte header plus the tag count.
      */
-    private const MIN_ICC_LENGTH = 132;
+    private const int MIN_ICC_LENGTH = 132;
 
     /**
      * Number of entries of a full colour palette (256 RGB triplets).
      */
-    private const MAX_PALETTE_LENGTH = 768;
+    private const int MAX_PALETTE_LENGTH = 768;
 
     /**
      * Bit depths allowed for each PNG colour type (PNG specification 11.2.2).
      *
      * @var array<int, array<int, int>>
      */
-    private const BITDEPTHS = [
+    private const array BITDEPTHS = [
         0 => [1, 2, 4, 8, 16], // greyscale
         2 => [8, 16], // truecolour
         3 => [1, 2, 4, 8], // indexed
@@ -83,6 +83,7 @@ class Png implements ImageImportInterface
      * @throws \Com\Tecnick\Pdf\Image\Exception If the image is invalid.
      * @throws \RangeException If the byte offset is out of range.
      */
+    #[\Override]
     public function getData(array $data): array
     {
         $data['filter'] = 'FlateDecode';

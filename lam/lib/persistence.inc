@@ -918,13 +918,13 @@ class ImporterStep {
 class ConfigurationDatabase {
 
 	/** table for schema versions */
-	public const TABLE_SCHEMA_VERSIONS = 'schema_versions';
-	/** row name for system schema version */
-	private const ROW_VERSION_SYSTEM = 'system';
-	/** table for main configuration */
-	public const TABLE_MAIN_CONFIG = 'main_configuration';
-	/** row name for main config schema version */
-	private const ROW_VERSION_MAIN_CONFIG = 'main_configuration';
+	public const string TABLE_SCHEMA_VERSIONS = 'schema_versions';
+	/** row name for the system schema version */
+	private const string ROW_VERSION_SYSTEM = 'system';
+	/** table for the main configuration */
+	public const string TABLE_MAIN_CONFIG = 'main_configuration';
+	/** row name for the main config schema version */
+	private const string ROW_VERSION_MAIN_CONFIG = 'main_configuration';
 
 	private LAMCfgMain $cfgMain;
 

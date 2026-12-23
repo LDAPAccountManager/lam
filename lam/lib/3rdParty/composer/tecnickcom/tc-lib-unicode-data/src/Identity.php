@@ -34,7 +34,7 @@ class Identity
     /**
      * ToUnicode map for Identity-H stream
      */
-    public const CIDHMAP = <<<EOD
+    public const string CIDHMAP = <<<EOD
         /CIDInit /ProcSet findresource begin
         12 dict begin
         begincmap

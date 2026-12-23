@@ -62,7 +62,7 @@ final class Signer
      *
      * @var list<string>
      */
-    private const TIMESTAMPED_PROFILES = [
+    private const array TIMESTAMPED_PROFILES = [
         Config::PROFILE_PADES_B_T,
         Config::PROFILE_PADES_B_LT,
         Config::PROFILE_PADES_B_LTA,
@@ -73,7 +73,7 @@ final class Signer
      * timestamp token. The same bound Ocsp\Client applies to a response's certs [0]
      * field, held in Cms\Certificate.
      */
-    public const MAX_PATH_CERTIFICATES = Certificate::MAX_EMBEDDED_CERTIFICATES;
+    public const int MAX_PATH_CERTIFICATES = Certificate::MAX_EMBEDDED_CERTIFICATES;
 
     private Builder $builder;
 

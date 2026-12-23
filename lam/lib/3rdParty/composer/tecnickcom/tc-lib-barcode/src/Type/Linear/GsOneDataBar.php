@@ -63,6 +63,7 @@ abstract class GsOneDataBar extends \Com\Tecnick\Barcode\Type\Linear
      * Set extra (optional) parameters.
      * The first parameter is the linkage flag.
      */
+    #[\Override]
     protected function setParameters(): void
     {
         parent::setParameters();
@@ -190,6 +191,7 @@ abstract class GsOneDataBar extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @param string $code Data digits without the check digit
      */
+    #[\Override]
     protected function getCheckDigit(string $code): int
     {
         return (new GsOneElementString())->getCheckDigit($code);
@@ -198,14 +200,14 @@ abstract class GsOneDataBar extends \Com\Tecnick\Barcode\Type\Linear
     /**
      * Fixed code length of the encoded key, check digit included
      */
-    protected const CODE_LENGTH = 14;
+    protected const int CODE_LENGTH = 14;
 
     /**
      * Application Identifier of the encoded element string
      *
      * @var string
      */
-    protected const APPID = '01';
+    protected const string APPID = '01';
 
     /**
      * Encoded key, check digit included

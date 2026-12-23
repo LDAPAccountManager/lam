@@ -40,7 +40,7 @@ abstract class Compaction
      *
      * @var array<int, int>
      */
-    protected const GROUP_SIZE = [3, 2, 1, 1];
+    protected const array GROUP_SIZE = [3, 2, 1, 1];
 
     /**
      * Number of bits added by the character that brings a group of the mode to
@@ -50,7 +50,7 @@ abstract class Compaction
      *
      * @var array<int, array<int, int>>
      */
-    protected const GROUP_INCREMENT = [
+    protected const array GROUP_INCREMENT = [
         [4, 3, 3],
         [6, 5],
         [8],

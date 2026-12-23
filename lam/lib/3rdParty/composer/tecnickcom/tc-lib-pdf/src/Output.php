@@ -117,7 +117,7 @@ abstract class Output extends \Com\Tecnick\Pdf\MetaInfo
      *
      * @var array<int, string>
      */
-    protected const AP_MODES = ['N', 'R', 'D'];
+    protected const array AP_MODES = ['N', 'R', 'D'];
 
     /**
      * Object to export font data.
@@ -166,6 +166,22 @@ abstract class Output extends \Com\Tecnick\Pdf\MetaInfo
      * @var array<int, int>
      */
     protected array $annotstructparents = [];
+
+    /**
+     * Parent field object IDs of the widgets that share a field name, by widget object ID.
+     *
+     * @var array<int, int>
+     */
+    protected array $fieldparents = [];
+
+    /**
+     * Appearance state ('as') and on state name ('on', replacing the one of the
+     * appearance dictionaries) of the button widgets that share a field name, by
+     * widget object ID.
+     *
+     * @var array<int, array{'as': string, 'on'?: string}>
+     */
+    protected array $fieldkidstates = [];
 
     /**
      * Object ID of the first structure element emitted on each page object ID.
@@ -293,6 +309,7 @@ abstract class Output extends \Com\Tecnick\Pdf\MetaInfo
      * Returns the document language (BCP 47 tag): the one set by setLanguage(),
      * 'en-US' in tagged mode when none is set, or ''.
      */
+    #[\Override]
     protected function getDocumentLanguage(): string
     {
         return $this->lang['a_meta_language'] ?? ($this->isTaggedMode() ? 'en-US' : '');
@@ -304,12 +321,19 @@ abstract class Output extends \Com\Tecnick\Pdf\MetaInfo
      * @param float    $width  annotation width
      * @param float    $height annotation height
      * @param string $stream appearance stream
+     * @param float    $posx   abscissa of the bottom-left corner of the bounding box
+     * @param float    $posy   ordinate of the bottom-left corner of the bounding box
      *
      * @throws EncryptException
      * @throws PdfException
      */
-    protected function getOutAPXObjects(float $width = 0, float $height = 0, string $stream = ''): string
-    {
+    protected function getOutAPXObjects(
+        float $width = 0,
+        float $height = 0,
+        string $stream = '',
+        float $posx = 0,
+        float $posy = 0,
+    ): string {
         $stream = \trim($this->resolvePageAliasMarks($stream));
         $oid = ++$this->pon;
         $out = $oid . ' 0 obj' . "\n";
@@ -325,10 +349,11 @@ abstract class Output extends \Com\Tecnick\Pdf\MetaInfo
         }
 
         $stream = $this->encrypt->encryptString($stream, $oid);
-        $rect = \sprintf('%F %F', $width, $height);
+        $origin = $posx === 0.0 && $posy === 0.0 ? '0 0' : \sprintf('%F %F', $posx, $posy);
+        $rect = \sprintf('%s %F %F', $origin, $posx + $width, $posy + $height);
         $resobj = $this->objid['resdic'];
         return $out
-        . ' /BBox [0 0 '
+        . ' /BBox ['
         . $rect
         . ']'
         . ' /Matrix [1 0 0 1 0 0]'

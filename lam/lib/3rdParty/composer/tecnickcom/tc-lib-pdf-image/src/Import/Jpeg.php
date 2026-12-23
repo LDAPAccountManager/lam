@@ -34,24 +34,24 @@ class Jpeg implements ImageImportInterface
     /**
      * Identifier that opens the payload of an ICC profile APP2 segment.
      */
-    private const ICC_TAG = "ICC_PROFILE\x00";
+    private const string ICC_TAG = "ICC_PROFILE\x00";
 
     /**
      * Number of bytes of the ICC_TAG identifier.
      */
-    private const ICC_TAG_LENGTH = 12;
+    private const int ICC_TAG_LENGTH = 12;
 
     /**
      * Minimum size of an ICC profile: the 128-byte header plus the tag count.
      */
-    private const MIN_ICC_LENGTH = 132;
+    private const int MIN_ICC_LENGTH = 132;
 
     /**
      * ICC data colour space signature expected for each image colour space.
      *
      * @var array<string, string>
      */
-    private const ICC_COLSPACE = [
+    private const array ICC_COLSPACE = [
         'DeviceGray' => 'GRAY',
         'DeviceRGB' => 'RGB ',
         'DeviceCMYK' => 'CMYK',
@@ -64,6 +64,7 @@ class Jpeg implements ImageImportInterface
      *
      * @return ImageBaseData Image raw data array.
      */
+    #[\Override]
     public function getData(array $data): array
     {
         $data['filter'] = 'DCTDecode';

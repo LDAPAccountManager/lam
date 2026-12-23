@@ -40,21 +40,21 @@ class PostCode
     /**
      * Number of characters of the field
      */
-    public const LENGTH = 9;
+    public const int LENGTH = 9;
 
     /**
      * Field value that denotes an international destination
      *
      * @var string
      */
-    public const INTERNATIONAL = 'XY11     ';
+    public const string INTERNATIONAL = 'XY11     ';
 
     /**
      * Allowed character values of each character type
      *
      * @var array<string, string>
      */
-    protected const CHARACTER_TYPE = [
+    protected const array CHARACTER_TYPE = [
         'F' => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
         'L' => 'ABDEFGHJLNPQRSTUWXYZ',
         'N' => '0123456789',
@@ -66,7 +66,7 @@ class PostCode
      *
      * @var array<int, string>
      */
-    protected const PATTERN = [
+    protected const array PATTERN = [
         'FNFNLLNLS',
         'FFNNLLNLS',
         'FFNNNLLNL',

@@ -10,7 +10,7 @@ use function LAM\LOGIN\displayLoginHeader;
 /*
 
   This code is part of LDAP Account Manager (http://www.ldap-account-manager.org/)
-  Copyright (C) 2010 - 2025  Roland Gruber
+  Copyright (C) 2010 - 2026  Roland Gruber
 
   This program is free software; you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
@@ -47,7 +47,7 @@ include_once __DIR__ . "/../lib/config.inc";
 include_once __DIR__ . "/../lib/persistence.inc";
 
 // check PHP version
-if (version_compare(phpversion(), '8.2.0') < 0) {
+if (version_compare(phpversion(), '8.3.0') < 0) {
 	echo "<!DOCTYPE html>\n\n";
 	echo "<html>\n<head>\n";
 	echo "<meta name=\"robots\" content=\"noindex, nofollow\">\n";
@@ -55,7 +55,7 @@ if (version_compare(phpversion(), '8.2.0') < 0) {
 	echo "<meta http-equiv=\"pragma\" content=\"no-cache\">\n		<meta http-equiv=\"cache-control\" content=\"no-cache\">\n";
 	printHeaderContents('LDAP Account Manager', '..');
 	echo "</head><body>\n";
-	StatusMessage("ERROR", "LAM needs a PHP version which is greater or equal than 8.2.0.", "Please upgrade your PHP installation. The found version is " . phpversion());
+	StatusMessage("ERROR", "LAM needs a PHP version which is greater or equal than 8.3.0.", "Please upgrade your PHP installation. The found version is " . phpversion());
 	echo "<br><br>";
 	echo "</body></html>";
 	exit();

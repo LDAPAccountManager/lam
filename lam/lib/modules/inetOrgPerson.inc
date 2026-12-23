@@ -44,7 +44,7 @@ class inetOrgPerson extends baseModule implements passwordService, AccountStatus
 	/**
 	 * ID for locked password status.
 	 */
-	private const STATUS_PASSWORD_LOCKED = "INETORG_PERSON_PASSWORD_LOCKED";
+	private const string STATUS_PASSWORD_LOCKED = "INETORG_PERSON_PASSWORD_LOCKED";
 
 	/** @var string|null $clearTextPassword clear text password */
 	private ?string $clearTextPassword = null;

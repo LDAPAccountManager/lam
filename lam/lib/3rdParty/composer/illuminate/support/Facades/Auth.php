@@ -6,12 +6,12 @@ use Laravel\Ui\UiServiceProvider;
 use RuntimeException;
 
 /**
- * @method static \Illuminate\Contracts\Auth\Guard|\Illuminate\Contracts\Auth\StatefulGuard guard(string|null $name = null)
+ * @method static \Illuminate\Contracts\Auth\Guard|\Illuminate\Contracts\Auth\StatefulGuard guard(\UnitEnum|string|null $name = null)
  * @method static \Illuminate\Auth\SessionGuard createSessionDriver(string $name, array $config)
  * @method static \Illuminate\Auth\TokenGuard createTokenDriver(string $name, array $config)
  * @method static string getDefaultDriver()
- * @method static void shouldUse(string $name)
- * @method static void setDefaultDriver(string $name)
+ * @method static void shouldUse(\UnitEnum|string|null $name)
+ * @method static void setDefaultDriver(\UnitEnum|string $name)
  * @method static \Illuminate\Auth\AuthManager viaRequest(string $driver, callable $callback)
  * @method static \Closure userResolver()
  * @method static \Illuminate\Auth\AuthManager resolveUsersUsing(\Closure $userResolver)
@@ -39,17 +39,17 @@ use RuntimeException;
  * @method static \Symfony\Component\HttpFoundation\Response|null basic(string $field = 'email', array $extraConditions = [])
  * @method static \Symfony\Component\HttpFoundation\Response|null onceBasic(string $field = 'email', array $extraConditions = [])
  * @method static bool attemptWhen(array $credentials = [], array|callable|null $callbacks = null, bool $remember = false)
- * @method static string hashPasswordForCookie(string $passwordHash)
+ * @method static string hashPasswordForCookie(string|null $passwordHash)
  * @method static void logoutCurrentDevice()
- * @method static \Illuminate\Contracts\Auth\Authenticatable|null logoutOtherDevices(string $password)
+ * @method static void logoutOtherDevices(string $password)
  * @method static void attempting(mixed $callback)
- * @method static \Illuminate\Contracts\Auth\Authenticatable getLastAttempted()
+ * @method static \Illuminate\Contracts\Auth\Authenticatable|null getLastAttempted()
  * @method static string getName()
  * @method static string getRecallerName()
  * @method static \Illuminate\Auth\SessionGuard setRememberDuration(int $minutes)
  * @method static \Illuminate\Contracts\Cookie\QueueingFactory getCookieJar()
  * @method static void setCookieJar(\Illuminate\Contracts\Cookie\QueueingFactory $cookie)
- * @method static \Illuminate\Contracts\Events\Dispatcher getDispatcher()
+ * @method static \Illuminate\Contracts\Events\Dispatcher|null getDispatcher()
  * @method static void setDispatcher(\Illuminate\Contracts\Events\Dispatcher $events)
  * @method static \Illuminate\Contracts\Session\Session getSession()
  * @method static \Illuminate\Contracts\Auth\Authenticatable|null getUser()
@@ -83,7 +83,6 @@ class Auth extends Facade
     /**
      * Register the typical authentication routes for an application.
      *
-     * @param  array  $options
      * @return void
      *
      * @throws \RuntimeException

@@ -40,12 +40,12 @@ use LAM\TYPES\ConfiguredType;
  */
 class asteriskAccount extends baseModule implements passwordService {
 
-	private const ASTERISK_DEFAULT_REALM = "asterisk";
+	private const string ASTERISK_DEFAULT_REALM = "asterisk";
 
 	/**
 	 * These attributes will be ignored by default if a new account is copied from an existing one.
 	 */
-	private const ATTRIBUTES_TO_IGNORE_ON_COPY = ['AstAccountCallerID', 'AstAccountRealmedPassword',
+	private const array ATTRIBUTES_TO_IGNORE_ON_COPY = ['AstAccountCallerID', 'AstAccountRealmedPassword',
 		'AstAccountFullContact', 'AstAccountMailbox', 'AstAccountIPAddress'];
 
 	/**

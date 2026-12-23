@@ -39,6 +39,7 @@ class Raw extends \Com\Tecnick\Barcode\Type
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->processBinarySequence($this->getRawCodeRows($this->code));

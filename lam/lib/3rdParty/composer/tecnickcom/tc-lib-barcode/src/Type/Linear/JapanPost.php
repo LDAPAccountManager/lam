@@ -44,14 +44,14 @@ class JapanPost extends \Com\Tecnick\Barcode\Type\Linear\FourState
      *
      * @var string
      */
-    protected const FULL = '1';
+    protected const string FULL = '1';
 
     /**
      * Bar identifier of the upper semi-long bar
      *
      * @var string
      */
-    protected const ASCENDER = '2';
+    protected const string ASCENDER = '2';
 
     /**
      * Bar identifier of the lower semi-long bar, the timing bar being every
@@ -59,50 +59,50 @@ class JapanPost extends \Com\Tecnick\Barcode\Type\Linear\FourState
      *
      * @var string
      */
-    protected const DESCENDER = '3';
+    protected const string DESCENDER = '3';
 
     /**
      * Barcode format
      *
      * @var string
      */
-    protected const FORMAT = 'JPPOST';
+    protected const string FORMAT = 'JPPOST';
 
     /**
      * Number of digits of the postal code
      */
-    protected const POSTAL_CODE_LENGTH = 7;
+    protected const int POSTAL_CODE_LENGTH = 7;
 
     /**
      * Number of characters of the address display number
      */
-    protected const ADDRESS_LENGTH = 13;
+    protected const int ADDRESS_LENGTH = 13;
 
     /**
      * Modulus of the check digit
      */
-    protected const MODULUS = 19;
+    protected const int MODULUS = 19;
 
     /**
      * Character used to fill the address display number
      *
      * @var string
      */
-    protected const FILLER = 'CC4';
+    protected const string FILLER = 'CC4';
 
     /**
      * Start code
      *
      * @var string
      */
-    protected const START = '13';
+    protected const string START = '13';
 
     /**
      * Stop code
      *
      * @var string
      */
-    protected const STOP = '31';
+    protected const string STOP = '31';
 
     /**
      * Map characters to bars.
@@ -111,7 +111,7 @@ class JapanPost extends \Com\Tecnick\Barcode\Type\Linear\FourState
      *
      * @var array<int|string, string>
      */
-    protected const CHBAR = [
+    protected const array CHBAR = [
         '0' => '144',
         '1' => '114',
         '2' => '132',
@@ -138,7 +138,7 @@ class JapanPost extends \Com\Tecnick\Barcode\Type\Linear\FourState
      *
      * @var array<int, string>
      */
-    protected const CHECK_VALUE = [
+    protected const array CHECK_VALUE = [
         '0',
         '1',
         '2',
@@ -165,7 +165,7 @@ class JapanPost extends \Com\Tecnick\Barcode\Type\Linear\FourState
      *
      * @var array<int, string>
      */
-    protected const LETTER_CONTROL = ['CC1', 'CC2', 'CC3'];
+    protected const array LETTER_CONTROL = ['CC1', 'CC2', 'CC3'];
 
     /**
      * Get the characters of a letter, a control code followed by a digit
@@ -279,6 +279,7 @@ class JapanPost extends \Com\Tecnick\Barcode\Type\Linear\FourState
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $values = $this::START;

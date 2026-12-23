@@ -9,6 +9,12 @@ use ReflectionMethod;
 use ReflectionNamedType;
 use ReflectionUnionType;
 
+use function is_array;
+use function is_callable;
+use function is_null;
+use function is_object;
+use function is_string;
+
 class Reflector
 {
     /**
@@ -34,7 +40,7 @@ class Reflector
             return true;
         }
 
-        $class = is_object($var[0]) ? get_class($var[0]) : $var[0];
+        $class = is_object($var[0]) ? $var[0]::class : $var[0];
 
         $method = $var[1];
 
@@ -82,6 +88,8 @@ class Reflector
      * @param  class-string<TAttribute>  $attribute
      * @param  bool  $includeParents
      * @return ($includeParents is true ? Collection<class-string<contravariant TTarget>, Collection<int, TAttribute>> : Collection<int, TAttribute>)
+     *
+     * @throws \ReflectionException
      */
     public static function getClassAttributes($objectOrClass, $attribute, $includeParents = false)
     {
@@ -205,7 +213,7 @@ class Reflector
             $reflectionBackedEnum = new ReflectionEnum($backedEnumClass);
 
             return $reflectionBackedEnum->isBacked()
-                && $reflectionBackedEnum->getBackingType()->getName() == 'string';
+                && $reflectionBackedEnum->getBackingType()->getName() === 'string';
         }
 
         return false;

@@ -50,14 +50,14 @@ class TrueType implements ProcessorInterface
     /**
      * Minimum byte length of the OS/2 table needed to read through fsType.
      */
-    private const OS2_MIN_LENGTH = 10;
+    private const int OS2_MIN_LENGTH = 10;
 
     /**
      * Minimum byte length of the tables whose fixed-size header is read by this class.
      *
      * @var array<string, int>
      */
-    private const MIN_TABLE_LENGTH = [
+    private const array MIN_TABLE_LENGTH = [
         'head' => 54, // fixed size of the table
         'hhea' => 36, // fixed size of the table
         'maxp' => 6, // through numGlyphs
@@ -72,14 +72,14 @@ class TrueType implements ProcessorInterface
      *
      * Bounds the character ranges of the uint32-based cmap subtable formats (8, 12 and 13).
      */
-    private const MAX_UNICODE_CODEPOINT = 0x10_FFFF;
+    private const int MAX_UNICODE_CODEPOINT = 0x10_FFFF;
 
     /**
      * Maximum number of character codes a single cmap subtable may map.
      *
      * A non-overlapping Unicode cmap cannot map more code points than exist.
      */
-    private const MAX_CMAP_ENTRIES = 0x11_0000;
+    private const int MAX_CMAP_ENTRIES = 0x11_0000;
 
     /**
      * Maximum number of character codes a cmap subtable may map for each glyph of the font.
@@ -87,7 +87,7 @@ class TrueType implements ProcessorInterface
      * The budget follows the number of glyphs the loca table accounts for, so that the
      * extracted metrics stay proportional to the font program.
      */
-    private const MAX_CMAP_ENTRIES_PER_GLYPH = 8;
+    private const int MAX_CMAP_ENTRIES_PER_GLYPH = 8;
 
     /**
      * Smallest number of character codes a cmap subtable may map, whatever the glyph count.
@@ -95,7 +95,7 @@ class TrueType implements ProcessorInterface
      * This is the size of the byte encoded subtable formats, which map the whole code space
      * they can address regardless of how many glyphs the font carries.
      */
-    private const MIN_CMAP_ENTRIES = 256;
+    private const int MIN_CMAP_ENTRIES = 256;
 
     /**
      * Name records usable as the font name, by decreasing preference.
@@ -105,7 +105,7 @@ class TrueType implements ProcessorInterface
      *
      * @var array<int, int>
      */
-    private const NAME_ID_PRIORITY = [
+    private const array NAME_ID_PRIORITY = [
         6 => 3, // PostScript name
         4 => 2, // Full font name
         1 => 1, // Font family name
@@ -117,7 +117,7 @@ class TrueType implements ProcessorInterface
      *
      * @var array<int, array{0: int, 1: int}>
      */
-    private const CMAP_FALLBACK_PRIORITY = [
+    private const array CMAP_FALLBACK_PRIORITY = [
         [3, 10], // Windows UCS-4 (full Unicode, format 12)
         [3, 1], // Windows Unicode BMP
         [0, 6], // Unicode platform - full repertoire
@@ -195,6 +195,7 @@ class TrueType implements ProcessorInterface
      *
      * @return TFontData
      */
+    #[\Override]
     public function getFontMetrics(): array
     {
         return $this->fdt;

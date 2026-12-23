@@ -60,6 +60,7 @@ class Gray extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('G', 'A')
      */
+    #[\Override]
     public function getArray(): array
     {
         return [
@@ -78,6 +79,7 @@ class Gray extends \Com\Tecnick\Color\Model
      *
      * @return array<float> DeviceGray color component ('G')
      */
+    #[\Override]
     public function getPDFacArray(): array
     {
         return [
@@ -93,6 +95,7 @@ class Gray extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('G', 'A')
      */
+    #[\Override]
     public function getNormalizedArray(int $max): array
     {
         return [
@@ -106,6 +109,7 @@ class Gray extends \Com\Tecnick\Color\Model
      *
      * The gray level is emitted as an integer in [0..255].
      */
+    #[\Override]
     public function getCssColor(): string
     {
         $gray = $this->getNormalizedValue($this->cmp_gray, 255);
@@ -120,6 +124,7 @@ class Gray extends \Com\Tecnick\Color\Model
      * Get the color format used in Acrobat JavaScript
      * NOTE: the alpha channel is omitted from this representation unless it is 0 = transparent
      */
+    #[\Override]
     public function getJsPdfColor(): string
     {
         if ($this->cmp_alpha === 0.0) {
@@ -132,6 +137,7 @@ class Gray extends \Com\Tecnick\Color\Model
     /**
      * Get a space separated string with color component values.
      */
+    #[\Override]
     public function getComponentsString(): string
     {
         return \sprintf('%F', $this->cmp_gray);
@@ -143,6 +149,7 @@ class Gray extends \Com\Tecnick\Color\Model
      *
      * @param bool $stroke True for stroking (lines, drawing) and false for non-stroking (text and area filling).
      */
+    #[\Override]
     public function getPdfColor(bool $stroke = false): string
     {
         $mode = 'g';
@@ -158,6 +165,7 @@ class Gray extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('gray', 'alpha')
      */
+    #[\Override]
     public function toGrayArray(): array
     {
         return [
@@ -171,6 +179,7 @@ class Gray extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('red', 'green', 'blue', 'alpha')
      */
+    #[\Override]
     public function toRgbArray(): array
     {
         return [
@@ -186,6 +195,7 @@ class Gray extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('hue', 'saturation', 'lightness', 'alpha')
      */
+    #[\Override]
     public function toHslArray(): array
     {
         return [
@@ -201,6 +211,7 @@ class Gray extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('cyan', 'magenta', 'yellow', 'key', 'alpha')
      */
+    #[\Override]
     public function toCmykArray(): array
     {
         return self::rgbToCmyk($this->toRgbArray());
@@ -211,6 +222,7 @@ class Gray extends \Com\Tecnick\Color\Model
      *
      * @return array<string, float> with keys ('lstar', 'astar', 'bstar', 'alpha')
      */
+    #[\Override]
     public function toLabArray(): array
     {
         return self::rgbToLab($this->toRgbArray());
@@ -219,6 +231,7 @@ class Gray extends \Com\Tecnick\Color\Model
     /**
      * Invert the color
      */
+    #[\Override]
     public function invertColor(): static
     {
         $this->cmp_gray = 1 - $this->cmp_gray;

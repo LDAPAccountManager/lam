@@ -78,18 +78,18 @@ abstract class RawObject
     /**
      * Maximum nesting depth allowed for array and dictionary objects.
      */
-    protected const MAX_NESTING_DEPTH = 256;
+    protected const int MAX_NESTING_DEPTH = 256;
 
     /**
      * Characters allowed inside a hexadecimal string object.
      */
-    protected const HEXCHARS = "0123456789ABCDEFabcdef\x09\x0a\x0c\x0d\x20";
+    protected const string HEXCHARS = "0123456789ABCDEFabcdef\x09\x0a\x0c\x0d\x20";
 
     /**
      * White-space and delimiter characters that terminate a name object
      * (PDF 32000-1 Table 1 and Table 2).
      */
-    protected const NAME_DELIMITERS = "\x00\x09\x0a\x0c\x0d\x20\x25\x28\x29\x2f\x3c\x3e\x5b\x5d\x7b\x7d";
+    protected const string NAME_DELIMITERS = "\x00\x09\x0a\x0c\x0d\x20\x25\x28\x29\x2f\x3c\x3e\x5b\x5d\x7b\x7d";
 
     /**
      * Raw content of the PDF document.
@@ -125,7 +125,7 @@ abstract class RawObject
      *
      * @var array<string, string>
      */
-    protected const SYMBOLMETHOD = [
+    protected const array SYMBOLMETHOD = [
         // \x2F SOLIDUS
         '/' => 'Solidus',
         // \x28 LEFT PARENTHESIS

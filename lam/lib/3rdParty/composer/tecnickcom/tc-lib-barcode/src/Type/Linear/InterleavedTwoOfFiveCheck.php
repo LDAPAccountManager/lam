@@ -39,14 +39,14 @@ class InterleavedTwoOfFiveCheck extends \Com\Tecnick\Barcode\Type\Linear\Standar
      *
      * @var string
      */
-    protected const FORMAT = 'I25+';
+    protected const string FORMAT = 'I25+';
 
     /**
      * Map characters to barcodes
      *
      * @var array<int|string, string>
      */
-    protected const CHBAR = [
+    protected const array CHBAR = [
         '0' => '11221',
         '1' => '21112',
         '2' => '12112',
@@ -61,6 +61,7 @@ class InterleavedTwoOfFiveCheck extends \Com\Tecnick\Barcode\Type\Linear\Standar
         'Z' => '21',
     ];
 
+    #[\Override]
     protected function getPattern(string $digit): string
     {
         return $this::CHBAR[$digit] ?? '';
@@ -69,6 +70,7 @@ class InterleavedTwoOfFiveCheck extends \Com\Tecnick\Barcode\Type\Linear\Standar
     /**
      * Format code
      */
+    #[\Override]
     protected function formatCode(): void
     {
         $this->extcode = $this->code . $this->getChecksum($this->code);
@@ -79,6 +81,7 @@ class InterleavedTwoOfFiveCheck extends \Com\Tecnick\Barcode\Type\Linear\Standar
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->formatCode();

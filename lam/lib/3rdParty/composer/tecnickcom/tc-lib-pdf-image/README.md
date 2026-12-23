@@ -46,11 +46,14 @@
 
 ## Requirements
 
-- PHP 8.2 or later
+- PHP 8.3 or later
 - Extensions: `zlib`
 - Optional extension: `gd`, required to import the images that need a conversion (resizing, interlaced PNG images, and the formats other than JPEG and PNG); without it such an import throws an exception naming the extension
 - Optional extension: `imagick`, used to split the alpha channel when `gd` is not loaded
 - Composer
+
+Support for a PHP version is dropped when it reaches its End of Life (EOL), the date its official security support ends.
+See [PHP Supported Versions](https://www.php.net/supported-versions.php).
 
 ---
 

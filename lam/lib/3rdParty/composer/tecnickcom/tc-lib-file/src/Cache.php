@@ -40,12 +40,12 @@ class Cache
      * generated name: allowed inside a field, it would let the prefix scan in
      * delete() match across field boundaries.
      */
-    private const SAFE_NAME_PATTERN = '/[^a-zA-Z0-9\-]/';
+    private const string SAFE_NAME_PATTERN = '/[^a-zA-Z0-9\-]/';
 
     /**
      * Number of distinct file names getNewFileName() tries before giving up.
      */
-    private const MAX_NAME_ATTEMPTS = 3;
+    private const int MAX_NAME_ATTEMPTS = 3;
 
     /**
      * Cache directory path

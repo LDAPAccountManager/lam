@@ -515,6 +515,26 @@ use Com\Tecnick\Unicode\Convert as ObjUniConvert;
  *
  * @phpstan-type TAnnotOpts TAnnotOptsA|TAnnotOptsB|TAnnotOptsC|TAnnotOptsD|TAnnotOptsE
  *
+ * Widget text encrypted at output time with the annotation object number: the /MK
+ * string bytes ('mk': CA, RC and AC) and the button action ('action').
+ *
+ * @phpstan-type TAnnotDeferred array{
+ *        'mk'?: array<string, string>,
+ *        'action'?: string|array<array-key, mixed>,
+ *    }
+ *
+ * Extra annotation entries: the part of the appearance shown in the annotation
+ * rectangle ('apbox': x, y, width and height in user units, origin at the bottom-left
+ * corner of the appearance, written as the appearance /BBox), the deferred widget
+ * text ('deferred') and the template annotation an annotation was placed from
+ * ('src', the same for every copy of it).
+ *
+ * @phpstan-type TAnnotExtra array{
+ *        'apbox'?: array{0: float, 1: float, 2: float, 3: float},
+ *        'deferred'?: TAnnotDeferred,
+ *        'src'?: string,
+ *    }
+ *
  * @phpstan-type TAnnot array{
  *        'n': int,
  *        'x': float,
@@ -523,6 +543,9 @@ use Com\Tecnick\Unicode\Convert as ObjUniConvert;
  *        'h': float,
  *        'txt': string,
  *        'opt': TAnnotOpts,
+ *        'apbox'?: array{0: float, 1: float, 2: float, 3: float},
+ *        'deferred'?: TAnnotDeferred,
+ *        'src'?: string,
  *    }
  *
  * @phpstan-type TGTransparency array{
@@ -551,6 +574,8 @@ use Com\Tecnick\Unicode\Convert as ObjUniConvert;
  *         'h': float,
  *         'pheight': float,
  *         'gheight': float,
+ *         'doctpl'?: bool,
+ *         'dests'?: array<string, array{'x': float, 'y': float}>,
  *     }
  *
  * @phpstan-type TPatternObject array{
@@ -716,7 +741,7 @@ abstract class Base
     /**
      * TCPDF version.
      */
-    protected string $version = '8.93.3';
+    protected string $version = '8.95.0';
 
     /**
      * Encrypt object.
@@ -937,7 +962,7 @@ abstract class Base
      *
      * @var array<string>
      */
-    protected const VALIDUNITS = [
+    protected const array VALIDUNITS = [
         '%',
         'ch',
         'cm',
@@ -961,7 +986,7 @@ abstract class Base
      *
      * @var array<string, float>
      */
-    protected const FONTRELSIZE = [
+    protected const array FONTRELSIZE = [
         'xx-small' => -4.0,
         'x-small' => -3.0,
         'smaller' => -3.0,
@@ -978,21 +1003,21 @@ abstract class Base
      *
      * @var float
      */
-    protected const FONT_SMALL_RATIO = 2 / 3;
+    protected const float FONT_SMALL_RATIO = 2 / 3;
 
     /**
      * Default monospaced font.
      *
      * @var string
      */
-    protected const FONT_MONO = 'courier';
+    protected const string FONT_MONO = 'courier';
 
     /**
      * Default reference values for unit conversion.
      *
      * @var TRefUnitValues
      */
-    protected const REFUNITVAL = [
+    protected const array REFUNITVAL = [
         'parent' => 1.0,
         'font' => [
             'rootsize' => 10.0,
@@ -1016,7 +1041,7 @@ abstract class Base
      *
      * @var float
      */
-    protected const DPI_PDF = 72.0;
+    protected const float DPI_PDF = 72.0;
 
     /**
      * DPI (Dot Per Inch) Image/CSS Resolution (do not change).
@@ -1024,14 +1049,14 @@ abstract class Base
      *
      * @var float
      */
-    protected const DPI_IMG = 96.0;
+    protected const float DPI_IMG = 96.0;
 
     /**
      * DPI (Dot Per Inch) ratio between internal PDF points and pixels.
      *
      * @var float
      */
-    protected const DPI_PIXEL_RATIO = self::DPI_PDF / self::DPI_IMG;
+    protected const float DPI_PIXEL_RATIO = self::DPI_PDF / self::DPI_IMG;
 
     /**
      * Unit of measure conversion ratio.
@@ -1293,14 +1318,14 @@ abstract class Base
      *
      * @var string
      */
-    protected const BYTERANGE = '/ByteRange[0 ********** ********** **********]';
+    protected const string BYTERANGE = '/ByteRange[0 ********** ********** **********]';
 
     /**
      * Digital signature max length.
      *
      * @var int
      */
-    protected const SIGMAXLEN = 11_742;
+    protected const int SIGMAXLEN = 11_742;
 
     /**
      * User rights Data.
@@ -1402,26 +1427,26 @@ abstract class Base
      * The default relative position of the cell origin when
      * the border is centered on the cell edge.
      */
-    public const BORDERPOS_DEFAULT = 0.0;
+    public const float BORDERPOS_DEFAULT = 0.0;
 
     /**
      * The relative position of the cell origin when
      * the border is external to the cell edge.
      */
-    public const BORDERPOS_EXTERNAL = -0.5; //-1/2
+    public const float BORDERPOS_EXTERNAL = -0.5; //-1/2
 
     /**
      * The relative position of the cell origin when
      * the border is internal to the cell edge.
      */
-    public const BORDERPOS_INTERNAL = 0.5; // 1/2
+    public const float BORDERPOS_INTERNAL = 0.5; // 1/2
 
     /**
      * Default values for cell boundaries.
      *
      * @var TCellBound
      */
-    public const ZEROCELLBOUND = [
+    public const array ZEROCELLBOUND = [
         'T' => 0.0,
         'R' => 0.0,
         'B' => 0.0,
@@ -1433,7 +1458,7 @@ abstract class Base
      *
      * @var TCellDef
      */
-    public const ZEROCELL = [
+    public const array ZEROCELL = [
         'margin' => self::ZEROCELLBOUND,
         'padding' => self::ZEROCELLBOUND,
         'borderpos' => self::BORDERPOS_DEFAULT,

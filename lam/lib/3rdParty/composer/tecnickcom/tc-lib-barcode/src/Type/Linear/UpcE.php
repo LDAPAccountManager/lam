@@ -37,6 +37,7 @@ use Com\Tecnick\Barcode\Exception as BarcodeException;
  */
 class UpcE extends \Com\Tecnick\Barcode\Type\Linear\UpcA
 {
+    #[\Override]
     protected function getCharAt(string $value, int $index): string
     {
         return $value[$index] ?? '0';
@@ -51,6 +52,7 @@ class UpcE extends \Com\Tecnick\Barcode\Type\Linear\UpcA
         return \array_values($pattern);
     }
 
+    #[\Override]
     protected function getBarPattern(string $parity, string $digit): string
     {
         return $this::CHBAR[$parity][$digit] ?? '';
@@ -61,7 +63,7 @@ class UpcE extends \Com\Tecnick\Barcode\Type\Linear\UpcA
      *
      * @var string
      */
-    protected const FORMAT = 'UPCE';
+    protected const string FORMAT = 'UPCE';
 
     /**
      * Fixed code length
@@ -79,7 +81,7 @@ class UpcE extends \Com\Tecnick\Barcode\Type\Linear\UpcA
      *
      * @var array<int|string, array<int|string, array<string>>>
      */
-    protected const PARITIES_UPCE = [
+    protected const array PARITIES_UPCE = [
         0 => [
             '0' => ['B', 'B', 'B', 'A', 'A', 'A'],
             '1' => ['B', 'B', 'A', 'B', 'A', 'A'],
@@ -162,6 +164,7 @@ class UpcE extends \Com\Tecnick\Barcode\Type\Linear\UpcA
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function formatCode(): void
     {
         $code = $this->maincode;
@@ -211,6 +214,7 @@ class UpcE extends \Com\Tecnick\Barcode\Type\Linear\UpcA
      * @throws BarcodeException in case of error
      * @throws \Com\Tecnick\Color\Exception in case of color error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->validateCode();

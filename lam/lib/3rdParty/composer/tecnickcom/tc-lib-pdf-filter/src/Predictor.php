@@ -41,12 +41,12 @@ class Predictor
     /**
      * @var int Largest accepted Colors value.
      */
-    private const MAX_COLORS = 0xFFFF;
+    private const int MAX_COLORS = 0xFFFF;
 
     /**
      * @var int Largest accepted Columns value.
      */
-    private const MAX_COLUMNS = 0x7FFF_FFFF;
+    private const int MAX_COLUMNS = 0x7FFF_FFFF;
 
     /**
      * Reverse the predictor described by the DecodeParms.

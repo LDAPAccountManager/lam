@@ -46,6 +46,7 @@ class JbigTwo implements \Com\Tecnick\Pdf\Filter\Type\Template
      *
      * @throws PPException if jbig2dec is not found or exits with an error.
      */
+    #[\Override]
     public function decode(string $data, array $params = []): string
     {
         if ($data === '') {

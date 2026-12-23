@@ -104,6 +104,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
      *
      * @throws BarcodeException in case of an empty barcode or invalid padding
      */
+    #[\Override]
     public function setSize(int $width, int $height, array $padding = [0, 0, 0, 0]): static
     {
         if ($this->ncols <= 0 || $this->nrows <= 0) {
@@ -174,6 +175,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
      * @throws ColorException in case of color error
      * @throws BarcodeException in case of empty or transparent color
      */
+    #[\Override]
     public function setColor(string $color): static
     {
         $colobj = $this->getRgbColorObject($color);
@@ -193,6 +195,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
      *
      * @throws ColorException in case of color error
      */
+    #[\Override]
     public function setBackgroundColor(string $color): static
     {
         $this->bg_color_obj = $this->getRgbColorObject($color);
@@ -253,6 +256,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
      *             'bars': array<array{int, int, int, int}>,
      *         }
      */
+    #[\Override]
     public function getArray(): array
     {
         return [
@@ -279,6 +283,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
     /**
      * Get the extended code (code + checksum)
      */
+    #[\Override]
     public function getExtendedCode(): string
     {
         return $this->extcode;
@@ -324,6 +329,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
      *                              Defaults to a md5 hash of the data.
      *                              The file extension is always '.svg'.
      */
+    #[\Override]
     public function getSvg(?string $filename = null): void
     {
         $this->getHTTPFile($this->getSvgCode(), 'application/svg+xml', 'svg', $filename);
@@ -334,6 +340,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
      *
      * @return string Inline SVG code.
      */
+    #[\Override]
     public function getInlineSvgCode(): string
     {
         // ENT_SUBSTITUTE replaces the invalid UTF-8 sequences of a binary payload
@@ -413,6 +420,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
      *
      * @return string SVG code
      */
+    #[\Override]
     public function getSvgCode(): string
     {
         return '<?xml version="1.0" standalone="no" ?>' . "\n" . $this->getInlineSvgCode();
@@ -423,6 +431,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
      *
      * @return string HTML code (DIV block)
      */
+    #[\Override]
     public function getHtmlDiv(): string
     {
         $html = \sprintf(
@@ -461,6 +470,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
      *
      * @throws BarcodeException in case image generation fails
      */
+    #[\Override]
     public function getPng(?string $filename = null): void
     {
         $this->getHTTPFile($this->getPngData(), 'image/png', 'png', $filename);
@@ -475,6 +485,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
      *
      * @throws BarcodeException in case image generation fails or neither extension is loaded
      */
+    #[\Override]
     public function getPngData(bool $imagick = true): string
     {
         if ($imagick && $this->isExtensionLoaded('imagick')) {
@@ -525,7 +536,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
     /**
      * Maximum width or height, in pixels, of a rendered barcode image.
      */
-    protected const MAX_IMAGE_SIDE = 30_000;
+    protected const int MAX_IMAGE_SIDE = 30_000;
 
     /**
      * Compute and validate the rendered image dimensions, in pixels.
@@ -558,6 +569,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
      *
      * @throws BarcodeException if the Imagick library is not installed or the image is too large
      */
+    #[\Override]
     public function getPngDataImagick(): string
     {
         $this->requireExtension('imagick', 'Imagick PNG output');
@@ -630,6 +642,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
      *
      * @throws BarcodeException if the GD library is not installed or the image is too large
      */
+    #[\Override]
     public function getGd(): \GdImage
     {
         $this->requireExtension('gd', 'GD image output');
@@ -663,6 +676,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
      * @param string $space_char Character or string to use for filling empty spaces
      * @param string $bar_char   Character or string to use for filling bars
      */
+    #[\Override]
     public function getGrid(string $space_char = '0', string $bar_char = '1'): string
     {
         $raw = $this->getGridArray($space_char, $bar_char);
@@ -679,6 +693,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
      *
      * @return array<int, array{float, float, float, float}>
      */
+    #[\Override]
     public function getBarsArrayXYXY(): array
     {
         $rect = [];
@@ -718,6 +733,7 @@ abstract class Type extends \Com\Tecnick\Barcode\Type\Convert implements Model
      *
      * @return array<int, array{float, float, float, float}>
      */
+    #[\Override]
     public function getBarsArrayXYWH(): array
     {
         $rect = [];

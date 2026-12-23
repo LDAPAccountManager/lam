@@ -759,7 +759,7 @@ class WhitePagesPersistenceStrategyFileSystem implements WhitePagesPersistenceSt
  */
 class WhitePagesPersistenceStrategyPdo implements WhitePagesPersistenceStrategy {
 
-	private const TABLE_NAME = 'white_pages_profiles';
+	private const string TABLE_NAME = 'white_pages_profiles';
 	private PDO $pdo;
 
 	/**
@@ -1265,7 +1265,7 @@ class WhitePagesLdapConnection {
  */
 class WhitePagesSearch {
 
-	private const SEPARATOR = '|';
+	private const string SEPARATOR = '|';
 
 	/**
 	 * Generates the search data.

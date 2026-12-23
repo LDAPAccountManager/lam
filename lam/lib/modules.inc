@@ -2810,8 +2810,8 @@ class ScopeAndModuleValidation {
 	/** @var string[]|null $cachedScopeNames names */
 	private static ?array $cachedScopeNames = null;
 
-	private const REGEX_SCOPE = "/^[a-z0-9_-]+$/i";
-	private const REGEX_MODULE = "/^[a-z0-9_-]+$/i";
+	private const string REGEX_SCOPE = "/^[a-z0-9_-]+$/i";
+	private const string REGEX_MODULE = "/^[a-z0-9_-]+$/i";
 
 	/**
 	 * Checks if the provided scope name is valid.

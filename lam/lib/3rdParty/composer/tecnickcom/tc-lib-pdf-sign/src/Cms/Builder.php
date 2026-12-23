@@ -54,7 +54,7 @@ final class Builder
      *
      * @var array<string, array{int, string}>
      */
-    private const SIGNATURES = [
+    private const array SIGNATURES = [
         'sha256' => [OPENSSL_ALGO_SHA256, '1.2.840.10045.4.3.2'],
         'sha384' => [OPENSSL_ALGO_SHA384, '1.2.840.10045.4.3.3'],
         'sha512' => [OPENSSL_ALGO_SHA512, '1.2.840.10045.4.3.4'],

@@ -38,7 +38,7 @@ class Encoding
      *
      * @var array<string, array<int, string>>
      */
-    public const MAP = [
+    public const array MAP = [
         // encoding map for: cp874
         'cp874' => [
             0 => '.notdef',

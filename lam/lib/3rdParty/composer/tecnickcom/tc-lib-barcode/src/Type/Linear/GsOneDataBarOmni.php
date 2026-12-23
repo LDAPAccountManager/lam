@@ -52,22 +52,22 @@ class GsOneDataBarOmni extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBar
      *
      * @var string
      */
-    protected const FORMAT = 'DATABAR';
+    protected const string FORMAT = 'DATABAR';
 
     /**
      * Number of values of an inside (15,4) data character
      */
-    protected const INSIDE_VALUES = 1_597;
+    protected const int INSIDE_VALUES = 1_597;
 
     /**
      * Number of values of a data character pair
      */
-    protected const PAIR_VALUES = 4_537_077;
+    protected const int PAIR_VALUES = 4_537_077;
 
     /**
      * Checksum modulus, the number of usable finder pattern pairs
      */
-    protected const CHECKSUM_MODULUS = 79;
+    protected const int CHECKSUM_MODULUS = 79;
 
     /**
      * Characteristics of the (16,4) outside data characters, one row per group:
@@ -76,7 +76,7 @@ class GsOneDataBarOmni extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBar
      *
      * @var array<int, array{int, int, int, int, int, int, int}>
      */
-    protected const OUTSIDE = [
+    protected const array OUTSIDE = [
         [0,     12, 4,  8, 1, 161, 1],
         [161,   10, 6,  6, 3, 80,  10],
         [961,   8,  8,  4, 5, 31,  34],
@@ -90,7 +90,7 @@ class GsOneDataBarOmni extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBar
      *
      * @var array<int, array{int, int, int, int, int, int, int}>
      */
-    protected const INSIDE = [
+    protected const array INSIDE = [
         [0,     5,  10, 2, 7, 4,  84],
         [336,   7,  8,  4, 5, 20, 35],
         [1_036, 9,  6,  6, 3, 48, 10],
@@ -103,7 +103,7 @@ class GsOneDataBarOmni extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBar
      *
      * @var array<int, array{int, int, int, int, int}>
      */
-    protected const FINDER = [
+    protected const array FINDER = [
         [3, 8, 2, 1, 1],
         [3, 5, 5, 1, 1],
         [3, 3, 7, 1, 1],
@@ -118,7 +118,7 @@ class GsOneDataBarOmni extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBar
     /**
      * Symbol height in modules
      */
-    protected const SYMBOL_HEIGHT = 33;
+    protected const int SYMBOL_HEIGHT = 33;
 
     /**
      * Value of the left finder pattern
@@ -280,6 +280,7 @@ class GsOneDataBarOmni extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBar
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->formatCode();

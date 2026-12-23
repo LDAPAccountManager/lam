@@ -43,21 +43,21 @@ class Dmre extends \Com\Tecnick\Barcode\Type\Square\Datamatrix
      *
      * @var string
      */
-    protected const FORMAT = 'DMRE';
+    protected const string FORMAT = 'DMRE';
 
     /**
      * Number of data codewords of the largest symbol, the 26x64.
      *
      * @var int
      */
-    protected const MAXCDW = 118;
+    protected const int MAXCDW = 118;
 
     /**
      * Key of the DMRE symbol sizes in the symbol attribute table.
      *
      * @var string
      */
-    protected const SHAPE = 'E';
+    protected const string SHAPE = 'E';
 
     /**
      * Set extra (optional) parameters:
@@ -65,6 +65,7 @@ class Dmre extends \Com\Tecnick\Barcode\Type\Square\Datamatrix
      *     2: ENCODING: ASCII (default), C40, TXT, X12, EDIFACT, BASE256.
      *     3: SIZE: symbol size as rows by columns, as in 26x64; the smallest size that fits by default.
      */
+    #[\Override]
     protected function setParameters(): void
     {
         parent::setParameters();

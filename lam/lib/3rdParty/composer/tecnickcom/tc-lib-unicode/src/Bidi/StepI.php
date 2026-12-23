@@ -34,6 +34,7 @@ class StepI extends \Com\Tecnick\Unicode\Bidi\StepBase
     /**
      * Process I steps
      */
+    #[\Override]
     protected function process(): void
     {
         $this->seq['maxlevel'] = 0;

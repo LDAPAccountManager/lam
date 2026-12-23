@@ -42,10 +42,10 @@ class Identcode extends \Com\Tecnick\Barcode\Type\Linear\DeutschePost
      *
      * @var string
      */
-    protected const FORMAT = 'IDENTCODE';
+    protected const string FORMAT = 'IDENTCODE';
 
     /**
      * Total number of digits, including the check digit
      */
-    protected const CODE_LENGTH = 12;
+    protected const int CODE_LENGTH = 12;
 }

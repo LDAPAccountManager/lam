@@ -38,7 +38,7 @@ class freeRadius extends baseModule {
 	/**
 	 * These attributes will be ignored by default if a new account is copied from an existing one.
 	 */
-	private const ATTRIBUTES_TO_IGNORE_ON_COPY = ['radiusFramedIPAddress'];
+	private const array ATTRIBUTES_TO_IGNORE_ON_COPY = ['radiusFramedIPAddress'];
 
 	/** @var string[]|null $profileCache cache for profile DNs */
 	private ?array $profileCache = null;

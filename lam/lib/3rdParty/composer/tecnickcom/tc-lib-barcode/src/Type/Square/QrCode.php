@@ -50,7 +50,7 @@ class QrCode extends \Com\Tecnick\Barcode\Type\Square
      *
      * @var string
      */
-    protected const FORMAT = 'QRCODE';
+    protected const string FORMAT = 'QRCODE';
 
     /**
      * QR Code version, from 1 to 40, or 0 to select the smallest symbol able to
@@ -116,6 +116,7 @@ class QrCode extends \Com\Tecnick\Barcode\Type\Square
      * @SuppressWarnings("PHPMD.CyclomaticComplexity")
      * @SuppressWarnings("PHPMD.NPathComplexity")
      */
+    #[\Override]
     protected function setParameters(): void
     {
         parent::setParameters();
@@ -184,6 +185,7 @@ class QrCode extends \Com\Tecnick\Barcode\Type\Square
      * @throws BarcodeException in case of error
      * @throws \Random\RandomException in case of random generation error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $code = $this->getEncodedPayload();

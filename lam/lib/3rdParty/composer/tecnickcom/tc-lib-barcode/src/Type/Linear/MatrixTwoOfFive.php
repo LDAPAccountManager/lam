@@ -42,7 +42,7 @@ class MatrixTwoOfFive extends \Com\Tecnick\Barcode\Type\Linear\StandardTwoOfFive
      *
      * @var string
      */
-    protected const FORMAT = 'S25MATRIX';
+    protected const string FORMAT = 'S25MATRIX';
 
     /**
      * Map characters to barcodes, including the separator space that follows
@@ -50,7 +50,7 @@ class MatrixTwoOfFive extends \Com\Tecnick\Barcode\Type\Linear\StandardTwoOfFive
      *
      * @var array<int|string, string>
      */
-    protected const CHBAR = [
+    protected const array CHBAR = [
         '0' => '1011100010',
         '1' => '1110101110',
         '2' => '1000101110',
@@ -68,12 +68,12 @@ class MatrixTwoOfFive extends \Com\Tecnick\Barcode\Type\Linear\StandardTwoOfFive
      *
      * @var string
      */
-    protected const START = '11101010';
+    protected const string START = '11101010';
 
     /**
      * Stop pattern
      *
      * @var string
      */
-    protected const STOP = '1110101';
+    protected const string STOP = '1110101';
 }

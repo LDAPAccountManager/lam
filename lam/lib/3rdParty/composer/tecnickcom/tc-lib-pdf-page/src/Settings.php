@@ -50,38 +50,38 @@ abstract class Settings extends \Com\Tecnick\Pdf\Page\Box
     /**
      * Epsilon precision used to compare floating point values.
      */
-    public const EPS = 0.0001;
+    public const float EPS = 0.0001;
 
     /**
      * Largest first number of a page label range: the largest PDF integer
      * (ISO 32000-1, Annex C).
      */
-    public const MAX_PAGE_LABEL_START = 2_147_483_647;
+    public const int MAX_PAGE_LABEL_START = 2_147_483_647;
 
     /**
      * Page label numbering styles (ISO 32000-1, 12.4.2): decimal arabic, upper and
      * lower case roman, upper and lower case letters, and '' for no numeric part.
      */
-    public const PAGE_LABEL_STYLES = ['D', 'R', 'r', 'A', 'a', ''];
+    public const array PAGE_LABEL_STYLES = ['D', 'R', 'r', 'A', 'a', ''];
 
     /**
      * Maximum number of equal vertical columns a page can be split into.
      */
-    public const MAX_COLUMNS = 1000;
+    public const int MAX_COLUMNS = 1000;
 
     /**
      * Alias for total number of pages in a group.
      *
      * @var string
      */
-    public const PAGE_TOT = '~#PT';
+    public const string PAGE_TOT = '~#PT';
 
     /**
      * Alias for page number.
      *
      * @var string
      */
-    public const PAGE_NUM = '~#PN';
+    public const string PAGE_NUM = '~#PN';
 
     /**
      * Array of pages (stack).

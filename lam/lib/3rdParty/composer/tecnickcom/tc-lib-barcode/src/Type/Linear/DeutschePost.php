@@ -41,20 +41,21 @@ abstract class DeutschePost extends \Com\Tecnick\Barcode\Type\Linear\Interleaved
     /**
      * Total number of digits, including the check digit
      */
-    protected const CODE_LENGTH = 0;
+    protected const int CODE_LENGTH = 0;
 
     /**
      * Weights applied to the data digits, from the leftmost one
      *
      * @var array<int, int>
      */
-    protected const WEIGHT = [4, 9];
+    protected const array WEIGHT = [4, 9];
 
     /**
      * Calculate the check digit of the data digits
      *
      * @param string $code Data digits, without the check digit
      */
+    #[\Override]
     protected function getChecksum(string $code): int
     {
         $sum = 0;
@@ -99,6 +100,7 @@ abstract class DeutschePost extends \Com\Tecnick\Barcode\Type\Linear\Interleaved
      *
      * @throws BarcodeException if the supplied check digit is wrong
      */
+    #[\Override]
     protected function formatCode(): void
     {
         $data_len = $this::CODE_LENGTH - 1;
@@ -118,6 +120,7 @@ abstract class DeutschePost extends \Com\Tecnick\Barcode\Type\Linear\Interleaved
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->validateCode();

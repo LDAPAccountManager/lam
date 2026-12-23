@@ -39,14 +39,14 @@ class CodeNineThree extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNineExtChe
      *
      * @var string
      */
-    protected const FORMAT = 'C93';
+    protected const string FORMAT = 'C93';
 
     /**
      * Map characters to barcodes
      *
      * @var array<int|string, string>
      */
-    protected const CHBAR = [
+    protected const array CHBAR = [
         32 => '311211', // space
         36 => '321111', // $
         37 => '211131', // %
@@ -102,7 +102,7 @@ class CodeNineThree extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNineExtChe
      *
      * @var array<string>
      */
-    protected const EXTCODES = [
+    protected const array EXTCODES = [
         "\x83U",
         "\x80A",
         "\x80B",
@@ -239,7 +239,7 @@ class CodeNineThree extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNineExtChe
      *
      * @var array<string>
      */
-    protected const CHKSUM = [
+    protected const array CHKSUM = [
         '0',
         '1',
         '2',
@@ -301,6 +301,7 @@ class CodeNineThree extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNineExtChe
      *
      * @return string char checksum.
      */
+    #[\Override]
     protected function getChecksum(string $code): string
     {
         // translate special characters
@@ -345,6 +346,7 @@ class CodeNineThree extends \Com\Tecnick\Barcode\Type\Linear\CodeThreeNineExtChe
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->ncols = 0;

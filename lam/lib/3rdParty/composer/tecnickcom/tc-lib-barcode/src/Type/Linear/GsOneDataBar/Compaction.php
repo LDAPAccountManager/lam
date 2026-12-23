@@ -44,41 +44,41 @@ class Compaction
      *
      * @var string
      */
-    public const FNC1 = "\xF1";
+    public const string FNC1 = "\xF1";
 
     /**
      * Number of bits of a symbol character
      */
-    public const CHARACTER_BITS = 12;
+    public const int CHARACTER_BITS = 12;
 
     /**
      * Numeric encodation scheme
      */
-    public const NUMERIC = 0;
+    public const int NUMERIC = 0;
 
     /**
      * Alphanumeric encodation scheme
      */
-    public const ALPHANUMERIC = 1;
+    public const int ALPHANUMERIC = 1;
 
     /**
      * ISO/IEC 646 encodation scheme
      */
-    public const ISO646 = 2;
+    public const int ISO646 = 2;
 
     /**
      * Latch to the numeric encodation scheme
      *
      * @var string
      */
-    protected const LATCH_NUMERIC = '000';
+    protected const string LATCH_NUMERIC = '000';
 
     /**
      * Latch to the alphanumeric encodation scheme, from the numeric scheme
      *
      * @var string
      */
-    protected const LATCH_ALPHANUMERIC_FROM_NUMERIC = '0000';
+    protected const string LATCH_ALPHANUMERIC_FROM_NUMERIC = '0000';
 
     /**
      * Latch to the other of the alphanumeric and ISO/IEC 646 schemes.
@@ -87,24 +87,24 @@ class Compaction
      *
      * @var string
      */
-    protected const LATCH_SWITCH = '00100';
+    protected const string LATCH_SWITCH = '00100';
 
     /**
      * Value of the Function 1 Symbol Character in the numeric scheme
      */
-    protected const FNC1_NUMERIC = 10;
+    protected const int FNC1_NUMERIC = 10;
 
     /**
      * Value of the Function 1 Symbol Character in the other two schemes
      */
-    protected const FNC1_VALUE = 15;
+    protected const int FNC1_VALUE = 15;
 
     /**
      * Six bit values of the punctuation of the alphanumeric scheme
      *
      * @var array<string, int>
      */
-    protected const ALPHANUMERIC_PUNCTUATION = [
+    protected const array ALPHANUMERIC_PUNCTUATION = [
         '*' => 58,
         ',' => 59,
         '-' => 60,
@@ -117,7 +117,7 @@ class Compaction
      *
      * @var array<string, int>
      */
-    protected const ISO646_PUNCTUATION = [
+    protected const array ISO646_PUNCTUATION = [
         '!' => 232,
         '"' => 233,
         '%' => 234,

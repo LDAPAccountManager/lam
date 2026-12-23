@@ -39,37 +39,37 @@ abstract class Data
      *
      * @var string
      */
-    public const CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/+%';
+    public const string CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/+%';
 
     /**
      * Code character value of Shift 1
      */
-    public const SHIFT_ONE = 43;
+    public const int SHIFT_ONE = 43;
 
     /**
      * Code character value of Shift 2
      */
-    public const SHIFT_TWO = 44;
+    public const int SHIFT_TWO = 44;
 
     /**
      * Code character value of FNC 1
      */
-    public const FNC_ONE = 45;
+    public const int FNC_ONE = 45;
 
     /**
      * Code character value of FNC 2
      */
-    public const FNC_TWO = 46;
+    public const int FNC_TWO = 46;
 
     /**
      * Code character value of FNC 3
      */
-    public const FNC_THREE = 47;
+    public const int FNC_THREE = 47;
 
     /**
      * Code character value of the numeric shift, which is also the pad character
      */
-    public const NUMERIC_SHIFT = 48;
+    public const int NUMERIC_SHIFT = 48;
 
     /**
      * Code characters of each of the 128 ASCII characters, in code point order.
@@ -77,7 +77,7 @@ abstract class Data
      *
      * @var array<int, array<int, int>>
      */
-    public const ASCII = [
+    public const array ASCII = [
         [43, 38],
         [43, 10],
         [43, 11],
@@ -214,7 +214,7 @@ abstract class Data
      *
      * @var array<int, array<int, int>>
      */
-    public const ROW_PARITY = [
+    public const array ROW_PARITY = [
         [1, 0, 0, 1],
         [0, 1, 0, 1],
         [1, 1, 0, 0],
@@ -231,7 +231,7 @@ abstract class Data
      *
      * @var array<int, int>
      */
-    public const MODE_WEIGHT = [20, 16, 38];
+    public const array MODE_WEIGHT = [20, 16, 38];
 
     /**
      * Check character weighting values of the symbol characters. The table
@@ -241,7 +241,7 @@ abstract class Data
      *
      * @var array<int, int>
      */
-    public const WEIGHT = [
+    public const array WEIGHT = [
         1,
         9,
         31,
@@ -285,7 +285,7 @@ abstract class Data
      *
      * @var array<int, string>
      */
-    public const PATTERNS = [
+    public const array PATTERNS = [
         '1152113222121116',
         '2511213142121114',
         '1421213231221115',

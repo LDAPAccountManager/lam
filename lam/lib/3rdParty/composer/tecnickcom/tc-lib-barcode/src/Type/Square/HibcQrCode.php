@@ -52,7 +52,7 @@ class HibcQrCode extends \Com\Tecnick\Barcode\Type\Square\QrCode
      *
      * @var string
      */
-    protected const FORMAT = 'HIBCQR';
+    protected const string FORMAT = 'HIBCQR';
 
     /**
      * Get the bars array
@@ -60,6 +60,7 @@ class HibcQrCode extends \Com\Tecnick\Barcode\Type\Square\QrCode
      * @throws BarcodeException in case of error
      * @throws \Random\RandomException in case of random generation error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->extcode = $this->getHibcExtendedCode($this->code);

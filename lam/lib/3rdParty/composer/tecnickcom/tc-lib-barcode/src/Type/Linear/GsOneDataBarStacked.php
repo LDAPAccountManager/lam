@@ -48,24 +48,24 @@ class GsOneDataBarStacked extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBarO
      *
      * @var string
      */
-    protected const FORMAT = 'DATABARSTACK';
+    protected const string FORMAT = 'DATABARSTACK';
 
     /**
      * Height in modules of the top row
      */
-    protected const TOP_HEIGHT = 5;
+    protected const int TOP_HEIGHT = 5;
 
     /**
      * Height in modules of the bottom row
      */
-    protected const BOTTOM_HEIGHT = 7;
+    protected const int BOTTOM_HEIGHT = 7;
 
     /**
      * Guard pattern added to the inner end of each row: a bar and a space of one module
      *
      * @var array<int, int>
      */
-    protected const ROW_GUARD = [1, 1];
+    protected const array ROW_GUARD = [1, 1];
 
     /**
      * Get the modules of the two rows of the symbol.
@@ -87,7 +87,7 @@ class GsOneDataBarStacked extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBarO
     /**
      * Number of modules at each end of the separator pattern that are always spaces
      */
-    protected const SEPARATOR_MARGIN = 4;
+    protected const int SEPARATOR_MARGIN = 4;
 
     /**
      * Get the rows of the separator pattern.
@@ -125,6 +125,7 @@ class GsOneDataBarStacked extends \Com\Tecnick\Barcode\Type\Linear\GsOneDataBarO
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->formatCode();

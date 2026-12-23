@@ -70,7 +70,7 @@ include_once __DIR__ . '/tools/treeview.inc';
  * @package LAM\TOOLS\TREEVIEW
  */
 class TreeView {
-	private const AD_DELETED_DELIMITER = '\0ADEL:';
+	private const string AD_DELETED_DELIMITER = '\0ADEL:';
 
 	/**
 	 * @var AttributeType[]|null schema attributes

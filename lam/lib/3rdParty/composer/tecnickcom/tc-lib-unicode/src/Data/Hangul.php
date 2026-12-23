@@ -44,17 +44,17 @@ final class Hangul
     /**
      * First precomposed Hangul syllable: U+AC00 HANGUL SYLLABLE GA.
      */
-    public const SBASE = 0xAC00;
+    public const int SBASE = 0xAC00;
 
     /**
      * First Hangul leading consonant (choseong): U+1100 HANGUL CHOSEONG KIYEOK.
      */
-    public const LBASE = 0x1100;
+    public const int LBASE = 0x1100;
 
     /**
      * First Hangul vowel (jungseong): U+1161 HANGUL JUNGSEONG A.
      */
-    public const VBASE = 0x1161;
+    public const int VBASE = 0x1161;
 
     /**
      * Trailing consonant base value: U+11A7.
@@ -63,21 +63,21 @@ final class Hangul
      * one below that, so that (T - TBase) gives a 1-based index and a T of
      * TBase itself encodes "no trailing consonant" (index 0).
      */
-    public const TBASE = 0x11A7;
+    public const int TBASE = 0x11A7;
 
     /**
      * Number of leading consonants (19).
      *
      * Covers U+1100-U+1112.
      */
-    public const LCOUNT = 19;
+    public const int LCOUNT = 19;
 
     /**
      * Number of vowels (21).
      *
      * Covers U+1161-U+1175.
      */
-    public const VCOUNT = 21;
+    public const int VCOUNT = 21;
 
     /**
      * Number of trailing consonant slots (28), including the "none" slot.
@@ -85,19 +85,19 @@ final class Hangul
      * Effective trailing consonants: U+11A8-U+11C2 (27 codepoints).
      * The 28th slot represents absence of a trailing consonant.
      */
-    public const TCOUNT = 28;
+    public const int TCOUNT = 28;
 
     /**
      * Number of precomposed syllables per leading consonant.
      *
      * NCount = VCount * TCount = 21 * 28 = 588.
      */
-    public const NCOUNT = self::VCOUNT * self::TCOUNT;
+    public const int NCOUNT = self::VCOUNT * self::TCOUNT;
 
     /**
      * Total number of precomposed Hangul syllables.
      *
      * SCount = LCount * NCount = 19 * 588 = 11172.
      */
-    public const SCOUNT = self::LCOUNT * self::NCOUNT;
+    public const int SCOUNT = self::LCOUNT * self::NCOUNT;
 }

@@ -43,24 +43,24 @@ abstract class Css
      *
      * A digit-and-dot run such as "1.2.3" does not match.
      */
-    private const REX_NUMBER = '[+-]?(?:\d+(?:\.\d*)?|\.\d+)';
+    private const string REX_NUMBER = '[+-]?(?:\d+(?:\.\d*)?|\.\d+)';
 
     /**
      * A CSS component value: a number, optionally expressed as a percentage.
      *
      * Out-of-range values are accepted here and clamped by the component readers.
      */
-    private const REX_VALUE = self::REX_NUMBER . '%?';
+    private const string REX_VALUE = self::REX_NUMBER . '%?';
 
     /**
      * The separator between two CSS component values: a comma or a space run.
      */
-    private const REX_SEP = '(?:[\t\n\x0B\f\r ]*,[\t\n\x0B\f\r ]*|[\t\n\x0B\f\r ]+)';
+    private const string REX_SEP = '(?:[\t\n\x0B\f\r ]*,[\t\n\x0B\f\r ]*|[\t\n\x0B\f\r ]+)';
 
     /**
      * The optional alpha component: a comma or a slash, then a value.
      */
-    private const REX_ALPHA = '(?:[\t\n\x0B\f\r ]*[\/,][\t\n\x0B\f\r ]*(' . self::REX_VALUE . '))?';
+    private const string REX_ALPHA = '(?:[\t\n\x0B\f\r ]*[\/,][\t\n\x0B\f\r ]*(' . self::REX_VALUE . '))?';
 
     /**
      * Scales a parsed component value into the [0..1] range.

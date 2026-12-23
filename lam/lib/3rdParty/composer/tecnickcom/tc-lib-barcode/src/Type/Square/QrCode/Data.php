@@ -42,63 +42,63 @@ class Data
      *
      * @var int
      */
-    public const VERSION_MIN = 1;
+    public const int VERSION_MIN = 1;
 
     /**
      * Highest symbol version.
      *
      * @var int
      */
-    public const VERSION_MAX = 40;
+    public const int VERSION_MAX = 40;
 
     /**
      * Numeric encodation mode.
      *
      * @var int
      */
-    public const MODE_NUMERIC = 0;
+    public const int MODE_NUMERIC = 0;
 
     /**
      * Alphanumeric encodation mode.
      *
      * @var int
      */
-    public const MODE_ALPHANUM = 1;
+    public const int MODE_ALPHANUM = 1;
 
     /**
      * Byte encodation mode.
      *
      * @var int
      */
-    public const MODE_BYTE = 2;
+    public const int MODE_BYTE = 2;
 
     /**
      * Kanji encodation mode.
      *
      * @var int
      */
-    public const MODE_KANJI = 3;
+    public const int MODE_KANJI = 3;
 
     /**
      * Mode indicators of Table 2 of ISO/IEC 18004, by encodation mode.
      *
      * @var array<int, int>
      */
-    public const MODE_INDICATOR = [0b0001, 0b0010, 0b0100, 0b1000];
+    public const array MODE_INDICATOR = [0b0001, 0b0010, 0b0100, 0b1000];
 
     /**
      * Size in bits of the mode indicator, Table 2 of ISO/IEC 18004.
      *
      * @var int
      */
-    public const MODE_BITS = 4;
+    public const int MODE_BITS = 4;
 
     /**
      * Size in bits of the terminator, Table 2 of ISO/IEC 18004.
      *
      * @var int
      */
-    public const TERMINATOR_BITS = 4;
+    public const int TERMINATOR_BITS = 4;
 
     /**
      * Size in bits of the character count indicator, Table 3 of ISO/IEC 18004,
@@ -107,7 +107,7 @@ class Data
      *
      * @var array<int, array<int, int>>
      */
-    public const COUNT_BITS = [
+    public const array COUNT_BITS = [
         [10, 9, 8, 8],
         [12, 11, 16, 10],
         [14, 13, 16, 12],
@@ -118,21 +118,21 @@ class Data
      *
      * @var array<int, int>
      */
-    public const COUNT_GROUP_MAX = [9, 26, 40];
+    public const array COUNT_GROUP_MAX = [9, 26, 40];
 
     /**
      * Error correction levels in the order of ECC_INDICATOR and ECC_BLOCKS.
      *
      * @var array<string, int>
      */
-    public const ECC_LEVELS = ['L' => 0, 'M' => 1, 'Q' => 2, 'H' => 3];
+    public const array ECC_LEVELS = ['L' => 0, 'M' => 1, 'Q' => 2, 'H' => 3];
 
     /**
      * Error correction level indicators of Table 12 of ISO/IEC 18004, by level.
      *
      * @var array<int, int>
      */
-    public const ECC_INDICATOR = [0b01, 0b00, 0b11, 0b10];
+    public const array ECC_INDICATOR = [0b01, 0b00, 0b11, 0b10];
 
     /**
      * Alphanumeric character set of Table 5 of ISO/IEC 18004. The value of a
@@ -140,7 +140,7 @@ class Data
      *
      * @var string
      */
-    public const AN_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
+    public const string AN_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
 
     /**
      * Error correction characteristics of Table 9 of ISO/IEC 18004, by version
@@ -154,7 +154,7 @@ class Data
      *
      * @var array<int, array<int, array{int, int}>>
      */
-    public const ECC_BLOCKS = [
+    public const array ECC_BLOCKS = [
         1 => [[7, 1], [10, 1], [13, 1], [17, 1]],
         2 => [[10, 1], [16, 1], [22, 1], [28, 1]],
         3 => [[15, 1], [26, 1], [18, 2], [22, 2]],
@@ -205,7 +205,7 @@ class Data
      *
      * @var array<int, array<int, int>>
      */
-    public const ALIGN_CENTRES = [
+    public const array ALIGN_CENTRES = [
         1 => [],
         2 => [6, 18],
         3 => [6, 22],
@@ -255,7 +255,7 @@ class Data
      *
      * @var array<int, array{int, int, int}>
      */
-    public const KANJI_RANGES = [
+    public const array KANJI_RANGES = [
         [0x8140, 0x9FFC, 0x8140],
         [0xE040, 0xEBBF, 0xC140],
     ];
@@ -266,7 +266,7 @@ class Data
      *
      * @var array<int, int>
      */
-    public const PAD_CODEWORDS = [0xEC, 0x11];
+    public const array PAD_CODEWORDS = [0xEC, 0x11];
 
     /**
      * Generator polynomial of the BCH (15, 5) code of the format information,
@@ -274,14 +274,14 @@ class Data
      *
      * @var int
      */
-    public const FORMAT_GENERATOR = 0b101_0011_0111;
+    public const int FORMAT_GENERATOR = 0b101_0011_0111;
 
     /**
      * Mask applied to the format information, section 7.9.1 of ISO/IEC 18004.
      *
      * @var int
      */
-    public const FORMAT_MASK = 0b101_0100_0001_0010;
+    public const int FORMAT_MASK = 0b101_0100_0001_0010;
 
     /**
      * Generator polynomial of the BCH (18, 6) code of the version information,
@@ -289,7 +289,7 @@ class Data
      *
      * @var int
      */
-    public const VERSION_GENERATOR = 0b1_1111_0010_0101;
+    public const int VERSION_GENERATOR = 0b1_1111_0010_0101;
 
     /**
      * Lowest version that carries the version information, section 7.10 of
@@ -297,7 +297,7 @@ class Data
      *
      * @var int
      */
-    public const VERSION_INFO_MIN = 7;
+    public const int VERSION_INFO_MIN = 7;
 
     /**
      * Penalty points of a run of more than five modules of the same colour in a
@@ -305,7 +305,7 @@ class Data
      *
      * @var int
      */
-    public const N1 = 3;
+    public const int N1 = 3;
 
     /**
      * Penalty points of a two by two block of modules of the same colour,
@@ -313,7 +313,7 @@ class Data
      *
      * @var int
      */
-    public const N2 = 3;
+    public const int N2 = 3;
 
     /**
      * Penalty points of a 1:1:3:1:1 pattern next to four light modules,
@@ -321,7 +321,7 @@ class Data
      *
      * @var int
      */
-    public const N3 = 40;
+    public const int N3 = 40;
 
     /**
      * Penalty points of each five percent by which the proportion of dark
@@ -329,5 +329,5 @@ class Data
      *
      * @var int
      */
-    public const N4 = 10;
+    public const int N4 = 10;
 }

@@ -39,7 +39,7 @@ final class Math
      *
      * @var int
      */
-    private const MAX_INT_DIGITS = 8;
+    private const int MAX_INT_DIGITS = 8;
 
     /**
      * Cached availability of the bcmath functions.

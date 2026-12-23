@@ -1071,22 +1071,22 @@ class WebauthnProvider extends BaseProvider {
 class TwoFactorProviderService {
 
 	/** 2factor authentication disabled */
-	public const TWO_FACTOR_NONE = 'none';
+	public const string TWO_FACTOR_NONE = 'none';
 	/** 2factor authentication via privacyIDEA */
-	public const TWO_FACTOR_PRIVACYIDEA = 'privacyidea';
+	public const string TWO_FACTOR_PRIVACYIDEA = 'privacyidea';
 	/** 2factor authentication via YubiKey */
-	public const TWO_FACTOR_YUBICO = 'yubico';
+	public const string TWO_FACTOR_YUBICO = 'yubico';
 	/** 2factor authentication via DUO */
-	public const TWO_FACTOR_DUO = 'duo';
+	public const string TWO_FACTOR_DUO = 'duo';
 	/** 2factor authentication via webauthn */
-	public const TWO_FACTOR_WEBAUTHN = 'webauthn';
+	public const string TWO_FACTOR_WEBAUTHN = 'webauthn';
 	/** 2factor authentication via Okta */
-	public const TWO_FACTOR_OKTA = 'okta';
+	public const string TWO_FACTOR_OKTA = 'okta';
 	/** 2factor authentication via OpenId */
-	public const TWO_FACTOR_OPENID = 'openid';
+	public const string TWO_FACTOR_OPENID = 'openid';
 
 	/** date format when remembering devices */
-	private const DEVICE_REMEMBER_DATE_FORMAT = 'Y-m-d H:i:s';
+	private const string DEVICE_REMEMBER_DATE_FORMAT = 'Y-m-d H:i:s';
 
 	private TwoFactorConfiguration $config;
 

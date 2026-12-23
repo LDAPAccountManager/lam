@@ -41,6 +41,7 @@ class Dct implements \Com\Tecnick\Pdf\Filter\Type\Template
      *
      * @return string Decoded data.
      */
+    #[\Override]
     public function decode(string $data, array $params = []): string
     {
         return $data;

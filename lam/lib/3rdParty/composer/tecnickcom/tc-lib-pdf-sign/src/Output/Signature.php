@@ -45,12 +45,12 @@ final class Signature
     /**
      * ByteRange placeholder rewritten by the host once the byte offsets are known.
      */
-    public const BYTE_RANGE_PLACEHOLDER = '/ByteRange[0 ********** ********** **********]';
+    public const string BYTE_RANGE_PLACEHOLDER = '/ByteRange[0 ********** ********** **********]';
 
     /**
      * Default number of hex zero placeholder characters reserved for /Contents.
      */
-    public const DEFAULT_CONTENTS_LENGTH = 11_742;
+    public const int DEFAULT_CONTENTS_LENGTH = 11_742;
 
     /**
      * Largest /Contents placeholder this emitter reserves, in hex characters.
@@ -59,14 +59,14 @@ final class Signature
      * hex is far beyond what either needs. Past it str_repeat() would exhaust memory
      * rather than throw.
      */
-    public const MAX_CONTENTS_LENGTH = 1_048_576;
+    public const int MAX_CONTENTS_LENGTH = 1_048_576;
 
     /**
      * Info string entries, in output order.
      *
      * @var list<string>
      */
-    private const INFO_KEYS = ['Name', 'Location', 'Reason', 'ContactInfo'];
+    private const array INFO_KEYS = ['Name', 'Location', 'Reason', 'ContactInfo'];
 
     /**
      * Emit the /Sig value object.

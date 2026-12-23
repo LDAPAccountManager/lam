@@ -39,14 +39,14 @@ abstract class Process extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'C128';
+    protected const string FORMAT = 'C128';
 
     /**
      * Map characters to barcodes
      *
      * @var array<string>
      */
-    protected const CHBAR = [
+    protected const array CHBAR = [
         '212222', // 00
         '222122', // 01
         '222221', // 02
@@ -163,7 +163,7 @@ abstract class Process extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const KEYS_A =
+    protected const string KEYS_A =
         ' !"#$%&\'()*+,-./'
             . '0123456789'
             . ':;<=>?@'
@@ -178,7 +178,7 @@ abstract class Process extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const KEYS_B =
+    protected const string KEYS_B =
         ' !"#$%&\'()*+,-./'
             . '0123456789'
             . ':;<=>?@'

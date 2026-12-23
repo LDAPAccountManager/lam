@@ -119,7 +119,7 @@ abstract class Output
      *
      * @var string
      */
-    private const REDACTED = '[redacted]';
+    private const string REDACTED = '[redacted]';
 
     /**
      * Redact the file encryption key and the passwords when the object is dumped.

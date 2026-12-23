@@ -45,24 +45,24 @@ class Encodation
      *
      * @var string
      */
-    protected const APPID = '01';
+    protected const string APPID = '01';
 
     /**
      * Indicator digit that the variable measure methods require
      *
      * @var string
      */
-    protected const INDICATOR = '9';
+    protected const string INDICATOR = '9';
 
     /**
      * Number of digits of a Global Trade Item Number
      */
-    protected const ITEM_LENGTH = 14;
+    protected const int ITEM_LENGTH = 14;
 
     /**
      * Value of the date subfield when no date is encoded
      */
-    protected const NO_DATE = 38_400;
+    protected const int NO_DATE = 38_400;
 
     /**
      * Application Identifiers of the date element string, in the order of the
@@ -70,7 +70,7 @@ class Encodation
      *
      * @var array<int, string>
      */
-    protected const DATE_APPID = ['11', '13', '15', '17'];
+    protected const array DATE_APPID = ['11', '13', '15', '17'];
 
     /**
      * Element string parser

@@ -32,12 +32,15 @@ use Com\Tecnick\Pdf\Exception as PdfException;
  * @link      https://github.com/tecnickcom/tc-lib-pdf
  *
  * @phpstan-import-type TAnnotOpts from \Com\Tecnick\Pdf\Base
+ * @phpstan-import-type TAnnotExtra from \Com\Tecnick\Pdf\Base
  * @phpstan-import-type TGTransparency from \Com\Tecnick\Pdf\Base
  * @phpstan-import-type TXOBject from \Com\Tecnick\Pdf\Base
  *
  * @phpstan-type TRadioButtonItem array{
  *         'n': int,
  *         'def': string,
+ *         'on'?: string,
+ *         'src'?: string,
  *     }
  *
  * @phpstan-type TRadioButton array{
@@ -55,7 +58,7 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
      *
      * @var array<int, string>
      */
-    protected const PDFX_BLOCKED_ANNOT_SUBTYPES = [
+    protected const array PDFX_BLOCKED_ANNOT_SUBTYPES = [
         'widget',
         'screen',
         'movie',
@@ -69,7 +72,7 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
      *
      * @var array<int, string>
      */
-    protected const PDFA1_BLOCKED_ANNOT_SUBTYPES = [
+    protected const array PDFA1_BLOCKED_ANNOT_SUBTYPES = [
         '3d',
         'caret',
         'fileattachment',
@@ -88,7 +91,7 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
      *
      * @var array<int, string>
      */
-    protected const PDFA_BLOCKED_ANNOT_SUBTYPES = [
+    protected const array PDFA_BLOCKED_ANNOT_SUBTYPES = [
         '3d',
         'movie',
         'screen',
@@ -100,7 +103,7 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
      *
      * @var array<string, string>
      */
-    protected const ANNOT_SUBTYPES = [
+    protected const array ANNOT_SUBTYPES = [
         '3d' => '3D',
         'caret' => 'Caret',
         'circle' => 'Circle',
@@ -165,6 +168,13 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
     protected array $radiobuttons = [];
 
     /**
+     * IDs of the XObject templates enclosing the current one, outermost first.
+     *
+     * @var array<int, string>
+     */
+    protected array $xobjtplstack = [];
+
+    /**
      * Javascript block to add.
      */
     protected string $javascript = '';
@@ -190,7 +200,7 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
      *
      * @var array<string>
      */
-    protected const VALID_AF_RELATIONSHIPS = [
+    protected const array VALID_AF_RELATIONSHIPS = [
         'Source',
         'Data',
         'Alternative',
@@ -209,7 +219,7 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
      *
      * @var array<string, int>
      */
-    protected const JS_FIELD_FLAGS = [
+    protected const array JS_FIELD_FLAGS = [
         'readonly' => 1,
         'required' => 1 << 1,
         'multiline' => 1 << 12,
@@ -1003,6 +1013,61 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
     }
 
     /**
+     * Returns true while the drawn output is discarded (measuring passes):
+     * no annotation is created, and placed templates set no named destination.
+     */
+    abstract protected function isDiscardedOutput(): bool;
+
+    /**
+     * Records the name of a named destination set by a template placement, so that
+     * the layout shifts of the enclosing content move it.
+     *
+     * @param string $ename Destination name, encoded as a PDF name.
+     */
+    abstract protected function logPlacedDestination(string $ename): void;
+
+    /**
+     * Moves down by the given offset the annotations stored in the open XObject
+     * template, from index $from to index $to (excluded), and the named
+     * destinations stored in it.
+     *
+     * @param int           $from   First annotation index.
+     * @param int           $to     Annotation index after the last one.
+     * @param array<string> $names  Encoded destination names.
+     * @param float         $offset Vertical offset in user units.
+     *
+     * @return array<string> Destination names not stored in the template.
+     */
+    protected function moveXObjectTemplateLinksDown(int $from, int $to, array $names, float $offset): array
+    {
+        $xobj = $this->xobjects[$this->xobjtid] ?? null;
+        if ($xobj === null) {
+            return $names;
+        }
+
+        foreach (\array_slice($xobj['annotations'], $from, \max(0, $to - $from), true) as $idx => $annot) {
+            $annot['y'] += $offset;
+            $xobj['annotations'][$idx] = $annot;
+        }
+
+        $dests = $xobj['dests'] ?? [];
+        $stored = [];
+        foreach ($dests as $dname => $dest) {
+            // Numeric names are integer keys.
+            // @mago-expect analysis:redundant-cast
+            $key = (string) $dname;
+            $stored[] = $key;
+            $dest['y'] += \in_array($key, $names, true) ? $offset : 0.0;
+            $dests[$dname] = $dest;
+        }
+
+        $xobj['dests'] = $dests;
+        $this->xobjects[$this->xobjtid] = $xobj;
+
+        return \array_values(\array_diff($names, $stored));
+    }
+
+    /**
      * Add an annotation and returns the object id.
      *
      * @param float      $posx   Abscissa of upper-left corner.
@@ -1029,38 +1094,72 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
             'subtype' => 'text',
         ],
     ): int {
+        return $this->addAnnotationEntry($posx, $posy, $width, $height, $txt, $opt);
+    }
+
+    /**
+     * Add an annotation with extra entries and returns the object id (see setAnnotation).
+     *
+     * @param float       $posx   Abscissa of upper-left corner.
+     * @param float       $posy   Ordinate of upper-left corner.
+     * @param float       $width  Width.
+     * @param float       $height Height.
+     * @param string      $txt    Annotation text or alternate content.
+     * @param TAnnotOpts  $opt    Array of options (Annotation Types).
+     * @param TAnnotExtra $extra  Extra annotation entries.
+     *
+     * @return int Object ID, or 0 when the annotation is stored in the open XObject template or not added.
+     * @throws PdfException in case of error.
+     * @throws \Com\Tecnick\Pdf\Image\Exception
+     * @throws \Com\Tecnick\File\Exception
+     */
+    protected function addAnnotationEntry(
+        float $posx,
+        float $posy,
+        float $width,
+        float $height,
+        string $txt,
+        array $opt,
+        array $extra = [],
+    ): int {
         $raw = $this->getRawAnnotationSubtype($opt);
         $subtype = \strtolower($raw);
         $opt = $this->setAnnotationSubtype($opt, self::ANNOT_SUBTYPES[$subtype] ?? $raw);
 
-        if ($this->isBlockedAnnotSubtype($subtype)) {
+        if ($this->isBlockedAnnotSubtype($subtype) || $this->isDiscardedOutput()) {
             return 0;
         }
 
         if ($this->xobjtid !== '' && isset($this->xobjects[$this->xobjtid])) {
             // Store annotationparameters for later use on a XObject template.
-            $this->xobjects[$this->xobjtid]['annotations'][] = [
-                'n' => 0,
+            $src = $this->xobjtid . '/' . \count($this->xobjects[$this->xobjtid]['annotations']);
+            $this->xobjects[$this->xobjtid]['annotations'][] =
+                [
+                    'n' => 0,
+                    'x' => $posx,
+                    'y' => $posy,
+                    'w' => $width,
+                    'h' => $height,
+                    'txt' => $txt,
+                    'opt' => $opt,
+                ]
+                + $extra
+                + ['src' => $src];
+
+            return 0;
+        }
+        $oid = ++$this->pon;
+        $this->addRadioButtonKid($oid, $txt, $opt, $extra['src'] ?? 'n' . $oid);
+        $this->annotation[$oid] =
+            [
+                'n' => $oid,
                 'x' => $posx,
                 'y' => $posy,
                 'w' => $width,
                 'h' => $height,
                 'txt' => $txt,
                 'opt' => $opt,
-            ];
-
-            return 0;
-        }
-        $oid = ++$this->pon;
-        $this->annotation[$oid] = [
-            'n' => $oid,
-            'x' => $posx,
-            'y' => $posy,
-            'w' => $width,
-            'h' => $height,
-            'txt' => $txt,
-            'opt' => $opt,
-        ];
+            ] + $extra;
         switch ($subtype) {
             case 'fileattachment':
             case 'sound':
@@ -1085,6 +1184,33 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
     }
 
     /**
+     * Register a button widget named after a radio group as a kid of that group.
+     *
+     * @param int                  $oid Annotation object ID.
+     * @param string               $txt Annotation text (radio group name).
+     * @param array<string, mixed> $opt Annotation options.
+     * @param string               $src Widget the kid is a copy of (the same for every copy).
+     */
+    protected function addRadioButtonKid(int $oid, string $txt, array $opt, string $src): void
+    {
+        /** @var mixed $state */
+        $state = $opt['as'] ?? null;
+        if (!isset($this->radiobuttons[$txt]) || ($opt['ft'] ?? '') !== 'Btn' || !\is_string($state)) {
+            return;
+        }
+
+        $states = \is_array($opt['ap']['n'] ?? null) ? \array_map('strval', \array_keys($opt['ap']['n'])) : [];
+        $onstate = \array_values(\array_diff($states, ['Off']))[0] ?? '';
+
+        $this->radiobuttons[$txt]['kids'][] = [
+            'n' => $oid,
+            'def' => $state,
+            'on' => $onstate,
+            'src' => $src,
+        ];
+    }
+
+    /**
      * Creates a link in the specified area.
      * A link annotation represents either a hypertext link to a destination elsewhere in the document.
      *
@@ -1105,6 +1231,7 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
      * @throws \Com\Tecnick\File\Exception
      * @throws \Com\Tecnick\Pdf\Image\Exception
      */
+    #[\Override]
     public function setLink(float $posx, float $posy, float $width, float $height, string $link, string $desc = ''): int
     {
         $opt = ['subtype' => 'Link'];
@@ -1135,10 +1262,36 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
     }
 
     /**
+     * Changes the page and vertical position an internal link points to.
+     * Links already set with the identifier point to the new position.
+     *
+     * @param string $lnkid Internal link identifier returned by addInternalLink().
+     * @param int    $page  Page number (default: current page).
+     * @param float  $posy  Vertical position.
+     *
+     * @throws PdfException when the identifier is unknown.
+     * @throws \Com\Tecnick\Pdf\Page\Exception
+     */
+    public function setInternalLink(string $lnkid, int $page = -1, float $posy = 0): void
+    {
+        if (!isset($this->links[$lnkid])) {
+            throw new PdfException('Unknown internal link: ' . $lnkid);
+        }
+
+        $this->links[$lnkid] = [
+            'p' => $page < 0 ? $this->page->getPageID() : $page,
+            'y' => $posy,
+        ];
+    }
+
+    /**
      * Add a named destination.
      *
      * @param string $name Named destination (must be unique).
-     * @param int    $page Page number.
+     * @param int    $page Page number (default: current page). With the current page
+     *                     and an open XObject template, the position is in template
+     *                     coordinates and the destination is set at each placement
+     *                     of the template.
      * @param float  $posx Abscissa of upper-left corner.
      * @param float  $posy Ordinate of upper-left corner.
      *
@@ -1147,12 +1300,37 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
     public function setNamedDestination(string $name, int $page = -1, float $posx = 0, float $posy = 0): string
     {
         $ename = $this->encrypt->encodeNameObject($name);
+        $this->setEncodedNamedDestination($ename, $page, $posx, $posy);
+        return '#' . $ename;
+    }
+
+    /**
+     * Set a named destination from its encoded name.
+     *
+     * With a negative page and an open XObject template, the destination is
+     * stored in the template, in template coordinates, and set at each placement
+     * of the template (see getXObjectTemplate).
+     *
+     * @param string $ename Destination name, encoded as a PDF name.
+     * @param int    $page  Page number, or a negative value for the current page.
+     * @param float  $posx  Abscissa.
+     * @param float  $posy  Ordinate.
+     */
+    protected function setEncodedNamedDestination(string $ename, int $page, float $posx, float $posy): void
+    {
+        if ($page < 0 && $this->xobjtid !== '' && isset($this->xobjects[$this->xobjtid])) {
+            $this->xobjects[$this->xobjtid]['dests'][$ename] = [
+                'x' => $posx,
+                'y' => $posy,
+            ];
+            return;
+        }
+
         $this->dests[$ename] = [
             'p' => $page < 0 ? $this->page->getPageID() : $page,
             'x' => $posx,
             'y' => $posy,
         ];
-        return '#' . $ename;
     }
 
     /**
@@ -1234,19 +1412,21 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
      * produces the same results each time, subject only to the graphics state
      * at the time it is invoked.
      *
-     * @param float $width  Width of the XObject.
-     * @param float $height Height of the XObject.
+     * The new template becomes the current one. A template opened while another
+     * is current is nested in it: exitXObjectTemplate() makes the enclosing
+     * template current again. The template content starts with the selection of
+     * the current font, if any.
+     *
+     * @param float $width  Width of the XObject (default: page region width).
+     * @param float $height Height of the XObject (default: page region height).
      * @param ?TGTransparency $transpgroup Optional group attributes.
      *
      * @return string XObject template object ID.
      * @throws \Com\Tecnick\Pdf\Page\Exception
+     * @throws \Com\Tecnick\Pdf\Font\Exception
      */
     public function newXObjectTemplate(float $width = 0, float $height = 0, ?array $transpgroup = null): string
     {
-        $oid = ++$this->pon;
-        $tid = 'XT' . $oid;
-        $this->xobjtid = $tid;
-
         $region = $this->page->getRegion();
         $regionWidth = $region['RW'];
         $regionHeight = $region['RH'];
@@ -1261,7 +1441,17 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
 
         $pheight = $this->page->setPagePHeight($this->toPoints($height));
         $gheight = $this->graph->setPageHeight($height);
+        $oid = ++$this->pon;
+        $tid = 'XT' . $oid;
         $this->xobjects[$tid] = $this->newXObjectEntry($tid, $oid, $width, $height, $pheight, $gheight, $transpgroup);
+        $this->xobjects[$tid]['doctpl'] = true;
+        if ($this->font->hasCurrentFont()) {
+            $this->xobjects[$tid]['font'][] = $this->font->getCurrentFontKey();
+            $this->xobjects[$tid]['outdata'] = $this->font->getOutCurrentFont() . "\n";
+        }
+
+        $this->xobjtplstack[] = $this->xobjtid;
+        $this->xobjtid = $tid;
 
         return $tid;
     }
@@ -1312,7 +1502,9 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
     }
 
     /**
-     * Exit from the XObject template mode.
+     * Close the current XObject template and make the enclosing one current, if any.
+     *
+     * The page height in use before the template was opened is restored.
      *
      * See: newXObjectTemplate.
      *
@@ -1320,32 +1512,41 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
      */
     public function exitXObjectTemplate(): void
     {
-        if ($this->xobjtid === '' || !isset($this->xobjects[$this->xobjtid])) {
-            $this->xobjtid = '';
-            return;
+        $xobj = $this->xobjects[$this->xobjtid] ?? null;
+        if ($xobj !== null) {
+            $this->page->setPagePHeight($xobj['pheight']);
+            $this->graph->setPageHeight($xobj['gheight']);
         }
 
-        $this->page->setPagePHeight($this->xobjects[$this->xobjtid]['pheight']);
-        $this->graph->setPageHeight($this->xobjects[$this->xobjtid]['gheight']);
-
-        // restore page height
-        $this->xobjtid = '';
+        $this->xobjtid = (string) \array_pop($this->xobjtplstack);
     }
 
     /**
      * Returns the PDF code to render the specified XObject template.
      *
+     * The annotations and the named destinations of the template are set at each
+     * placement, on the current page: annotations are clipped to the template box,
+     * and those outside the box are skipped, as are destinations outside the box.
+     * A destination placed more than once points to its last placement.
+     * When a template is open, the placement is added to it: the template is
+     * listed in its resources and the annotations and destinations are stored in it.
+     * Placing the current template, or a template that encloses it, first closes
+     * the open templates up to that one (see exitXObjectTemplate).
+     * In tagged (PDF/UA) mode the returned code is not marked: tag it as other
+     * graphics content, for example with addTaggedFigureContent() or addArtifactContent().
+     *
      * See: newXObjectTemplate.
      *
      * @param string      $tid         The XObject Template object as returned by the newXObjectTemplate method.
-     * @param float       $posx        Abscissa of upper-left corner.
-     * @param float       $posy        Ordinate of upper-left corner.
-     * @param float       $width       Width.
-     * @param float       $height      Height.
-     * @param string      $valign      Vertical alignment inside the specified box: T=top; C=center; B=bottom.
-     * @param string      $halign      Horizontal alignment inside the specified box: L=left; C=center; R=right.
+     * @param float       $posx        Abscissa of the reference point (see $halign).
+     * @param float       $posy        Ordinate of the reference point (see $valign).
+     * @param float       $width       Width (see getXObjectTemplateSize).
+     * @param float       $height      Height (see getXObjectTemplateSize).
+     * @param string      $valign      Template side at the reference point: T=top; C=center; B=bottom.
+     * @param string      $halign      Template side at the reference point: L=left; C=center; R=right.
      *
-     * @return string The PDF code to render the specified XObject template.
+     * @return string The PDF code to render the specified XObject template, or an empty string
+     *                for an unknown template.
      * @throws PdfException in case of error.
      * @throws \Com\Tecnick\Pdf\Page\Exception
      * @throws \Com\Tecnick\File\Exception
@@ -1360,29 +1561,30 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
         string $valign = 'T',
         string $halign = 'L',
     ): string {
-        $this->xobjtid = '';
-        $region = $this->page->getRegion();
-        $regionWidth = $region['RW'];
-        $regionHeight = $region['RH'];
+        if ($tid !== '' && ($tid === $this->xobjtid || \in_array($tid, $this->xobjtplstack, true))) {
+            $this->closeXObjectTemplatesUpTo($tid);
+        }
 
         $xobj = $this->getXObjectByID($tid);
         if ($xobj === null) {
             return '';
         }
+
         $xobjWidth = $xobj['w'];
         $xobjHeight = $xobj['h'];
         $xobjId = $xobj['id'];
+        [$width, $height] = $this->getXObjectTemplateSize($tid, $width, $height);
 
-        if ($width <= 0) {
-            $width = \min($xobjWidth, $regionWidth);
-        }
-
-        if ($height <= 0) {
-            $height = \min($xobjHeight, $regionHeight);
-        }
-
-        $tplx = $this->cellHPos($posx, $width, $halign, $this->defcell);
-        $tply = $this->cellVPos($posy, $height, $valign, $this->defcell);
+        $tplx = match ($halign) {
+            'C' => $posx - ($width / 2),
+            'R' => $posx - $width,
+            default => $posx,
+        };
+        $tply = match ($valign) {
+            'C' => $posy - ($height / 2),
+            'B' => $posy - $height,
+            default => $posy,
+        };
 
         $this->bbox = $this->getNextBBoxList($this->bbox, [
             'x' => $tplx,
@@ -1391,11 +1593,13 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
             'h' => $height,
         ]);
 
+        $scalex = $xobjWidth > 0.0 ? $width / $xobjWidth : 1.0;
+        $scaley = $xobjHeight > 0.0 ? $height / $xobjHeight : 1.0;
         $ctm = [
-            0 => $xobjWidth > 0.0 ? $width / $xobjWidth : 1.0,
+            0 => $scalex,
             1 => 0,
             2 => 0,
-            3 => $xobjHeight > 0.0 ? $height / $xobjHeight : 1.0,
+            3 => $scaley,
             4 => $this->toPoints($tplx),
             5 => $this->toYPoints($tply + $height),
         ];
@@ -1405,40 +1609,147 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
         $out .= '/' . $xobjId . ' Do' . "\n";
         $out .= $this->graph->getStopTransform();
 
-        if ($xobj['annotations'] !== []) {
-            foreach ($xobj['annotations'] as $annot) {
-                // transform original coordinates
-                $clt = $this->graph->getCtmProduct($ctm, [
-                    1,
-                    0,
-                    0,
-                    1,
-                    $this->toPoints($annot['x']),
-                    $this->toPoints(-$annot['y']),
-                ]);
-                $clt4 = $clt[4];
-                $clt5 = $clt[5];
-                $anx = $this->toUnit($clt4);
-                $any = $this->toYUnit($clt5 + $this->toUnit($height));
+        if ($this->xobjtid !== '') {
+            $this->addXObjectXObjectID($this->xobjtid, $xobjId);
+        }
 
-                $crb = $this->graph->getCtmProduct($ctm, [
-                    1,
-                    0,
-                    0,
-                    1,
-                    $this->toPoints($annot['x'] + $annot['w']),
-                    $this->toPoints(-$annot['y'] - $annot['h']),
-                ]);
-                $crb4 = $crb[4];
-                $crb5 = $crb[5];
-                $anw = $this->toUnit($crb4) - $anx;
-                $anh = $this->toYUnit($crb5 + $this->toUnit($height)) - $any;
+        if ($this->isDiscardedOutput()) {
+            return $out;
+        }
 
-                $out .= $this->setAnnotation($anx, $any, $anw, $anh, $annot['txt'], $annot['opt']);
+        foreach ($xobj['annotations'] as $annot) {
+            $left = \max(0.0, $annot['x']);
+            $top = \max(0.0, $annot['y']);
+            $right = \min($xobjWidth, $annot['x'] + $annot['w']);
+            $bottom = \min($xobjHeight, $annot['y'] + $annot['h']);
+            $clipw = $right - $left;
+            $cliph = $bottom - $top;
+            if (
+                $clipw < 0.0
+                || $cliph < 0.0
+                || $clipw <= 0.0 && $annot['w'] > 0.0
+                || $cliph <= 0.0 && $annot['h'] > 0.0
+            ) {
+                continue;
             }
+
+            // The appearance keeps its unscaled size, and the box selects the part left
+            // after clipping: viewers fit that box to the placed rectangle.
+            $apbox = $annot['apbox'] ?? [0.0, 0.0, $annot['w'], $annot['h']];
+            $apsx = $annot['w'] > 0.0 ? $apbox[2] / $annot['w'] : 1.0;
+            $apsy = $annot['h'] > 0.0 ? $apbox[3] / $annot['h'] : 1.0;
+            $extra = [
+                'apbox' => [
+                    $apbox[0] + (($left - $annot['x']) * $apsx),
+                    $apbox[1] + (($annot['y'] + $annot['h'] - $bottom) * $apsy),
+                    $clipw * $apsx,
+                    $cliph * $apsy,
+                ],
+            ];
+            if (isset($annot['deferred'])) {
+                $extra['deferred'] = $annot['deferred'];
+            }
+
+            if (isset($annot['src'])) {
+                $extra['src'] = $annot['src'];
+            }
+
+            $aoid = $this->addAnnotationEntry(
+                $tplx + ($scalex * $left),
+                $tply + ($scaley * $top),
+                $scalex * $clipw,
+                $scaley * $cliph,
+                $annot['txt'],
+                $annot['opt'],
+                $extra,
+            );
+            $this->page->addAnnotRef($aoid);
+        }
+
+        foreach ($xobj['dests'] ?? [] as $ename => $dest) {
+            if ($dest['x'] < 0.0 || $dest['y'] < 0.0 || $dest['x'] > $xobjWidth || $dest['y'] > $xobjHeight) {
+                continue;
+            }
+
+            // Numeric names are integer keys.
+            // @mago-expect analysis:redundant-cast
+            $name = (string) $ename;
+            $this->setEncodedNamedDestination(
+                $name,
+                -1,
+                $tplx + ($scalex * $dest['x']),
+                $tply + ($scaley * $dest['y']),
+            );
+            $this->logPlacedDestination($name);
         }
 
         return $out;
+    }
+
+    /**
+     * Close the open XObject templates up to and including the specified one.
+     *
+     * @param string $tid XObject template ID, open or enclosing the open one.
+     *
+     * @throws \Com\Tecnick\Pdf\Page\Exception
+     */
+    protected function closeXObjectTemplatesUpTo(string $tid): void
+    {
+        while ($this->xobjtid !== '') {
+            $closed = $this->xobjtid;
+            $this->exitXObjectTemplate();
+            if ($closed === $tid) {
+                return;
+            }
+        }
+    }
+
+    /**
+     * Returns the width and height used to draw the specified XObject template.
+     *
+     * When only one dimension is given, the other follows the template aspect ratio.
+     * When none is given, the template size is used, scaled down to fit the page
+     * region when larger.
+     *
+     * @param string $tid    The XObject Template object as returned by the newXObjectTemplate method.
+     * @param float  $width  Width, or zero.
+     * @param float  $height Height, or zero.
+     *
+     * @return array{float, float} Width and height, or zeros for an unknown template.
+     * @throws \Com\Tecnick\Pdf\Page\Exception
+     */
+    public function getXObjectTemplateSize(string $tid, float $width = 0, float $height = 0): array
+    {
+        $xobj = $this->getXObjectByID($tid);
+        if ($xobj === null) {
+            return [0.0, 0.0];
+        }
+
+        $xobjWidth = $xobj['w'];
+        $xobjHeight = $xobj['h'];
+        if ($width > 0.0 && $height > 0.0) {
+            return [$width, $height];
+        }
+
+        if ($width > 0.0) {
+            return [$width, $xobjWidth > 0.0 ? ($width * $xobjHeight) / $xobjWidth : $width];
+        }
+
+        if ($height > 0.0) {
+            return [$xobjHeight > 0.0 ? ($height * $xobjWidth) / $xobjHeight : $height, $height];
+        }
+
+        $region = $this->page->getRegion();
+        $ratio = 1.0;
+        if ($xobjWidth > $region['RW']) {
+            $ratio = $region['RW'] / $xobjWidth;
+        }
+
+        if (($xobjHeight * $ratio) > $region['RH']) {
+            $ratio = $region['RH'] / $xobjHeight;
+        }
+
+        return [$xobjWidth * $ratio, $xobjHeight * $ratio];
     }
 
     /**
@@ -1744,74 +2055,102 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
         if (!isset($opt['mk'])) {
             $opt['mk'] = [];
         }
-        $oid = $this->pon + 1; // from setAnnotation
-        $opt['mk']['ca'] = $this->getOutTextString($caption, $oid, true);
-        $opt['mk']['rc'] = $this->getOutTextString($caption, $oid, true);
-        $opt['mk']['ac'] = $this->getOutTextString($caption, $oid, true);
-        // ISO 19005 forbids an action of any type on a form field, so neither the
-        // JavaScript action nor the form action is emitted in a PDF/A mode.
-        if ($action !== '' && $action !== [] && !$this->forbidsWidgetActions()) {
-            if (\is_string($action)) {
-                $opt['a'] = '/S /JavaScript /JS ' . $this->getOutTextString($action, $oid, true);
-            } else {
-                // form action options as in section 12.7.5 of PDF32000_2008.
-                $opt['a'] = '/S';
-                $bmode = ['SubmitForm', 'ResetForm', 'ImportData'];
-                if (isset($action['S']) && \is_string($action['S']) && \in_array($action['S'], $bmode, strict: true)) {
-                    $opt['a'] = '/S /' . $action['S'];
-                }
-                if (isset($action['F']) && \is_string($action['F']) && $action['F'] !== '') {
-                    $opt['a'] .= ' /F ' . $this->encrypt->escapeDataString($action['F'], $oid);
-                }
-                if (isset($action['Fields']) && \is_array($action['Fields']) && $action['Fields'] !== []) {
-                    $opt['a'] .= ' /Fields [';
-                    /** @var array<int, string> $fields */
-                    $fields = \array_values(\array_filter($action['Fields'], 'is_string'));
-                    foreach ($fields as $field) {
-                        $opt['a'] .= ' ' . $this->getOutTextString($field, $oid);
-                    }
-                    $opt['a'] .= ']';
-                }
-                if (isset($action['Flags'])) {
-                    $flg = 0;
-                    if (\is_numeric($action['Flags'])) {
-                        $flg = intval($action['Flags']);
-                    } elseif (\is_array($action['Flags'])) {
-                        $flg = \array_reduce(
-                            $action['Flags'],
-                            static fn(int $carry, mixed $flag): int => !\is_string($flag)
-                                ? $carry
-                                : $carry
-                                    + match ($flag) {
-                                        'Include/Exclude' => 1,
-                                        'IncludeNoValueFields' => 1 << 1,
-                                        'ExportFormat' => 1 << 2,
-                                        'GetMethod' => 1 << 3,
-                                        'SubmitCoordinates' => 1 << 4,
-                                        'XFDF' => 1 << 5,
-                                        'IncludeAppendSaves' => 1 << 6,
-                                        'IncludeAnnotations' => 1 << 7,
-                                        'SubmitPDF' => 1 << 8,
-                                        'CanonicalFormat' => 1 << 9,
-                                        'ExclNonUserAnnots' => 1 << 10,
-                                        'ExclFKey' => 1 << 11,
-                                        'EmbedForm' => 1 << 13,
-                                        default => 0,
-                                    },
-                            0,
-                        );
-                    }
-                    $opt['a'] .= ' /Flags ' . $flg;
-                }
-            }
-        }
         if (isset($this->xobjects[$tid])) {
             unset($this->xobjects[$tid]);
         }
-        unset($opt['mk']['i'], $opt['mk']['ri'], $opt['mk']['ix']);
+        unset(
+            $opt['mk']['i'],
+            $opt['mk']['ri'],
+            $opt['mk']['ix'],
+            $opt['mk']['ca'],
+            $opt['mk']['rc'],
+            $opt['mk']['ac'],
+        );
+        $text = $this->isunicode ? "\xFE\xFF" . $this->uniconv->toUTF16BE($caption) : $caption;
         /** @var TAnnotOpts $annotOpt */
         $annotOpt = $opt;
-        return $this->setAnnotation($posx, $posy, $width, $height, $name, $annotOpt);
+        return $this->addAnnotationEntry($posx, $posy, $width, $height, $name, $annotOpt, [
+            'deferred' => [
+                'mk' => ['ca' => $text, 'rc' => $text, 'ac' => $text],
+                'action' => $action,
+            ],
+        ]);
+    }
+
+    /**
+     * Returns the action entries of a button widget, encrypted for the given object,
+     * or an empty string when the button has no action.
+     *
+     * @param string|array<array-key, mixed> $action JavaScript code, or form action options
+     *                                               as in section 12.7.5 of PDF32000_2008.
+     * @param int                            $oid    Annotation object ID.
+     *
+     * @throws \Com\Tecnick\Pdf\Encrypt\Exception
+     * @throws \Com\Tecnick\Unicode\Exception
+     */
+    protected function getFFButtonAction(string|array $action, int $oid): string
+    {
+        // ISO 19005 forbids an action of any type on a form field, so neither the
+        // JavaScript action nor the form action is emitted in a PDF/A mode.
+        if ($action === '' || $action === [] || $this->forbidsWidgetActions()) {
+            return '';
+        }
+
+        if (\is_string($action)) {
+            return '/S /JavaScript /JS ' . $this->getOutTextString($action, $oid, true);
+        }
+
+        // form action options as in section 12.7.5 of PDF32000_2008.
+        $out = '/S';
+        $bmode = ['SubmitForm', 'ResetForm', 'ImportData'];
+        if (isset($action['S']) && \is_string($action['S']) && \in_array($action['S'], $bmode, strict: true)) {
+            $out = '/S /' . $action['S'];
+        }
+        if (isset($action['F']) && \is_string($action['F']) && $action['F'] !== '') {
+            $out .= ' /F ' . $this->encrypt->escapeDataString($action['F'], $oid);
+        }
+        if (isset($action['Fields']) && \is_array($action['Fields']) && $action['Fields'] !== []) {
+            $out .= ' /Fields [';
+            /** @var array<int, string> $fields */
+            $fields = \array_values(\array_filter($action['Fields'], 'is_string'));
+            foreach ($fields as $field) {
+                $out .= ' ' . $this->getOutTextString($field, $oid);
+            }
+            $out .= ']';
+        }
+        if (isset($action['Flags'])) {
+            $flg = 0;
+            if (\is_numeric($action['Flags'])) {
+                $flg = intval($action['Flags']);
+            } elseif (\is_array($action['Flags'])) {
+                $flg = \array_reduce(
+                    $action['Flags'],
+                    static fn(int $carry, mixed $flag): int => !\is_string($flag)
+                        ? $carry
+                        : $carry
+                            + match ($flag) {
+                                'Include/Exclude' => 1,
+                                'IncludeNoValueFields' => 1 << 1,
+                                'ExportFormat' => 1 << 2,
+                                'GetMethod' => 1 << 3,
+                                'SubmitCoordinates' => 1 << 4,
+                                'XFDF' => 1 << 5,
+                                'IncludeAppendSaves' => 1 << 6,
+                                'IncludeAnnotations' => 1 << 7,
+                                'SubmitPDF' => 1 << 8,
+                                'CanonicalFormat' => 1 << 9,
+                                'ExclNonUserAnnots' => 1 << 10,
+                                'ExclFKey' => 1 << 11,
+                                'EmbedForm' => 1 << 13,
+                                default => 0,
+                            },
+                    0,
+                );
+            }
+            $out .= ' /Flags ' . $flg;
+        }
+
+        return $out;
     }
 
     /**
@@ -2028,6 +2367,11 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
         ],
         array $jsp = [],
     ): int {
+        // A render pass whose output is discarded adds no widget, so it registers no group.
+        if ($this->isDiscardedOutput()) {
+            return 0;
+        }
+
         $font = $this->font->insert($this->pon, 'zapfdingbats');
         /** @var array{cw: array<int, float>, ascent: float, descent: float, outraw: string} $font */
         $color = $this->getPDFDefFillColor();
@@ -2036,7 +2380,6 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
         $jsp['borderStyle'] = 'inset';
         $opt = $this->mergeAnnotOptions($opt, $jsp, $color);
         $onvalue = $onvalue === '' ? 'On' : $onvalue;
-        $defval = $checked ? $onvalue : 'Off';
         if (!isset($this->radiobuttons[$name])) {
             $oid = ++$this->pon;
             $this->radiobuttons[$name] = [
@@ -2045,10 +2388,6 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
                 'kids' => [],
             ];
         }
-        $this->radiobuttons[$name]['kids'][] = [
-            'n' => $this->pon + 1, // this is assigned on setAnnotation
-            'def' => $defval,
-        ];
         $opt['ap'] = [];
         $opt['ap']['n'] = [];
         $cw108 = isset($font['cw'][108]) ? $font['cw'][108] : 0.0;
@@ -2077,7 +2416,7 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
         if (!isset($opt['mk'])) {
             $opt['mk'] = [];
         }
-        $opt['mk']['ca'] = '(l)';
+        unset($opt['mk']['ca']);
         $opt['Subtype'] = 'Widget';
         $opt['ft'] = 'Btn';
         if ($checked) {
@@ -2094,7 +2433,9 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
         $this->font->popLastFont();
         /** @var TAnnotOpts $annotOpt */
         $annotOpt = $opt;
-        return $this->setAnnotation($posx, $posy, $width, $width, $name, $annotOpt);
+        return $this->addAnnotationEntry($posx, $posy, $width, $width, $name, $annotOpt, [
+            'deferred' => ['mk' => ['ca' => 'l']],
+        ]);
     }
 
     /**

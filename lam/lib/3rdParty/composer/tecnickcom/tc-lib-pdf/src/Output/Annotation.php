@@ -38,6 +38,14 @@ use Com\Tecnick\Unicode\Exception as UnicodeException;
  *
  * @phpstan-import-type StyleDataOpt from \Com\Tecnick\Pdf\Graph\Base
  * @phpstan-import-type TAnnot from \Com\Tecnick\Pdf\Base
+ * @phpstan-import-type TAnnotDeferred from \Com\Tecnick\Pdf\Base
+ *
+ * @phpstan-type TSharedField array{
+ *     'ft': string,
+ *     't': string,
+ *     'opt': array<string, mixed>,
+ *     'kids': array<int, int>,
+ * }
  */
 trait Annotation
 {
@@ -81,6 +89,7 @@ trait Annotation
      */
     protected function getOutAnnotations(): string
     {
+        $fields = $this->setSharedFieldParents();
         $out = '';
         $pages = $this->page->getPages();
         foreach ($pages as $num => $page) {
@@ -116,7 +125,15 @@ trait Annotation
                     $opt['tu'] = \is_string($opt['t'] ?? null) && $opt['t'] !== '' ? $opt['t'] : $rawTxt;
                 }
 
-                /** @var array<string, mixed> $annotOpt */
+                $opt = $this->getDeferredWidgetOptions($rawAnnot['deferred'] ?? [], $opt, (int) $oid);
+                $kidstate = $this->fieldkidstates[(int) $oid] ?? null;
+                if ($kidstate !== null) {
+                    $opt['as'] = $kidstate['as'];
+                    if (isset($kidstate['on']) && \is_array($opt['ap'] ?? null)) {
+                        $opt['ap'] = $this->getRenamedOnState($opt['ap'], $kidstate['on']);
+                    }
+                }
+
                 $annotOpt = $opt;
 
                 /** @var TAnnot $annot */
@@ -168,9 +185,29 @@ trait Annotation
                     $out .= ' /Contents ' . $this->getOutTextString($annot['txt'], $oid, true);
                 }
 
+                // An appearance placed from a template keeps its own size and shows the
+                // part of it left after clipping.
+                $apbox = $rawAnnot['apbox'] ?? null;
+                $apx = 0.0;
+                $apy = 0.0;
+                $apw = $width;
+                $aph = $height;
+                if ($apbox !== null && $this->hasAnnotationAppearance($annotOpt)) {
+                    $apx = $this->toPoints($apbox[0]);
+                    $apy = $this->toPoints($apbox[1]);
+                    $apw = $this->toPoints($apbox[2]);
+                    $aph = $this->toPoints($apbox[3]);
+                }
+
                 $annotOpt = $this->getConformingAnnotationAppearance($subtype, $annotOpt, $width, $height);
 
-                list($aas, $apx) = $this->getAnnotationAppearanceStream(['opt' => $annotOpt], $width, $height);
+                list($aas, $apxobj) = $this->getAnnotationAppearanceStream(
+                    ['opt' => $annotOpt],
+                    $apw,
+                    $aph,
+                    $apx,
+                    $apy,
+                );
 
                 $out .=
                     ' /P '
@@ -202,12 +239,12 @@ trait Annotation
                     . "\n"
                     . 'endobj'
                     . "\n"
-                    . $apx;
+                    . $apxobj;
                 if (!$formfield) {
                     continue;
                 }
 
-                if (isset($this->radiobuttons[$annot['txt']])) {
+                if (isset($this->radiobuttons[$annot['txt']]) || isset($this->fieldparents[(int) $oid])) {
                     continue;
                 }
 
@@ -215,7 +252,313 @@ trait Annotation
             }
         }
 
+        return $out . $this->getOutSharedFieldParents($fields);
+    }
+
+    /**
+     * Returns the widget options with the deferred widget text encrypted for the annotation object.
+     *
+     * @param TAnnotDeferred       $deferred Deferred widget text.
+     * @param array<string, mixed> $opt      Annotation options (lowercase keys).
+     * @param int                  $oid      Annotation object ID.
+     *
+     * @return array<string, mixed>
+     *
+     * @throws \Com\Tecnick\Pdf\Encrypt\Exception
+     * @throws \Com\Tecnick\Unicode\Exception
+     */
+    protected function getDeferredWidgetOptions(array $deferred, array $opt, int $oid): array
+    {
+        if ($deferred === []) {
+            return $opt;
+        }
+
+        $mk = \is_array($opt['mk'] ?? null) ? $opt['mk'] : [];
+        foreach ($deferred['mk'] ?? [] as $key => $text) {
+            $mk[$key] = $this->encrypt->escapeDataString($text, $oid);
+        }
+
+        $opt['mk'] = $mk;
+        $action = $this->getFFButtonAction($deferred['action'] ?? '', $oid);
+        if ($action !== '') {
+            $opt['a'] = $action;
+        }
+
+        return $opt;
+    }
+
+    /**
+     * Assigns a parent field to the form field widgets that share a field type and
+     * name, so that they are written as kids of a single field (ISO 32000-1 12.7.3.2).
+     * Radio buttons are grouped by their radio group.
+     *
+     * The parent takes the value of the first kid that is set (for buttons, the first
+     * one that is not off) and, for buttons, the export value of each kid as /Opt.
+     * The button kids that share the on state of the value are shown on, the others off.
+     *
+     * @return array<int, TSharedField> Parent fields by object ID.
+     */
+    protected function setSharedFieldParents(): array
+    {
+        $this->fieldparents = [];
+        $this->fieldkidstates = [];
+        /** @var array<string, array{'ft': string, 't': string, 'kids': array<int, array<string, mixed>>}> $groups */
+        $groups = [];
+        foreach ($this->page->getPages() as $page) {
+            foreach ($page['annotrefs'] as $oid) {
+                $annot = $this->annotation[(int) $oid] ?? null;
+                if ($annot === null || isset($this->radiobuttons[$annot['txt']])) {
+                    continue;
+                }
+
+                $opt = \array_change_key_case($annot['opt'], CASE_LOWER);
+                if (
+                    !\is_string($opt['subtype'] ?? null)
+                    || \strtolower($opt['subtype']) !== 'widget'
+                    || !\is_string($opt['t'] ?? null)
+                    || $opt['t'] === ''
+                    || !\is_string($opt['ft'] ?? null)
+                    || !\in_array($opt['ft'], ['Btn', 'Tx', 'Ch'], true)
+                ) {
+                    continue;
+                }
+
+                $name = $opt['t'];
+                $ftype = $opt['ft'];
+                $key = $ftype . "\0" . $name;
+                $groups[$key] ??= ['ft' => $ftype, 't' => $name, 'kids' => []];
+                $groups[$key]['kids'][(int) $oid] = $opt;
+            }
+        }
+
+        $fields = [];
+        foreach ($groups as $group) {
+            if (\count($group['kids']) < 2) {
+                continue;
+            }
+
+            $poid = ++$this->pon;
+            $fields[$poid] = $this->getSharedField($group['ft'], $group['t'], $group['kids']);
+            foreach (\array_keys($group['kids']) as $kid) {
+                $this->fieldparents[$kid] = $poid;
+            }
+        }
+
+        return $fields;
+    }
+
+    /**
+     * Returns the parent field of the widgets that share a field name, and sets the
+     * appearance state of the button kids.
+     *
+     * @param string                              $ftype Field type.
+     * @param string                              $name  Field name.
+     * @param array<int, array<string, mixed>>    $kids  Options of the kid widgets by object ID.
+     *
+     * @return TSharedField
+     */
+    protected function getSharedField(string $ftype, string $name, array $kids): array
+    {
+        $valuekid = (int) \array_key_first($kids);
+        $opt = $kids[$valuekid] ?? [];
+        foreach ($kids as $kid => $kidopt) {
+            $set = $ftype === 'Btn'
+                ? \is_string($kidopt['as'] ?? null) && $kidopt['as'] !== 'Off'
+                : isset($kidopt['v']) && $kidopt['v'] !== '' && $kidopt['v'] !== [];
+            if ($set) {
+                $valuekid = $kid;
+                break;
+            }
+        }
+
+        $value = $kids[$valuekid] ?? [];
+
+        foreach (['v', 'dv'] as $key) {
+            unset($opt[$key]);
+            if (isset($value[$key])) {
+                $opt[$key] = $value[$key];
+            }
+        }
+
+        if ($ftype === 'Btn') {
+            $opt = $this->setSharedButtonKids($opt, $kids, $valuekid);
+        }
+
+        return ['ft' => $ftype, 't' => $name, 'opt' => $opt, 'kids' => \array_keys($kids)];
+    }
+
+    /**
+     * Returns the button parent field options with the export value of each kid as /Opt,
+     * and sets the appearance state of the kids.
+     *
+     * The kids that share the on state of the value kid are shown on, the others off.
+     * When the kids have different export values, each export value gets its own on
+     * state, named after the position of its first kid in /Opt (ISO 32000-1 12.7.4.2.3),
+     * and the parent value is that name.
+     *
+     * @param array<string, mixed>             $opt      Parent field options.
+     * @param array<int, array<string, mixed>> $kids     Options of the kid widgets by object ID.
+     * @param int                              $valuekid Object ID of the kid that holds the field value.
+     *
+     * @return array<string, mixed>
+     */
+    protected function setSharedButtonKids(array $opt, array $kids, int $valuekid): array
+    {
+        $value = $kids[$valuekid] ?? [];
+        $exports = [];
+        foreach ($kids as $kid => $kidopt) {
+            $list = \is_array($kidopt['opt'] ?? null) ? \array_values(\array_filter($kidopt['opt'], 'is_string')) : [];
+            $exports[$kid] = $list[0] ?? '';
+        }
+
+        unset($opt['opt']);
+        $named = !\in_array('', $exports, true);
+        if ($named) {
+            $opt['opt'] = \array_values($exports);
+        }
+
+        $state = \is_string($value['as'] ?? null) ? $value['as'] : 'Off';
+        if (!$named || \count(\array_unique($exports)) < 2) {
+            foreach ($kids as $kid => $kidopt) {
+                if (!isset($kidopt['as']) || $state === 'Off') {
+                    continue;
+                }
+
+                $states = \is_array($kidopt['ap']['n'] ?? null)
+                    ? \array_map('strval', \array_keys($kidopt['ap']['n']))
+                    : [];
+                $this->fieldkidstates[$kid] = ['as' => \in_array($state, $states, true) ? $state : 'Off'];
+            }
+
+            return $opt;
+        }
+
+        $positions = [];
+        foreach (\array_values($exports) as $pos => $export) {
+            $positions[$export] ??= (string) $pos;
+        }
+
+        $onexport = $state === 'Off' ? null : $exports[$valuekid] ?? null;
+        foreach ($exports as $kid => $kidexport) {
+            $onstate = $positions[$kidexport] ?? '0';
+            $this->fieldkidstates[$kid] = ['as' => $kidexport === $onexport ? $onstate : 'Off', 'on' => $onstate];
+        }
+
+        if ($onexport !== null) {
+            $opt['v'] = ['/' . ($positions[$onexport] ?? '0')];
+        }
+
+        return $opt;
+    }
+
+    /**
+     * Returns the appearance dictionaries of a button widget with the on state
+     * (any state other than Off) renamed.
+     *
+     * @param array<array-key, mixed> $apdict Appearance dictionaries by mode.
+     * @param string                  $onstate On state name.
+     *
+     * @return array<array-key, mixed>
+     */
+    protected function getRenamedOnState(array $apdict, string $onstate): array
+    {
+        foreach (\array_keys($apdict) as $mode) {
+            if (!\is_array($apdict[$mode] ?? null)) {
+                continue;
+            }
+
+            $names = \array_map(static fn(int|string $name): string => (string) $name === 'Off'
+                ? 'Off'
+                : $onstate, \array_keys($apdict[$mode]));
+            $apdict[$mode] = \array_combine($names, \array_values($apdict[$mode]));
+        }
+
+        return $apdict;
+    }
+
+    /**
+     * Returns the parent field objects of the widgets that share a field name.
+     *
+     * @param array<int, TSharedField> $fields Parent fields by object ID.
+     *
+     * @throws \Throwable
+     */
+    protected function getOutSharedFieldParents(array $fields): string
+    {
+        $out = '';
+        foreach ($fields as $oid => $field) {
+            $out .= $oid . ' 0 obj' . "\n" . '<< /FT /' . $field['ft'];
+            $out .= ' /T ' . $this->encrypt->escapeDataString($field['t'], $oid);
+            $out .= ' /Kids [';
+            foreach ($field['kids'] as $kid) {
+                $out .= ' ' . $kid . ' 0 R';
+            }
+
+            $out .= ' ]';
+            $opt = $field['opt'];
+            // ISO 14289-1 7.18.1: in tagged mode every field has a description.
+            $desc = \is_string($opt['tu'] ?? null) && $opt['tu'] !== '' ? $opt['tu'] : '';
+            if ($desc === '' && $this->isTaggedMode()) {
+                $desc = $field['t'];
+            }
+
+            if ($desc !== '') {
+                $out .= ' /TU ' . $this->encrypt->escapeDataString($desc, $oid);
+            }
+
+            if (\is_int($opt['ff'] ?? null) || \is_array($opt['ff'] ?? null)) {
+                /** @var array<int, int>|int $flags */
+                $flags = $opt['ff'];
+                $out .= ' /Ff ' . $this->getAnnotationWidgetFieldFlags($flags);
+            }
+
+            foreach (['v' => 'V', 'dv' => 'DV'] as $key => $name) {
+                if (!isset($opt[$key])) {
+                    continue;
+                }
+
+                $out .= $this->getOutAnnotationFieldValue($name, $opt[$key], $oid);
+            }
+
+            if (\is_array($opt['opt'] ?? null) && $opt['opt'] !== []) {
+                $out .= $this->getOutAnnotationWidgetOptList($opt['opt'], $oid);
+            }
+
+            $out .= ' >>' . "\n" . 'endobj' . "\n";
+            $this->objid['form'][] = $oid;
+        }
+
         return $out;
+    }
+
+    /**
+     * Returns true when the radio buttons of a group that share an on state are all
+     * copies of one widget (a radio button placed from a template more than once), so
+     * that they turn on and off in unison (RadiosInUnison). Distinct buttons that
+     * share an on state stay mutually exclusive.
+     *
+     * @param array<array{'n': int, 'def': string, 'on'?: string, 'src'?: string}> $kids Radio button kids.
+     */
+    protected function isRadioGroupInUnison(array $kids): bool
+    {
+        $sources = [];
+        foreach ($kids as $kid) {
+            $onstate = $kid['on'] ?? '';
+            if ($onstate !== '') {
+                $sources[$onstate][] = $kid['src'] ?? 'n' . $kid['n'];
+            }
+        }
+
+        $copies = false;
+        foreach ($sources as $src) {
+            if (\count(\array_unique($src)) > 1) {
+                return false;
+            }
+
+            $copies = $copies || \count($src) > 1;
+        }
+
+        return $copies;
     }
 
     /**
@@ -234,11 +577,12 @@ trait Annotation
 
         $oid = $radio['n'];
         $out = $oid . ' 0 obj' . "\n" . '<< /Type /Annot /Subtype /Widget /Rect [0 0 0 0]';
+        $unison = $this->isRadioGroupInUnison($radio['kids']) ? 33_554_432 : 0;
         if ($radio['#readonly#']) {
             // read only
-            $out .= ' /F 68 /Ff 49153';
+            $out .= ' /F 68 /Ff ' . (49_153 + $unison);
         } else {
-            $out .= ' /F 4 /Ff 49152'; // default print for PDF/A
+            $out .= ' /F 4 /Ff ' . (49_152 + $unison); // default print for PDF/A
         }
 
         $out .= ' /T ' . $this->encrypt->escapeDataString($annot['txt'], $oid);
@@ -272,14 +616,21 @@ trait Annotation
      * @param array{opt: array<string, mixed>} $annot  Array containing page annotation options.
      * @param float    $width  Annotation width.
      * @param float    $height Annotation height.
+     * @param float    $posx   Abscissa of the bottom-left corner of the appearance box.
+     * @param float    $posy   Ordinate of the bottom-left corner of the appearance box.
      *
      * @return array{string, string}
      *
      * @throws EncryptException
      * @throws PdfException
      */
-    protected function getAnnotationAppearanceStream(array $annot, float $width = 0, float $height = 0): array
-    {
+    protected function getAnnotationAppearanceStream(
+        array $annot,
+        float $width = 0,
+        float $height = 0,
+        float $posx = 0,
+        float $posy = 0,
+    ): array {
         $out = '';
         if (isset($annot['opt']['as']) && \is_string($annot['opt']['as']) && $annot['opt']['as'] !== '') {
             $out .= ' /AS /' . $this->encrypt->encodeNameObject($annot['opt']['as']);
@@ -307,7 +658,13 @@ trait Annotation
                             continue;
                         }
                         // reference to XObject that define the appearance for this mode-state
-                        $apxout .= $this->getOutAPXObjects($width, $height, $annot['opt']['ap'][$mode][$apstate]);
+                        $apxout .= $this->getOutAPXObjects(
+                            $width,
+                            $height,
+                            $annot['opt']['ap'][$mode][$apstate],
+                            $posx,
+                            $posy,
+                        );
                         $out .= ' /' . $this->encrypt->encodeNameObject((string) $apstate) . ' ' . $this->pon . ' 0 R';
                     }
 
@@ -318,7 +675,7 @@ trait Annotation
                     }
 
                     // reference to XObject that define the appearance for this mode
-                    $apxout .= $this->getOutAPXObjects($width, $height, $annot['opt']['ap'][$mode]);
+                    $apxout .= $this->getOutAPXObjects($width, $height, $annot['opt']['ap'][$mode], $posx, $posy);
                     $out .= ' /' . \strtoupper($mode) . ' ' . $this->pon . ' 0 R';
                 }
             }
@@ -352,7 +709,7 @@ trait Annotation
      */
     protected function hasAnnotationAppearance(array $opt): bool
     {
-        return ($opt['ap'] ?? '') !== '' && ($opt['ap'] ?? []) !== [];
+        return ($opt['ap'] ?? '') !== '' && $opt['ap'] !== [];
     }
 
     /**

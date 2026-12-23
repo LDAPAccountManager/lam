@@ -49,14 +49,14 @@ final class SignatureVerifier
      * is what Builder emits. RFC 5280 section 4.1.1.2 requires the sha*With* form of
      * a certificate, a CRL, or an OCSP response instead.
      */
-    public const OID_RSA_ENCRYPTION = '1.2.840.113549.1.1.1';
+    public const string OID_RSA_ENCRYPTION = '1.2.840.113549.1.1.1';
 
     /**
      * Digest name to the openssl constant, for a signature identifier naming none.
      *
      * @var array<string, int>
      */
-    private const DIGEST_CONSTANTS = [
+    private const array DIGEST_CONSTANTS = [
         'sha256' => OPENSSL_ALGO_SHA256,
         'sha384' => OPENSSL_ALGO_SHA384,
         'sha512' => OPENSSL_ALGO_SHA512,
@@ -72,7 +72,7 @@ final class SignatureVerifier
      *
      * @var array<string, int>
      */
-    public const ALGORITHMS = [
+    public const array ALGORITHMS = [
         '1.2.840.113549.1.1.11' => OPENSSL_ALGO_SHA256, // sha256WithRSAEncryption
         '1.2.840.113549.1.1.12' => OPENSSL_ALGO_SHA384, // sha384WithRSAEncryption
         '1.2.840.113549.1.1.13' => OPENSSL_ALGO_SHA512, // sha512WithRSAEncryption
@@ -89,7 +89,7 @@ final class SignatureVerifier
      *
      * @var array<string, int>
      */
-    public const LEGACY_ALGORITHMS = [
+    public const array LEGACY_ALGORITHMS = [
         '1.2.840.113549.1.1.5' => OPENSSL_ALGO_SHA1, // sha1WithRSAEncryption
         '1.2.840.10045.4.1' => OPENSSL_ALGO_SHA1, // ecdsa-with-SHA1
     ];

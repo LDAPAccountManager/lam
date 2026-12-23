@@ -37,14 +37,14 @@ class Planet extends \Com\Tecnick\Barcode\Type\Linear\Postnet
      *
      * @var string
      */
-    protected const FORMAT = 'PLANET';
+    protected const string FORMAT = 'PLANET';
 
     /**
      * Map characters to barcodes
      *
      * @var array<int|string, string>
      */
-    protected const CHBAR = [
+    protected const array CHBAR = [
         '0' => '11222',
         '1' => '22211',
         '2' => '22121',

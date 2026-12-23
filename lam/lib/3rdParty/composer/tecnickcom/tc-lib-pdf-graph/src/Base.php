@@ -89,14 +89,14 @@ abstract class Base
      *
      * @var float
      */
-    public const MPI = 3.141_592_653_589_793_238_462_643_383_279_502_884_197_169_399_375_10;
+    public const float MPI = 3.141_592_653_589_793_238_462_643_383_279_502_884_197_169_399_375_10;
 
     /**
      * Identity matrix for transformations.
      *
      * @var TTMatrix
      */
-    public const IDMATRIX = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
+    public const array IDMATRIX = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
 
     /**
      * Half side of the square, centred on the origin of the space where a
@@ -104,21 +104,21 @@ abstract class Base
      *
      * @var float
      */
-    protected const GRADIENTMASKSPAN = 1_000_000.0;
+    protected const float GRADIENTMASKSPAN = 1_000_000.0;
 
     /**
      * PDF graphics state save operator.
      *
      * @var string
      */
-    protected const GSAVE = 'q' . "\n";
+    protected const string GSAVE = 'q' . "\n";
 
     /**
      * PDF graphics state restore operator.
      *
      * @var string
      */
-    protected const GRESTORE = 'Q' . "\n";
+    protected const string GRESTORE = 'Q' . "\n";
 
     /**
      * Current PDF object number

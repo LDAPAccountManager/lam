@@ -36,5 +36,5 @@ abstract class Linear extends \Com\Tecnick\Barcode\Type
      *
      * @var string
      */
-    protected const TYPE = 'linear';
+    protected const string TYPE = 'linear';
 }

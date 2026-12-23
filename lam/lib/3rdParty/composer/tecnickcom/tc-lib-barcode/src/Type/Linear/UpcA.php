@@ -39,7 +39,7 @@ class UpcA extends \Com\Tecnick\Barcode\Type\Linear\EanOneThree
      *
      * @var string
      */
-    protected const FORMAT = 'UPCA';
+    protected const string FORMAT = 'UPCA';
 
     /**
      * Fixed code length
@@ -57,6 +57,7 @@ class UpcA extends \Com\Tecnick\Barcode\Type\Linear\EanOneThree
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function formatCode(): void
     {
         $code = \str_pad($this->maincode, $this->code_length - 1, '0', STR_PAD_LEFT);

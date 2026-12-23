@@ -38,17 +38,17 @@ class Convert extends \Com\Tecnick\Unicode\Convert\Encoding
     /**
      * Highest Unicode code point.
      */
-    protected const MAX_CODEPOINT = 0x10_FFFF;
+    protected const int MAX_CODEPOINT = 0x10_FFFF;
 
     /**
      * First code point of the surrogate range.
      */
-    protected const FIRST_SURROGATE = 0xD800;
+    protected const int FIRST_SURROGATE = 0xD800;
 
     /**
      * Last code point of the surrogate range.
      */
-    protected const LAST_SURROGATE = 0xDFFF;
+    protected const int LAST_SURROGATE = 0xDFFF;
 
     /**
      * Returns the code point unchanged, or the one of '?' when it cannot be encoded.

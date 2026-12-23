@@ -44,14 +44,14 @@ class StandardTwoOfFiveCheck extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'S25+';
+    protected const string FORMAT = 'S25+';
 
     /**
      * Map characters to barcodes
      *
      * @var array<int|string, string>
      */
-    protected const CHBAR = [
+    protected const array CHBAR = [
         '0' => '10101110111010',
         '1' => '11101010101110',
         '2' => '10111010101110',
@@ -69,14 +69,14 @@ class StandardTwoOfFiveCheck extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const START = '1110111010';
+    protected const string START = '1110111010';
 
     /**
      * Stop pattern
      *
      * @var string
      */
-    protected const STOP = '111010111';
+    protected const string STOP = '111010111';
 
     /**
      * Calculate the checksum
@@ -119,6 +119,7 @@ class StandardTwoOfFiveCheck extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->formatCode();

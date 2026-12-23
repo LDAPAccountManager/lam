@@ -39,7 +39,7 @@ class EanEight extends \Com\Tecnick\Barcode\Type\Linear\EanOneThree
      *
      * @var string
      */
-    protected const FORMAT = 'EAN8';
+    protected const string FORMAT = 'EAN8';
 
     /**
      * Fixed code length
@@ -57,6 +57,7 @@ class EanEight extends \Com\Tecnick\Barcode\Type\Linear\EanOneThree
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->validateCode();

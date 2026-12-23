@@ -50,13 +50,14 @@ class HibcAztec extends \Com\Tecnick\Barcode\Type\Square\Aztec
      *
      * @var string
      */
-    protected const FORMAT = 'HIBCAZ';
+    protected const string FORMAT = 'HIBCAZ';
 
     /**
      * Get the bars array
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->extcode = $this->getHibcExtendedCode($this->code);

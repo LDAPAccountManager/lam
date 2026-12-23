@@ -41,7 +41,7 @@ class Mirror
      *
      * @var array<int, int>
      */
-    public const UNI = [
+    public const array UNI = [
         0x0028 => 0x0029,
         0x0029 => 0x0028,
         0x003C => 0x003E,

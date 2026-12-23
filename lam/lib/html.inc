@@ -235,9 +235,9 @@ abstract class htmlElement {
 class htmlTable extends htmlElement {
 
 	/** table footer */
-	private const FOOTER = "</table>\n";
+	private const string FOOTER = "</table>\n";
 	/** new line */
-	private const NEWLINE = "</tr><tr>\n";
+	private const string NEWLINE = "</tr><tr>\n";
 
 	/** @var array<string|htmlElement> $elements list of subelements */
 	private array $elements = [];

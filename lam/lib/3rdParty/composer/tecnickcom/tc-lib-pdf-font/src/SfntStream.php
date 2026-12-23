@@ -40,27 +40,27 @@ final class SfntStream
     /**
      * Size in bytes of the sfnt header: version, numTables, searchRange, entrySelector, rangeShift.
      */
-    private const HEADER_SIZE = 12;
+    private const int HEADER_SIZE = 12;
 
     /**
      * Size in bytes of a table record: tag, checksum, offset, length.
      */
-    private const RECORD_SIZE = 16;
+    private const int RECORD_SIZE = 16;
 
     /**
      * Highest number of table records accepted.
      */
-    private const MAX_TABLES = 512;
+    private const int MAX_TABLES = 512;
 
     /**
      * Size in bytes of the chunks read from the program.
      */
-    private const CHUNK_SIZE = 4096;
+    private const int CHUNK_SIZE = 4096;
 
     /**
      * Largest program prefix decoded when no program size is given (128 MiB).
      */
-    private const MAX_LENGTH = 134_217_728;
+    private const int MAX_LENGTH = 134_217_728;
 
     /**
      * Decoded program prefix.

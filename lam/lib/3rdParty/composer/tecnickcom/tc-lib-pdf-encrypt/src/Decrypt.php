@@ -84,14 +84,14 @@ class Decrypt extends \Com\Tecnick\Pdf\Encrypt\Compute
      *
      * @var int
      */
-    protected const MAXPASSLEN = 127;
+    protected const int MAXPASSLEN = 127;
 
     /**
      * /Filter values of the public-key security handlers (ISO 32000-1 section 7.6.5).
      *
      * @var array<string>
      */
-    protected const PUBKEYFILTERS = ['Adobe.PubSec', 'Entrust.PPKEF', 'Adobe.PPKLite'];
+    protected const array PUBKEYFILTERS = ['Adobe.PubSec', 'Entrust.PPKEF', 'Adobe.PPKLite'];
 
     /**
      * Role granted by the last successful authenticate() call: 'user', 'owner',
@@ -730,6 +730,7 @@ class Decrypt extends \Com\Tecnick\Pdf\Encrypt\Compute
      *
      * @throws \Com\Tecnick\Pdf\Encrypt\Exception Always.
      */
+    #[\Override]
     public function getPdfEncryptionObj(int &$pon): string
     {
         throw new EncException('Decrypt cannot write an encryption dictionary: use Encrypt');
@@ -746,6 +747,7 @@ class Decrypt extends \Com\Tecnick\Pdf\Encrypt\Compute
      * @throws \Com\Tecnick\Pdf\Encrypt\Exception When no key has been recovered,
      *         or when either number is out of range.
      */
+    #[\Override]
     public function getObjectKey(int $objnum, int $gennum = 0): string
     {
         if ($this->encryptdata['key'] === '') {

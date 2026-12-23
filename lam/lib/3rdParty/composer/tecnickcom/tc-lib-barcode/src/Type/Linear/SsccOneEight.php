@@ -48,19 +48,19 @@ class SsccOneEight extends \Com\Tecnick\Barcode\Type\Linear\GsOneOneTwoEight
      *
      * @var string
      */
-    protected const FORMAT = 'SSCC18';
+    protected const string FORMAT = 'SSCC18';
 
     /**
      * Application Identifier of the element string
      *
      * @var string
      */
-    protected const APPID = '00';
+    protected const string APPID = '00';
 
     /**
      * Fixed code length, check digit included
      */
-    protected const CODE_LENGTH = 18;
+    protected const int CODE_LENGTH = 18;
 
     /**
      * Check that the input code is a digit string that fits the fixed length.
@@ -92,6 +92,7 @@ class SsccOneEight extends \Com\Tecnick\Barcode\Type\Linear\GsOneOneTwoEight
      *
      * @throws BarcodeException if the supplied check digit is wrong
      */
+    #[\Override]
     protected function getBracketedCode(): string
     {
         $this->validateCode();

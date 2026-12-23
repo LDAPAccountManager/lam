@@ -201,7 +201,7 @@ class lamUserList extends lamList {
 	private array $trans_primary_hash = [];
 
 	/** ID for config option to translate primary group GIDs to group names */
-	private const TRANS_PRIMARY_OPTION_NAME = "LU_TP";
+	private const string TRANS_PRIMARY_OPTION_NAME = "LU_TP";
 
 	/**
 	 * Constructor

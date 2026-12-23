@@ -37,11 +37,12 @@ class StandardTwoOfFive extends \Com\Tecnick\Barcode\Type\Linear\StandardTwoOfFi
      *
      * @var string
      */
-    protected const FORMAT = 'S25';
+    protected const string FORMAT = 'S25';
 
     /**
      * Format code
      */
+    #[\Override]
     protected function formatCode(): void
     {
         $this->extcode = $this->code;

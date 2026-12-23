@@ -49,7 +49,7 @@ class GsOneElementString
      *
      * @var string
      */
-    public const CSET82 = '!"%&\'()*+,-./0123456789:;<=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
+    public const string CSET82 = '!"%&\'()*+,-./0123456789:;<=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
 
     /**
      * Total length of the element strings with a predefined length, keyed by the
@@ -58,7 +58,7 @@ class GsOneElementString
      *
      * @var array<int|string, int>
      */
-    public const PREDEFINED = [
+    public const array PREDEFINED = [
         '00' => 20,
         '01' => 16,
         '02' => 16,

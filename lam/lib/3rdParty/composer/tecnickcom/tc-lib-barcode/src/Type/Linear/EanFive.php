@@ -37,7 +37,7 @@ class EanFive extends \Com\Tecnick\Barcode\Type\Linear\EanTwo
      *
      * @var string
      */
-    protected const FORMAT = 'EAN5';
+    protected const string FORMAT = 'EAN5';
 
     /**
      * Fixed code length
@@ -49,7 +49,7 @@ class EanFive extends \Com\Tecnick\Barcode\Type\Linear\EanTwo
      *
      * @var array<int|string, array<string>>
      */
-    protected const PARITIES = [
+    protected const array PARITIES = [
         '0' => ['B', 'B', 'A', 'A', 'A'],
         '1' => ['B', 'A', 'B', 'A', 'A'],
         '2' => ['B', 'A', 'A', 'B', 'A'],
@@ -69,6 +69,7 @@ class EanFive extends \Com\Tecnick\Barcode\Type\Linear\EanTwo
      *
      * @return int char checksum.
      */
+    #[\Override]
     protected function getChecksum(string $code): int
     {
         return (

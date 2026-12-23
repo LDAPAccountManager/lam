@@ -41,13 +41,14 @@ class KlantIndex extends \Com\Tecnick\Barcode\Type\Linear\RoyalMailFourCc
      *
      * @var string
      */
-    protected const FORMAT = 'KIX';
+    protected const string FORMAT = 'KIX';
 
     /**
      * Format code
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function formatCode(): void
     {
         $code = \strtoupper($this->code);
@@ -66,6 +67,7 @@ class KlantIndex extends \Com\Tecnick\Barcode\Type\Linear\RoyalMailFourCc
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->ncols = 0;

@@ -44,14 +44,14 @@ class Codabar extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'CODABAR';
+    protected const string FORMAT = 'CODABAR';
 
     /**
      * Map characters to barcodes
      *
      * @var array<int|string, string>
      */
-    protected const CHBAR = [
+    protected const array CHBAR = [
         '0' => '11111221',
         '1' => '11112211',
         '2' => '11121121',
@@ -79,7 +79,7 @@ class Codabar extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const START_STOP = 'ABCD';
+    protected const string START_STOP = 'ABCD';
 
     /**
      * Format code
@@ -101,6 +101,7 @@ class Codabar extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->ncols = 0;

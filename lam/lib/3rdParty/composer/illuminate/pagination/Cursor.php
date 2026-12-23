@@ -6,6 +6,10 @@ use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Collection;
 use UnexpectedValueException;
 
+use function array_key_exists;
+use function is_array;
+use function is_string;
+
 /** @implements Arrayable<array-key, mixed> */
 class Cursor implements Arrayable
 {
@@ -26,7 +30,6 @@ class Cursor implements Arrayable
     /**
      * Create a new cursor instance.
      *
-     * @param  array  $parameters
      * @param  bool  $pointsToNextItems
      */
     public function __construct(array $parameters, $pointsToNextItems = true)
@@ -38,7 +41,6 @@ class Cursor implements Arrayable
     /**
      * Get the given parameter from the cursor.
      *
-     * @param  string  $parameterName
      * @return string|null
      *
      * @throws \UnexpectedValueException
@@ -55,7 +57,6 @@ class Cursor implements Arrayable
     /**
      * Get the given parameters from the cursor.
      *
-     * @param  array  $parameterNames
      * @return array
      */
     public function parameters(array $parameterNames)
@@ -122,6 +123,10 @@ class Cursor implements Arrayable
         $parameters = json_decode(base64_decode(str_replace(['-', '_'], ['+', '/'], $encodedString)), true);
 
         if (json_last_error() !== JSON_ERROR_NONE) {
+            return null;
+        }
+
+        if (! is_array($parameters) || ! array_key_exists('_pointsToNextItems', $parameters)) {
             return null;
         }
 

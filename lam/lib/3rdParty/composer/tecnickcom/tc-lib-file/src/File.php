@@ -38,7 +38,7 @@ class File
      *
      * @var array<int, bool|int|string> cURL options.
      */
-    protected const CURLOPT_DEFAULT = [
+    protected const array CURLOPT_DEFAULT = [
         CURLOPT_CONNECTTIMEOUT => 5,
         CURLOPT_MAXREDIRS => 0,
         CURLOPT_PROTOCOLS => CURLPROTO_HTTPS | CURLPROTO_HTTP,
@@ -52,7 +52,7 @@ class File
      *
      * @var array<int, bool|int|string> cURL options.
      */
-    protected const CURLOPT_FIXED = [
+    protected const array CURLOPT_FIXED = [
         CURLOPT_FAILONERROR => true,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_SSL_VERIFYHOST => 2,

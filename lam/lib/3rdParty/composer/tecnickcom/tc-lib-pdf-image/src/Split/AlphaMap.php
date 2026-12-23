@@ -34,7 +34,7 @@ final class AlphaMap
     /**
      * Gamma applied to the mask samples.
      */
-    private const GAMMA = 2.2;
+    private const float GAMMA = 2.2;
 
     /**
      * Mask sample of each 8-bit alpha sample, as a 256-byte string.

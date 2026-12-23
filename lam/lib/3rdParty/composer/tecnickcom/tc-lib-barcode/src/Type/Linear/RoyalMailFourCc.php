@@ -53,14 +53,14 @@ class RoyalMailFourCc extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var string
      */
-    protected const FORMAT = 'RMS4CC';
+    protected const string FORMAT = 'RMS4CC';
 
     /**
      * Map characters to barcodes
      *
      * @var array<int|string, string>
      */
-    protected const CHBAR = [
+    protected const array CHBAR = [
         '0' => '3322',
         '1' => '3412',
         '2' => '3421',
@@ -104,7 +104,7 @@ class RoyalMailFourCc extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @var array<int|string, string>
      */
-    protected const CHKSUM = [
+    protected const array CHKSUM = [
         '0' => '11',
         '1' => '12',
         '2' => '13',
@@ -221,6 +221,7 @@ class RoyalMailFourCc extends \Com\Tecnick\Barcode\Type\Linear
      *
      * @throws BarcodeException in case of error
      */
+    #[\Override]
     protected function setBars(): void
     {
         $this->ncols = 0;

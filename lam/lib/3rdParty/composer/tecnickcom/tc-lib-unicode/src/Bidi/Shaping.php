@@ -40,7 +40,7 @@ class Shaping extends \Com\Tecnick\Unicode\Bidi\Shaping\Arabic
     /**
      * Unicode code for ARABIC LETTER ALEF (U+0627)
      */
-    protected const ALEF = 0x0627;
+    protected const int ALEF = 0x0627;
 
     /**
      * Shape an isolating run sequence, after the Bidirectional Algorithm.

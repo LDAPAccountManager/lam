@@ -44,16 +44,16 @@ include_once __DIR__ . '/ldap.inc';
  */
 class Importer {
 
-	public const SESSION_KEY_TASKS = 'import_tasks';
-	public const SESSION_KEY_COUNT = 'import_count';
-	public const SESSION_KEY_STOP_ON_ERROR = 'import_stop_on_error';
-	public const STATUS = 'status';
-	public const PROGRESS = 'progress';
-	public const DATA = 'data';
-	private const TIME_LIMIT = 10;
-	public const KEY = 0;
-	public const VALUE = 1;
-	private const CHANGETYPE = 'changetype';
+	public const string SESSION_KEY_TASKS = 'import_tasks';
+	public const string SESSION_KEY_COUNT = 'import_count';
+	public const string SESSION_KEY_STOP_ON_ERROR = 'import_stop_on_error';
+	public const string STATUS = 'status';
+	public const string PROGRESS = 'progress';
+	public const string DATA = 'data';
+	private const int TIME_LIMIT = 10;
+	public const int KEY = 0;
+	public const int VALUE = 1;
+	private const string CHANGETYPE = 'changetype';
 
 	/**
 	 * Extracts the single entries in the file.

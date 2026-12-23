@@ -260,7 +260,7 @@ abstract class Box extends \Com\Tecnick\Pdf\Page\Mode
      *
      * @var array<string>
      */
-    public const BOX = [
+    public const array BOX = [
         'MediaBox',
         'CropBox',
         'BleedBox',
