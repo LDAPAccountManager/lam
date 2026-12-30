@@ -11,7 +11,7 @@
     }
   },
   "require": {
-    "web-auth/webauthn-lib": "^5",
+    "web-auth/webauthn-lib": "^6",
 
     "webklex/php-imap": "^6",
 
