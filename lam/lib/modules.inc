@@ -2476,6 +2476,21 @@ class PasswordQuickChangeOption {
 }
 
 /**
+ * Allows account modules to reserve Unix user names and UID numbers.
+ */
+interface UnixAccountReservationProvider {
+
+	/**
+	 * Returns user names and UID numbers that are still in use outside LDAP.
+	 *
+	 * @param ConfiguredType $type account type
+	 * @return array{userNames: string[], uidNumbers: string[]} reserved user names and UID numbers
+	 */
+	public function getUnixAccountReservations(ConfiguredType $type): array;
+
+}
+
+/**
  * Provides module information about the status of an LDAP account.
  */
 interface AccountStatusProvider {
