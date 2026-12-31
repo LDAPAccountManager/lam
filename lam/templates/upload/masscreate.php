@@ -299,6 +299,11 @@ function showMainPage(ConfiguredType $type, array $selectedModules): void {
 	$row->add(new htmlHiddenInput('typeId', $type->getId()));
 	$row->add(new htmlHiddenInput('selectedModules', implode(',', $selectedModules)));
 	if (($scope === 'user') && in_array('posixAccount', $selectedModules)) {
+		if (in_array('inetOrgPerson', $selectedModules)) {
+			$row->add(new htmlResponsiveInputCheckbox('generateUserNames', ($_POST['generateUserNames'] ?? '') === 'on',
+				_('Generate missing Unix user names and offer a result CSV')));
+			$row->add(new htmlOutputText(_('Leave the user name and home directory empty for new users. An optional reference column identifies your rows in the result.')));
+		}
 		$profiles = (new AccountProfilePersistenceManager())->getAccountProfileNames($type->getId(), $_SESSION['config']->getName());
 		array_unshift($profiles, '');
 		$row->add(new htmlResponsiveSelect('homeDirectoryProfile', $profiles,

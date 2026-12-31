@@ -58,6 +58,8 @@ class Uploader {
 	 * @var array<int, string>[] $data data
 	 */
 	private array $data;
+	/** @var array<string, string|string[]>[]|null LDAP creation results by CSV row */
+	private ?array $results = null;
 	private ConfiguredType $type;
 	private int $endTime;
 
@@ -75,6 +77,19 @@ class Uploader {
 	}
 
 	/**
+	 * Prevents an old browser tab from continuing a different upload.
+	 *
+	 * @param string|null $uploadId ID provided by the browser
+	 */
+	public static function checkUploadId(?string $uploadId): void {
+		if (($uploadId !== ($_SESSION['mass_uploadId'] ?? null))
+			|| (empty($uploadId) && !empty($_SESSION['mass_generateUserNames']))) {
+			http_response_code(403);
+			exit;
+		}
+	}
+
+	/**
 	 * Constructor
 	 *
 	 * @param ConfiguredType $type account type
@@ -82,6 +97,9 @@ class Uploader {
 	public function __construct(ConfiguredType $type) {
 		$this->accounts = json_decode(lamDecrypt($_SESSION['mass_accounts']), true);
 		$this->data = json_decode(lamDecrypt($_SESSION['mass_data']), true);
+		if (($_SESSION['mass_generateUserNames'] ?? false) === true) {
+			$this->results = isset($_SESSION['mass_results']) ? json_decode(lamDecrypt($_SESSION['mass_results']), true) : [];
+		}
 		$this->type = $type;
 		$startTime = time();
 		$maxTime = get_cfg_var('max_execution_time') - 5;
@@ -123,8 +141,15 @@ class Uploader {
 	 */
 	private function continueUpload(): string {
 		while (($_SESSION['mass_counter'] < count($this->accounts)) && ($this->endTime > time())) {
-			$this->uploadEntry($_SESSION['mass_counter']);
+			$position = $_SESSION['mass_counter'];
+			$result = $this->uploadEntry($position);
+			if ($this->results !== null) {
+				$this->results[$position] = $result;
+			}
 			$_SESSION['mass_counter']++;
+		}
+		if ($this->results !== null) {
+			$_SESSION['mass_results'] = lamEncrypt(json_encode($this->results));
 		}
 		$accountsProgress = round(($_SESSION['mass_counter'] * 100) / count($this->accounts));
 		$accountsFinished = ($_SESSION['mass_counter'] == count($this->accounts));
@@ -135,8 +160,9 @@ class Uploader {
 	 * Performs the upload of a single LDAP entry.
 	 *
 	 * @param int $position position in $this->accounts.
+	 * @return array<string, string|string[]> LDAP creation result, independent of later module actions
 	 */
-	private function uploadEntry($position): void {
+	private function uploadEntry(int $position): array {
 		$attrs = $this->accounts[$position];
 		$dn = $attrs['dn'];
 		unset($attrs['dn']);
@@ -165,7 +191,7 @@ class Uploader {
 			if (!empty($errors)) {
 				$_SESSION['mass_errors'] = array_merge($_SESSION['mass_errors'], $errors);
 				$_SESSION['mass_failed'][] = $position;
-				return;
+				return ['status' => 'failed', 'reason' => 'overwrite'];
 			}
 			// add LDAP entry
 			$success = ldapAddNewEntry($_SESSION['ldap']->server(), $dn, $attrs);
@@ -177,7 +203,54 @@ class Uploader {
 					[$position]];
 				$_SESSION['mass_errors'][] = $errorMessage;
 				$_SESSION['mass_failed'][] = $position;
+				return ['status' => 'failed', 'reason' => 'add'];
 			}
+			return [
+				'status' => 'created',
+				'uid' => $attrs['uid'] ?? '',
+				'home' => $attrs['unixHomeDirectory'] ?? $attrs['homeDirectory'] ?? ''
+			];
+		}
+		if ($this->results !== null) {
+			$_SESSION['mass_failed'][] = $position;
+		}
+		return ['status' => 'skipped', 'reason' => 'preAction'];
+	}
+
+	/**
+	 * Writes the account assignments in the order of the input file.
+	 *
+	 * @param resource $stream output stream
+	 */
+	public function writeResults($stream): void {
+		// Copy only known fields. Modules may accept passwords or other secrets.
+		$columns = array_intersect_key($_SESSION['mass_ids'], array_flip([
+			'reference', 'dn_rdn', 'dn_suffix', 'inetOrgPerson_firstName', 'inetOrgPerson_lastName',
+			'inetOrgPerson_cn', 'inetOrgPerson_displayName', 'inetOrgPerson_email', 'inetOrgPerson_employeeNumber',
+			'posixAccount_cn', 'posixAccount_uid', 'posixAccount_group', 'posixAccount_additionalGroups',
+			'posixAccount_gon', 'posixAccount_shell'
+		]));
+		fputcsv($stream, ['row', ...array_keys($columns), 'posixAccount_userName', 'posixAccount_homedir', 'ldapReason', 'ldapStatus'], escape: '');
+		foreach ($this->data as $position => $dataRow) {
+			$row = [$position + 2];
+			foreach ($columns as $index) {
+				$row[] = $dataRow[$index] ?? '';
+			}
+			$result = $this->results[$position] ?? [];
+			$row[] = $result['uid'] ?? '';
+			$row[] = $result['home'] ?? '';
+			$row[] = $result['reason'] ?? '';
+			$row[] = $result['status'] ?? 'unknown';
+			// Prevent spreadsheets from interpreting cell contents as formulas.
+			foreach ($row as $key => $value) {
+				if (is_array($value)) {
+					$value = $row[$key] = $value[0] ?? '';
+				}
+				if (preg_match('/^[\\x00-\\x20]*[=+@\\t\\r\\n-]/', $value)) {
+					$row[$key] = "'" . $value;
+				}
+			}
+			fputcsv($stream, $row, escape: '');
 		}
 	}
 
@@ -224,6 +297,9 @@ class Uploader {
 									   $pdfProgress = 0): string {
 		$pdfFinished = ($_SESSION['mass_pdf']['structure'] == null) || isset($_SESSION['mass_pdf']['finished']);
 		$allDone = $accountsFinished && $postActionsFinished && $pdfFinished;
+		if ($allDone && ($this->results !== null)) {
+			$_SESSION['mass_resultsReady'] = $_SESSION['mass_uploadId'];
+		}
 		$errorHtml = '';
 		if ($allDone && !empty($_SESSION['mass_errors'])) {
 			foreach ($_SESSION['mass_errors'] as $error) {
@@ -255,6 +331,7 @@ class Uploader {
 	 * Checks for security violations and stops processing if needed.
 	 */
 	private function securityCheck(): void {
+		self::checkUploadId($_GET['uploadId'] ?? null);
 		if (!isLoggedIn()
 			|| $this->type->isHidden()
 			|| !checkIfNewEntriesAreAllowed($this->type->getId())

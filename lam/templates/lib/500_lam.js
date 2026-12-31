@@ -1025,6 +1025,7 @@ window.lam.upload.printPDFStatus = function(jsonData) {
  * @param jsonData status JSON
  */
 window.lam.upload.uploadDone = function(jsonData) {
+	const results = document.getElementById('uploadResults');
 	if (jsonData.errorHtml) {
 		let htmlOut = '<div class="subTitle">';
 		htmlOut += '<h4  class="subTitleText">' + jsonData.titleErrors + '</h4>';
@@ -1032,8 +1033,15 @@ window.lam.upload.uploadDone = function(jsonData) {
 		htmlOut += jsonData.errorHtml;
 		document.getElementById('uploadContent').innerHTML = htmlOut;
 	}
+	else if (results) {
+		document.getElementById('uploadContent').textContent = jsonData.titleFinished;
+		document.getElementById('uploadBackToList').href += '&uploadAllOk';
+	}
 	else {
 		top.location.href = '../lists/list.php?type=' + jsonData.typeId + '&uploadAllOk';
+	}
+	if (results) {
+		results.classList.remove('hidden');
 	}
 };
 
