@@ -88,10 +88,12 @@ class posixAccount extends baseModule implements passwordService, AccountStatusP
 	private ?array $gonCache = null;
 	/** clear text password */
 	private ?string $clearTextPassword = null;
-	/** @var string[]|null $cachedUIDList caches the list of known UIDs */
-	private ?array $cachedUIDList = null;
-	/** @var array<string, string>|null $cachedUserNameList caches the list of known user names */
-	private ?array $cachedUserNameList = null;
+	/** @var array<string, string[]> known UID numbers by type id */
+	private static array $cachedUIDLists = [];
+	/** @var array<string, array<string, string>> known user names by type id */
+	private static array $cachedUserNameLists = [];
+	/** @var array<string, array{userNames: string[], uidNumbers: string[]}> reservations by type id */
+	private static array $reservations = [];
 
 	/** @var array<string, string> $umlautReplacements replacements for common umlauts */
 	private array $umlautReplacements = [
@@ -3659,16 +3661,49 @@ class posixAccount extends baseModule implements passwordService, AccountStatusP
 	}
 
 	/**
-	 * Returns a list of existing UID numbers.
+	 * Returns the reservations of all active modules for this account type.
+	 *
+	 * @param string $typeId type id (e.g. user)
+	 * @return array{userNames: string[], uidNumbers: string[]} reserved user names and UID numbers
+	 */
+	private static function getReservations(string $typeId): array {
+		if (isset(self::$reservations[$typeId])) {
+			return self::$reservations[$typeId];
+		}
+		$reservations = ['userNames' => [], 'uidNumbers' => []];
+		$typeManager = new TypeManager();
+		$type = $typeManager->getConfiguredType($typeId);
+		if ($type === null) {
+			return $reservations;
+		}
+		foreach ($type->getModules() as $name) {
+			// Avoid loading modules that do not provide reservations.
+			if (!is_subclass_of($name, UnixAccountReservationProvider::class)) {
+				continue;
+			}
+			$module = moduleCache::getModule($name, $type->getScope());
+			if (!($module instanceof UnixAccountReservationProvider)) {
+				continue;
+			}
+			$reserved = $module->getUnixAccountReservations($type);
+			$reservations['userNames'] = array_merge($reservations['userNames'], $reserved['userNames']);
+			$reservations['uidNumbers'] = array_merge($reservations['uidNumbers'], $reserved['uidNumbers']);
+		}
+		self::$reservations[$typeId] = $reservations;
+		return $reservations;
+	}
+
+	/**
+	 * Returns a list of existing and reserved UID numbers.
 	 *
 	 * @param string $typeId type id (e.g. user)
 	 * @return string[] list of UID numbers
 	 */
 	private function getUIDs($typeId): array {
-		if ($this->cachedUIDList !== null) {
-			return $this->cachedUIDList;
+		if (isset(self::$cachedUIDLists[$typeId])) {
+			return self::$cachedUIDLists[$typeId];
 		}
-		$this->cachedUIDList = [];
+		$uids = self::getReservations($typeId)['uidNumbers'];
 		$attrs = ['uidNumber'];
 		$filter = '(&(objectClass=posixAccount)(uidNumber=*))';
 		if ($this->skipObjectClass()) {
@@ -3702,16 +3737,17 @@ class posixAccount extends baseModule implements passwordService, AccountStatusP
 		foreach ($suffixes as $suffix) {
 			$result = searchLDAP($suffix, $filter, $attrs);
 			foreach ($result as $resultEntry) {
-				$this->cachedUIDList[] = $resultEntry['uidnumber'][0];
+				$uids[] = $resultEntry['uidnumber'][0];
 			}
 		}
-		$this->cachedUIDList = array_values(array_unique($this->cachedUIDList));
-		sort($this->cachedUIDList, SORT_NUMERIC);
-		return $this->cachedUIDList;
+		$uids = array_values(array_unique($uids));
+		sort($uids, SORT_NUMERIC);
+		self::$cachedUIDLists[$typeId] = $uids;
+		return $uids;
 	}
 
 	/**
-	 * Checks if the given user name already exists in LDAP.
+	 * Checks if the given user name already exists or is reserved.
 	 *
 	 * @param String $userName user name
 	 * @param string $typeId type id (e.g. user)
@@ -3722,16 +3758,16 @@ class posixAccount extends baseModule implements passwordService, AccountStatusP
 	}
 
 	/**
-	 * Returns a list of all user names in LDAP.
+	 * Returns a list of existing and reserved user names.
 	 *
 	 * @param string $typeId type id (e.g. user)
-	 * @return array<string, string> user name => DN
+	 * @return array<string, string> user name => DN or reservation status
 	 */
 	private function getUserNames($typeId): array {
-		if ($this->cachedUserNameList !== null) {
-			return $this->cachedUserNameList;
+		if (isset(self::$cachedUserNameLists[$typeId])) {
+			return self::$cachedUserNameLists[$typeId];
 		}
-		$this->cachedUserNameList = [];
+		$userNames = array_fill_keys(self::getReservations($typeId)['userNames'], _('Reserved'));
 		$attrs = ['uid'];
 		$filter = '(&(objectClass=posixAccount)(uid=*))';
 		if ($this->skipObjectClass()) {
@@ -3765,10 +3801,11 @@ class posixAccount extends baseModule implements passwordService, AccountStatusP
 		foreach ($suffixes as $suffix) {
 			$result = searchLDAP($suffix, $filter, $attrs);
 			foreach ($result as $resultEntry) {
-				$this->cachedUserNameList[$resultEntry['uid'][0]] = $resultEntry['dn'];
+				$userNames[$resultEntry['uid'][0]] = $resultEntry['dn'];
 			}
 		}
-		return $this->cachedUserNameList;
+		self::$cachedUserNameLists[$typeId] = $userNames;
+		return $userNames;
 	}
 
 	/**
