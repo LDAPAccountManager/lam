@@ -157,6 +157,18 @@ if ($_FILES['inputfile'] && ($_FILES['inputfile']['size'] > 0)) {
 
 	$errors = [];
 
+	if (($_POST['homeDirectoryProfile'] ?? '') !== '') {
+		if (empty($data) || (count($head) !== count($ids))) {
+			$errors[] = [_('Please check the column identifiers in your CSV file.'), ''];
+		}
+		foreach ($data as $i => $line) {
+			if (count($line) !== count($ids)) {
+				$errors[] = [_('Wrong number of columns in CSV file.'), (string) ($i + 2)];
+				break;
+			}
+		}
+	}
+
 	// check if all required columns are present
 	$checkcolumns = [];
 	$columns = [];
@@ -201,7 +213,7 @@ if ($_FILES['inputfile'] && ($_FILES['inputfile']['size'] > 0)) {
 			$colNumber = $ids[$column['name']];
 			$values_given = [];
 			foreach ($data as $dataRow) {
-				$values_given[] = $dataRow[$colNumber];
+				$values_given[] = $dataRow[$colNumber] ?? null;
 			}
 			$values_unique = array_unique($values_given);
 			if (count($values_given) !== count($values_unique)) {
@@ -347,6 +359,7 @@ function massPrintBackButton(string $typeId, array $selectedModules, htmlRespons
 	$backButton = new htmlButton('submit', _('Back'));
 	$row->add($backButton);
 	$row->add(new htmlHiddenInput('type', $typeId));
+	$row->add(new htmlHiddenInput('homeDirectoryProfile', $_POST['homeDirectoryProfile'] ?? ''));
 	$createPDF = '0';
 	if (isset($_POST['createPDF']) && ($_POST['createPDF'] == 'on')) {
 		$createPDF = '1';

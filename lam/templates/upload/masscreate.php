@@ -21,6 +21,7 @@ use htmlResponsiveRow;
 use htmlResponsiveSelect;
 use htmlSpacer;
 use LAM\PDF\PdfStructurePersistenceManager;
+use LAM\PROFILES\AccountProfilePersistenceManager;
 use LAM\TYPES\ConfiguredType;
 use LAM\TYPES\TypeManager;
 use moduleCache;
@@ -297,6 +298,12 @@ function showMainPage(ConfiguredType $type, array $selectedModules): void {
 	$row->add(new htmlResponsiveInputFileUpload('inputfile', _("CSV file"), null, true));
 	$row->add(new htmlHiddenInput('typeId', $type->getId()));
 	$row->add(new htmlHiddenInput('selectedModules', implode(',', $selectedModules)));
+	if (($scope === 'user') && in_array('posixAccount', $selectedModules)) {
+		$profiles = (new AccountProfilePersistenceManager())->getAccountProfileNames($type->getId(), $_SESSION['config']->getName());
+		array_unshift($profiles, '');
+		$row->add(new htmlResponsiveSelect('homeDirectoryProfile', $profiles,
+			[$_POST['homeDirectoryProfile'] ?? ''], _('Home directory from account profile')));
+	}
 
 	// PDF
 	$pdfStructurePersistenceManager = new PdfStructurePersistenceManager();
