@@ -297,6 +297,7 @@ function showMainPage(ConfiguredType $type, array $selectedModules): void {
 	$row->add(new htmlResponsiveInputFileUpload('inputfile', _("CSV file"), null, true));
 	$row->add(new htmlHiddenInput('typeId', $type->getId()));
 	$row->add(new htmlHiddenInput('selectedModules', implode(',', $selectedModules)));
+	addUnixUploadOptions($row, $type, $selectedModules);
 
 	// PDF
 	$pdfStructurePersistenceManager = new PdfStructurePersistenceManager();
@@ -492,4 +493,22 @@ function showMainPage(ConfiguredType $type, array $selectedModules): void {
 	echo '</div>';
 	include_once __DIR__ . '/../../lib/adminFooter.inc';
 	die;
+}
+
+/**
+ * Adds the Unix options to the upload form.
+ *
+ * @param htmlResponsiveRow $row upload form
+ * @param ConfiguredType $type account type
+ * @param string[] $selectedModules list of selected account modules
+ */
+function addUnixUploadOptions(htmlResponsiveRow $row, ConfiguredType $type, array $selectedModules): void {
+	if (($type->getScope() !== 'user') || !in_array('posixAccount', $selectedModules)) {
+		return;
+	}
+	$profileManager = new \LAM\PROFILES\AccountProfilePersistenceManager();
+	$profiles = $profileManager->getAccountProfileNames($type->getId(), $_SESSION['config']->getName());
+	array_unshift($profiles, '');
+	$row->add(new htmlResponsiveSelect('homeDirectoryProfile', $profiles,
+		[$_POST['homeDirectoryProfile'] ?? ''], _('Home directory from account profile')));
 }

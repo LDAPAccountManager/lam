@@ -1,5 +1,6 @@
 <?php
 
+use LAM\PROFILES\AccountProfilePersistenceManager;
 use LAM\REMOTE\Remote;
 use LAM\REMOTE\RemoteServerConfiguration;
 use LAM\TYPES\TypeManager;
@@ -371,7 +372,8 @@ class posixAccount extends baseModule implements passwordService, AccountStatusP
 			],
 			'homeDirectory_upload' => [
 				"Headline" => _("Home directory"), 'attr' => 'homeDirectory',
-				"Text" => _("Please enter the path to the user's home directory.")
+				"Text" => _("Please enter the path to the user's home directory.") . ' '
+					. _('If you select an account profile, leave this field empty or enter the path defined by the profile.')
 			],
 			'homeDirectory' => [
 				"Headline" => _("Home directory"), 'attr' => 'homeDirectory',
@@ -2635,6 +2637,21 @@ class posixAccount extends baseModule implements passwordService, AccountStatusP
 		$typeId = $type->getId();
 		$pwdAttrName = $this->getPasswordAttrName($selectedModules);
 		$homedirAttrName = $this->getHomedirAttrName($selectedModules);
+		$homeDirectoryTemplate = null;
+		$profileName = $_POST['homeDirectoryProfile'] ?? '';
+		if (($this->get_scope() === 'user') && ($profileName !== '')) {
+			try {
+				$manager = new AccountProfilePersistenceManager();
+				$profile = $manager->loadAccountProfile($typeId, $profileName, $_SESSION['config']->getName());
+				$homeDirectoryTemplate = $profile['posixAccount_homeDirectory'][0] ?? '';
+				if (!str_contains($homeDirectoryTemplate, '$user')) {
+					return [['ERROR', _('Home directory'), _('The home directory in the account profile must contain $user.')]];
+				}
+			}
+			catch (LAMException) {
+				return [['ERROR', _('Unable to load profile!'), '']];
+			}
+		}
 		$needAutoUID = [];
 		// get list of existing users
 		$existingUsers = $this->getUserNames($typeId);
@@ -2785,11 +2802,21 @@ class posixAccount extends baseModule implements passwordService, AccountStatusP
 					$errors[] = $errMsg;
 				}
 				// home directory
-				if ($rawAccount[$ids['posixAccount_homedir']] == "") {
-					$partialAccounts[$i][$homedirAttrName] = '/home/' . $partialAccounts[$i]['uid'];
+				$homeDirectory = isset($ids['posixAccount_homedir']) ? ($rawAccount[$ids['posixAccount_homedir']] ?? '') : '';
+				$userName = $rawAccount[$ids['posixAccount_userName']];
+				if (($homeDirectoryTemplate !== null) || ($homeDirectory === '')) {
+					$path = strtr($homeDirectoryTemplate ?? '/home/$user', [
+						'$user' => $userName,
+						'$group' => $rawAccount[$ids['posixAccount_group']]
+					]);
+					if (($homeDirectory !== '') && ($homeDirectory !== $path)) {
+						$errors[] = ['ERROR', _('Account %s:') . ' posixAccount_homedir',
+							_('The home directory does not match the expected path: %s'), [$i, htmlspecialchars($path)]];
+					}
+					$homeDirectory = $path;
 				}
-				elseif (get_preg($rawAccount[$ids['posixAccount_homedir']], 'homeDirectory')) {
-					$partialAccounts[$i][$homedirAttrName] = $rawAccount[$ids['posixAccount_homedir']];
+				if (get_preg($homeDirectory, 'homeDirectory')) {
+					$partialAccounts[$i][$homedirAttrName] = $homeDirectory;
 				}
 				else {
 					$errMsg = $this->messages['homeDirectory'][2];
