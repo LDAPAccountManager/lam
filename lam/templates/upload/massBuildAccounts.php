@@ -6,6 +6,7 @@ use htmlOutputText;
 use htmlButton;
 use htmlHiddenInput;
 use htmlResponsiveRow;
+use htmlResponsiveTable;
 use LAM\PDF\PdfStructurePersistenceManager;
 use LAM\TYPES\TypeManager;
 use LamTemporaryFilesManager;
@@ -47,6 +48,8 @@ include_once __DIR__ . '/../../lib/config.inc';
 include_once __DIR__ . '/../../lib/status.inc';
 /** account modules */
 include_once __DIR__ . '/../../lib/modules.inc';
+/** file upload */
+include_once __DIR__ . '/../../lib/upload.inc';
 
 
 // Start session
@@ -72,6 +75,10 @@ setlanguage();
 
 if (!empty($_POST)) {
 	validateSecurityToken();
+}
+
+if (isset($_POST['showldif']) || isset($_POST['upload'])) {
+	Uploader::checkUploadId($_POST['uploadId'] ?? null);
 }
 
 // show LDIF if requested
@@ -105,7 +112,7 @@ if (isset($_POST['showldif'])) {
 	exit();
 }
 if (isset($_POST['upload'])) {
-	metaRefresh('massDoUpload.php');
+	metaRefresh('massDoUpload.php' . (isset($_SESSION['mass_uploadId']) ? '?uploadId=' . $_SESSION['mass_uploadId'] : ''));
 	exit();
 }
 
@@ -157,6 +164,31 @@ if ($_FILES['inputfile'] && ($_FILES['inputfile']['size'] > 0)) {
 
 	$errors = [];
 
+	$generateUserNames = ($type->getScope() === 'user') && in_array('posixAccount', $selectedModules)
+		&& in_array('inetOrgPerson', $selectedModules) && (($_POST['generateUserNames'] ?? '') === 'on');
+	if ($generateUserNames || (($_POST['homeDirectoryProfile'] ?? '') !== '')) {
+		if (empty($data) || (count($head) !== count($ids))) {
+			$errors[] = [_('Please check the column identifiers in your CSV file.'), ''];
+		}
+		foreach ($data as $i => $line) {
+			if (count($line) !== count($ids)) {
+				$errors[] = [_('Wrong number of columns in CSV file.'), (string) ($i + 2)];
+				break;
+			}
+		}
+	}
+	if ($generateUserNames) {
+		if (isset($ids['overwrite']) && in_array('true', array_column($data, $ids['overwrite']), true)) {
+			$errors[] = [_('You cannot overwrite accounts when generating user names.'), ''];
+		}
+		if (!isset($ids['posixAccount_userName'])) {
+			$ids['posixAccount_userName'] = count($ids);
+			foreach ($data as $i => $line) {
+				$data[$i][] = '';
+			}
+		}
+	}
+
 	// check if all required columns are present
 	$checkcolumns = [];
 	$columns = [];
@@ -164,6 +196,9 @@ if ($_FILES['inputfile'] && ($_FILES['inputfile']['size'] > 0)) {
 		$columns = array_merge($columns, $uploadColumn);
 	}
 	foreach ($columns as $column) {
+		if ($generateUserNames && ($column['name'] === 'posixAccount_userName')) {
+			continue;
+		}
 		if (isset($column['required']) && ($column['required'] === true)) {
 			if (isset($ids[$column['name']])) {
 				$checkcolumns[] = $ids[$column['name']];
@@ -201,7 +236,7 @@ if ($_FILES['inputfile'] && ($_FILES['inputfile']['size'] > 0)) {
 			$colNumber = $ids[$column['name']];
 			$values_given = [];
 			foreach ($data as $dataRow) {
-				$values_given[] = $dataRow[$colNumber];
+				$values_given[] = $dataRow[$colNumber] ?? null;
 			}
 			$values_unique = array_unique($values_given);
 			if (count($values_given) !== count($values_unique)) {
@@ -236,6 +271,10 @@ if ($_FILES['inputfile'] && ($_FILES['inputfile']['size'] > 0)) {
 			$rdnList = getRDNAttributes($type->getId(), $selectedModules);
 			$suffix = $type->getSuffix();
 			foreach ($accounts as $i => $account) {
+				if ($generateUserNames) {
+					// Post actions (e.g. group membership) use the CSV data.
+					$data[$i][$ids['posixAccount_userName']] = $account['uid'];
+				}
 				// set DN
 				// check against list of possible RDN attributes
 				if (!isset($account[$data[$i][$ids['dn_rdn']]])) {
@@ -266,6 +305,11 @@ if ($_FILES['inputfile'] && ($_FILES['inputfile']['size'] > 0)) {
 			}
 			else {
 				// store accounts in session
+				Uploader::cleanSession();
+				if ($generateUserNames) {
+					$_SESSION['mass_generateUserNames'] = true;
+					$_SESSION['mass_uploadId'] = bin2hex(random_bytes(16));
+				}
 				$_SESSION['mass_accounts'] = lamEncrypt(json_encode($accounts));
 				$_SESSION['mass_errors'] = [];
 				$_SESSION['mass_failed'] = [];
@@ -305,6 +349,22 @@ if ($_FILES['inputfile'] && ($_FILES['inputfile']['size'] > 0)) {
 				$container->add(new htmlOutputText(_("LAM has checked your input and is now ready to create the accounts.")));
 				$container->addVerticalSpacer('3rem');
 				$formRow = new htmlResponsiveRow();
+				if ($generateUserNames) {
+					$titles = [_('Row'), _('Reference'), _('First name'), _('Last name'), _('User name'), _('Home directory')];
+					$rows = [];
+					foreach ($accounts as $i => $account) {
+						$rows[] = [
+							new htmlOutputText((string) ($i + 2)),
+							new htmlOutputText(isset($ids['reference']) ? $data[$i][$ids['reference']] : ''),
+							new htmlOutputText($account['givenName'] ?? ''),
+							new htmlOutputText($account['sn']),
+							new htmlOutputText($account['uid']),
+							new htmlOutputText($account['unixHomeDirectory'] ?? $account['homeDirectory'])
+						];
+					}
+					$container->add(new htmlResponsiveTable($titles, $rows));
+					$formRow->add(new htmlHiddenInput('uploadId', $_SESSION['mass_uploadId']));
+				}
 				$uploadButton = new htmlButton('upload', _("Upload accounts to LDAP"));
 				$uploadButton->setCSSClasses(['lam-primary']);
 				$formRow->addLabel($uploadButton);
@@ -347,6 +407,10 @@ function massPrintBackButton(string $typeId, array $selectedModules, htmlRespons
 	$backButton = new htmlButton('submit', _('Back'));
 	$row->add($backButton);
 	$row->add(new htmlHiddenInput('type', $typeId));
+	$row->add(new htmlHiddenInput('homeDirectoryProfile', $_POST['homeDirectoryProfile'] ?? ''));
+	if (($_POST['generateUserNames'] ?? '') === 'on') {
+		$row->add(new htmlHiddenInput('generateUserNames', 'on'));
+	}
 	$createPDF = '0';
 	if (isset($_POST['createPDF']) && ($_POST['createPDF'] == 'on')) {
 		$createPDF = '1';

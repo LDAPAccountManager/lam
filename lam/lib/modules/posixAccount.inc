@@ -1,5 +1,6 @@
 <?php
 
+use LAM\PROFILES\AccountProfilePersistenceManager;
 use LAM\REMOTE\Remote;
 use LAM\REMOTE\RemoteServerConfiguration;
 use LAM\TYPES\TypeManager;
@@ -371,7 +372,8 @@ class posixAccount extends baseModule implements passwordService, AccountStatusP
 			],
 			'homeDirectory_upload' => [
 				"Headline" => _("Home directory"), 'attr' => 'homeDirectory',
-				"Text" => _("Please enter the path to the user's home directory.")
+				"Text" => _("Please enter the path to the user's home directory.") . ' '
+					. _('If you select an account profile, leave this field empty or enter the path defined by the profile.')
 			],
 			'homeDirectory' => [
 				"Headline" => _("Home directory"), 'attr' => 'homeDirectory',
@@ -2628,6 +2630,51 @@ class posixAccount extends baseModule implements passwordService, AccountStatusP
 	}
 
 	/**
+	 * Fills empty user names after the personal data has been set by inetOrgPerson.
+	 *
+	 * @param array<int, string>[] $rows CSV rows
+	 * @param int $column user name column
+	 * @param array<string, string|string[]>[] $accounts partially built accounts
+	 * @param array<string, string> $existingUsers user name => DN
+	 * @param string $typeId account type
+	 * @return array<int, string|int[]>[] error messages
+	 */
+	protected function generateUploadUserNames(array &$rows, int $column, array $accounts, array $existingUsers, string $typeId): array {
+		$used = array_change_key_case($existingUsers);
+		// A name entered in a later row must not be assigned to an earlier one.
+		foreach ($rows as $i => $row) {
+			$name = strtolower($row[$column]);
+			if ($name === '') {
+				continue;
+			}
+			if (isset($used[$name])) {
+				return [['ERROR', _('Account %s:') . ' posixAccount_userName', _('User name already exists!'), [$i]]];
+			}
+			$used[$name] = true;
+		}
+		foreach ($rows as $i => $row) {
+			if ($row[$column] !== '') {
+				continue;
+			}
+			// The account editor stores even single-valued attributes as arrays.
+			$attributes = [];
+			foreach ($accounts[$i] as $key => $value) {
+				$attributes[$key] = (array) $value;
+			}
+			$name = $this->getUserNameSuggestion($attributes, $typeId);
+			while (isset($used[strtolower($name)])) {
+				$name = $this->getNextUserName($name, []);
+			}
+			if (!get_preg($name, 'username') || in_array($name, ['.', '..'])) {
+				return [['ERROR', _('Account %s:') . ' posixAccount_userName', _('Unable to generate a valid user name.'), [$i]]];
+			}
+			$rows[$i][$column] = $name;
+			$used[strtolower($name)] = true;
+		}
+		return [];
+	}
+
+	/**
 	 * {@inheritDoc}
 	 */
 	public function build_uploadAccounts(array $rawAccounts, array $ids, array &$partialAccounts, array $selectedModules, ConfiguredType &$type): array {
@@ -2635,9 +2682,33 @@ class posixAccount extends baseModule implements passwordService, AccountStatusP
 		$typeId = $type->getId();
 		$pwdAttrName = $this->getPasswordAttrName($selectedModules);
 		$homedirAttrName = $this->getHomedirAttrName($selectedModules);
+		$homeDirectoryTemplate = null;
+		$profileName = $_POST['homeDirectoryProfile'] ?? '';
+		if (($this->get_scope() === 'user') && ($profileName !== '')) {
+			try {
+				$manager = new AccountProfilePersistenceManager();
+				$profile = $manager->loadAccountProfile($typeId, $profileName, $_SESSION['config']->getName());
+				$homeDirectoryTemplate = $profile['posixAccount_homeDirectory'][0] ?? '';
+				if (!str_contains($homeDirectoryTemplate, '$user')) {
+					return [['ERROR', _('Home directory'), _('The home directory in the account profile must contain $user.')]];
+				}
+			}
+			catch (LAMException) {
+				return [['ERROR', _('Unable to load profile!'), '']];
+			}
+		}
 		$needAutoUID = [];
 		// get list of existing users
 		$existingUsers = $this->getUserNames($typeId);
+		$originalNames = [];
+		if (($this->get_scope() === 'user') && in_array('inetOrgPerson', $selectedModules)
+				&& (($_POST['generateUserNames'] ?? '') === 'on')) {
+			$originalNames = array_column($rawAccounts, $ids['posixAccount_userName']);
+			$errors = $this->generateUploadUserNames($rawAccounts, $ids['posixAccount_userName'], $partialAccounts, $existingUsers, $typeId);
+			if ($errors !== []) {
+				return $errors;
+			}
+		}
 		// get list of existing groups
 		$groupList = $this->findGroups($selectedModules);
 		$groupMap = [];
@@ -2785,11 +2856,21 @@ class posixAccount extends baseModule implements passwordService, AccountStatusP
 					$errors[] = $errMsg;
 				}
 				// home directory
-				if ($rawAccount[$ids['posixAccount_homedir']] == "") {
-					$partialAccounts[$i][$homedirAttrName] = '/home/' . $partialAccounts[$i]['uid'];
+				$homeDirectory = isset($ids['posixAccount_homedir']) ? ($rawAccount[$ids['posixAccount_homedir']] ?? '') : '';
+				$userName = $rawAccount[$ids['posixAccount_userName']];
+				if (($homeDirectoryTemplate !== null) || ($homeDirectory === '') || (($originalNames[$i] ?? null) === '')) {
+					$path = strtr($homeDirectoryTemplate ?? '/home/$user', [
+						'$user' => $userName,
+						'$group' => $rawAccount[$ids['posixAccount_group']]
+					]);
+					if (($homeDirectory !== '') && ($homeDirectory !== $path)) {
+						$errors[] = ['ERROR', _('Account %s:') . ' posixAccount_homedir',
+							_('The home directory does not match the expected path: %s'), [$i, htmlspecialchars($path)]];
+					}
+					$homeDirectory = $path;
 				}
-				elseif (get_preg($rawAccount[$ids['posixAccount_homedir']], 'homeDirectory')) {
-					$partialAccounts[$i][$homedirAttrName] = $rawAccount[$ids['posixAccount_homedir']];
+				if (get_preg($homeDirectory, 'homeDirectory')) {
+					$partialAccounts[$i][$homedirAttrName] = $homeDirectory;
 				}
 				else {
 					$errMsg = $this->messages['homeDirectory'][2];

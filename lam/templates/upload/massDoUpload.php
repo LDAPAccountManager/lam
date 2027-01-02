@@ -21,8 +21,11 @@ namespace LAM\UPLOAD;
 
 */
 
+use htmlButton;
 use htmlDiv;
+use htmlForm;
 use htmlJavaScript;
+use htmlLink;
 use htmlResponsiveRow;
 use LAM\TYPES\TypeManager;
 
@@ -45,6 +48,8 @@ include_once __DIR__ . '/../../lib/status.inc';
 include_once __DIR__ . '/../../lib/modules.inc';
 /** PDF */
 include_once __DIR__ . '/../../lib/pdf.inc';
+/** file upload */
+include_once __DIR__ . '/../../lib/upload.inc';
 
 
 // Start session
@@ -68,7 +73,8 @@ if (!isLoggedIn()) {
 // Set correct language, codepages, ....
 setlanguage();
 
-include_once __DIR__ . '/../../lib/adminHeader.inc';
+$generateUserNames = ($_SESSION['mass_generateUserNames'] ?? false) === true;
+Uploader::checkUploadId($_GET['uploadId'] ?? null);
 $typeId = htmlspecialchars($_SESSION['mass_typeId']);
 $typeManager = new TypeManager();
 $type = $typeManager->getConfiguredType($typeId);
@@ -87,10 +93,39 @@ if (!checkIfNewEntriesAreAllowed($type->getId()) || !checkIfWriteAccessIsAllowed
 	die();
 }
 
+if (isset($_POST['downloadCsv'])) {
+	validateSecurityToken();
+	if (!$generateUserNames || (($_SESSION['mass_resultsReady'] ?? null) !== $_GET['uploadId'])) {
+		http_response_code(403);
+		exit;
+	}
+	header('Content-Type: text/csv; charset=UTF-8');
+	header('Content-Disposition: attachment; filename="lam-upload.csv"');
+	header('Cache-Control: no-store');
+	$uploader = new Uploader($type);
+	$uploader->writeResults(fopen('php://output', 'wb'));
+	exit;
+}
+
+include_once __DIR__ . '/../../lib/adminHeader.inc';
 $container = new htmlResponsiveRow();
-$javaScript = new htmlJavaScript('window.lam.upload.continueUpload(\'../misc/ajax.php?function=upload&typeId=' . $type->getId() . '\', \'' . getSecurityTokenName() . '\', \'' . getSecurityTokenValue() . '\');');
+$url = '../misc/ajax.php?function=upload&typeId=' . $type->getId();
+if ($generateUserNames) {
+	$url .= '&uploadId=' . $_SESSION['mass_uploadId'];
+}
+$javaScript = new htmlJavaScript('window.lam.upload.continueUpload(\'' . $url . '\', \'' . getSecurityTokenName() . '\', \'' . getSecurityTokenValue() . '\');');
 $contentDiv = new htmlDiv('uploadContent', $javaScript, ['smallPaddingContent']);
 $container->add($contentDiv);
+if ($generateUserNames) {
+	$row = new htmlResponsiveRow();
+	$row->add(new htmlButton('downloadCsv', _('Download results as CSV')));
+	$link = new htmlLink(_('Back to list'), '../lists/list.php?type=' . $typeId);
+	$link->setId('uploadBackToList');
+	$row->add($link);
+	addSecurityTokenToMetaHTML($row);
+	$form = new htmlForm('uploadResultsForm', 'massDoUpload.php?uploadId=' . $_SESSION['mass_uploadId'], $row);
+	$container->add(new htmlDiv('uploadResults', $form, ['smallPaddingContent', 'hidden']));
+}
 parseHtml(null, $container, [], false);
 
 include_once __DIR__ . '/../../lib/adminFooter.inc';
